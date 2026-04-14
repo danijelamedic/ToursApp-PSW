@@ -1,0 +1,6 @@
+@ToursApp.API_HostAddress = http://localhost:5276
+
+GET {{ToursApp.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using ToursApp.Users.Core.Domain.Users;
+﻿using ToursApp.Users.Core.Domain.Users;
 
 namespace ToursApp.Users.Application.Interfaces;
 

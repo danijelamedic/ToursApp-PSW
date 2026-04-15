@@ -20,6 +20,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToursApp.Users.Core", "src\Modules\Users\ToursApp.Users.Core\ToursApp.Users.Core.csproj", "{6F11FC35-AF62-40AB-940E-96F8F6A7614A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToursApp.Users.Infrastructure", "src\Modules\Users\ToursApp.Users.Infrastructure\ToursApp.Users.Infrastructure.csproj", "{D026DED6-FC6E-4501-B027-77F7A1591B6A}"
+	ProjectSection(ProjectDependencies) = postProject
+		{1F7CB49F-497A-4FB6-9865-5012A8D0FF94} = {1F7CB49F-497A-4FB6-9865-5012A8D0FF94}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ToursApp.Users.Application", "src\Modules\Users\ToursApp.Users.Application\ToursApp.Users.Application.csproj", "{1F7CB49F-497A-4FB6-9865-5012A8D0FF94}"
 EndProject

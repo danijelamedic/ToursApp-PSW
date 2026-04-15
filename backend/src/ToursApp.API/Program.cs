@@ -1,5 +1,6 @@
-using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
+using System.Text.Json.Serialization;
+using ToursApp.Users.Application.Features.Authentication.Login;
 using ToursApp.Users.Application.Features.Authentication.Register;
 using ToursApp.Users.Application.Interfaces;
 using ToursApp.Users.Infrastructure.Data;
@@ -25,6 +26,7 @@ builder.Services.AddDbContext<UsersDbContext>(options =>
 builder.Services.AddScoped<RegisterTouristHandler>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
+builder.Services.AddScoped<LoginHandler>();
 
 var app = builder.Build();
 

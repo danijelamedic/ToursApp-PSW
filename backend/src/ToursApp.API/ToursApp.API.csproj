@@ -25,6 +25,7 @@
   <ItemGroup>
     <ProjectReference Include="..\BuildingBlocks\ToursApp.BuildingBlocks.Core\ToursApp.BuildingBlocks.Core.csproj" />
     <ProjectReference Include="..\BuildingBlocks\ToursApp.BuildingBlocks.Infrastructure\ToursApp.BuildingBlocks.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Users\ToursApp.Users.Application\ToursApp.Users.Application.csproj" />
     <ProjectReference Include="..\Modules\Users\ToursApp.Users.Core\ToursApp.Users.Core.csproj" />
     <ProjectReference Include="..\Modules\Users\ToursApp.Users.Infrastructure\ToursApp.Users.Infrastructure.csproj" />
   </ItemGroup>

@@ -148,4 +148,189 @@ public class RegisterTouristHandlerTests
         passwordHasherMock.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
         userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
     }
+
+    [Fact]
+    public async Task Handle_Should_Fail_When_Username_Is_Empty()
+    {
+        // Arrange
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var passwordHasherMock = new Mock<IPasswordHasher>();
+
+        var command = new RegisterTouristCommand
+        {
+            Username = "",
+            Password = "sifra123",
+            FirstName = "Danijela",
+            LastName = "Medic",
+            Email = "danijela@gmail.com",
+            Interests = new List<Interest> { Interest.Nature },
+            WantsRecommendations = true
+        };
+
+        var handler = new RegisterTouristHandler(
+            userRepositoryMock.Object,
+            passwordHasherMock.Object);
+
+        // Act
+        var result = await handler.Handle(command);
+
+        // Assert
+        Assert.False(result.Success);
+        Assert.Equal("Username is required", result.Error);
+
+        userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_Should_Fail_When_Password_Is_Empty()
+    {
+        // Arrange
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var passwordHasherMock = new Mock<IPasswordHasher>();
+
+        var command = new RegisterTouristCommand
+        {
+            Username = "danijela",
+            Password = "",
+            FirstName = "Danijela",
+            LastName = "Medic",
+            Email = "danijela@gmail.com",
+            Interests = new List<Interest> { Interest.Nature },
+            WantsRecommendations = true
+        };
+
+        var handler = new RegisterTouristHandler(
+            userRepositoryMock.Object,
+            passwordHasherMock.Object);
+
+        // Act
+        var result = await handler.Handle(command);
+
+        // Assert
+        Assert.False(result.Success);
+        Assert.Equal("Password is required", result.Error);
+
+        passwordHasherMock.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_Should_Fail_When_Email_Is_Empty()
+    {
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var passwordHasherMock = new Mock<IPasswordHasher>();
+
+        var command = new RegisterTouristCommand
+        {
+            Username = "danijela",
+            Password = "sifra123",
+            FirstName = "Danijela",
+            LastName = "Medic",
+            Email = "",
+            Interests = new List<Interest> { Interest.Nature },
+            WantsRecommendations = true
+        };
+
+        var handler = new RegisterTouristHandler(
+            userRepositoryMock.Object,
+            passwordHasherMock.Object);
+
+        var result = await handler.Handle(command);
+
+        Assert.False(result.Success);
+        Assert.Equal("Email is required", result.Error);
+
+        passwordHasherMock.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_Should_Fail_When_FirstName_Is_Empty()
+    {
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var passwordHasherMock = new Mock<IPasswordHasher>();
+
+        var command = new RegisterTouristCommand
+        {
+            Username = "danijela",
+            Password = "sifra123",
+            FirstName = "",
+            LastName = "Medic",
+            Email = "danijela@gmail.com",
+            Interests = new List<Interest> { Interest.Nature },
+            WantsRecommendations = true
+        };
+
+        var handler = new RegisterTouristHandler(
+            userRepositoryMock.Object,
+            passwordHasherMock.Object);
+
+        var result = await handler.Handle(command);
+
+        Assert.False(result.Success);
+        Assert.Equal("First name is required", result.Error);
+
+        passwordHasherMock.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_Should_Fail_When_LastName_Is_Empty()
+    {
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var passwordHasherMock = new Mock<IPasswordHasher>();
+
+        var command = new RegisterTouristCommand
+        {
+            Username = "danijela",
+            Password = "sifra123",
+            FirstName = "Danijela",
+            LastName = "",
+            Email = "danijela@gmail.com",
+            Interests = new List<Interest> { Interest.Nature },
+            WantsRecommendations = true
+        };
+
+        var handler = new RegisterTouristHandler(
+            userRepositoryMock.Object,
+            passwordHasherMock.Object);
+
+        var result = await handler.Handle(command);
+
+        Assert.False(result.Success);
+        Assert.Equal("Last name is required", result.Error);
+
+        passwordHasherMock.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task Handle_Should_Fail_When_Interests_Are_Empty()
+    {
+        var userRepositoryMock = new Mock<IUserRepository>();
+        var passwordHasherMock = new Mock<IPasswordHasher>();
+
+        var command = new RegisterTouristCommand
+        {
+            Username = "danijela",
+            Password = "sifra123",
+            FirstName = "Danijela",
+            LastName = "Medic",
+            Email = "danijela@gmail.com",
+            Interests = new List<Interest>(),
+            WantsRecommendations = true
+        };
+
+        var handler = new RegisterTouristHandler(
+            userRepositoryMock.Object,
+            passwordHasherMock.Object);
+
+        var result = await handler.Handle(command);
+
+        Assert.False(result.Success);
+        Assert.Equal("At least one interest is required", result.Error);
+
+        passwordHasherMock.Verify(x => x.Hash(It.IsAny<string>()), Times.Never);
+        userRepositoryMock.Verify(x => x.AddAsync(It.IsAny<User>()), Times.Never);
+    }
 }

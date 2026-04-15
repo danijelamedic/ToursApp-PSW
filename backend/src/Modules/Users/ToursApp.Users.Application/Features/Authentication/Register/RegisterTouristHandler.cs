@@ -22,6 +22,55 @@ public class RegisterTouristHandler
 
     public async Task<RegisterTouristResult> Handle(RegisterTouristCommand command)
     {
+        if (string.IsNullOrWhiteSpace(command.Username))
+        {
+            return new RegisterTouristResult
+            {
+                Success = false,
+                Error = "Username is required"
+            };
+        }
+        if (string.IsNullOrWhiteSpace(command.Password))
+        {
+            return new RegisterTouristResult
+            {
+                Success = false,
+                Error = "Password is required"
+            };
+        }
+        if (string.IsNullOrWhiteSpace(command.FirstName))
+        {
+            return new RegisterTouristResult
+            {
+                Success = false,
+                Error = "First name is required"
+            };
+        }
+        if (string.IsNullOrWhiteSpace(command.LastName))
+        {
+            return new RegisterTouristResult
+            {
+                Success = false,
+                Error = "Last name is required"
+            };
+        }
+        if (string.IsNullOrWhiteSpace(command.Email))
+        {
+            return new RegisterTouristResult
+            {
+                Success = false,
+                Error = "Email is required"
+            };
+        }
+        if (command.Interests == null || command.Interests.Count == 0)
+        {
+            return new RegisterTouristResult
+            {
+                Success = false,
+                Error = "At least one interest is required"
+            };
+        }
+
         if (await _userRepository.ExistsByUsernameAsync(command.Username))
         {
             return new RegisterTouristResult
@@ -64,4 +113,6 @@ public class RegisterTouristHandler
             Success = true
         };
     }
+
+    
 }

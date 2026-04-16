@@ -1,8 +1,5 @@
 ﻿using Moq;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using ToursApp.Users.Application.Features.Authentication.Login;
 using ToursApp.Users.Application.Interfaces;
@@ -20,6 +17,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Arrange
             var passwordHasherMock = new Mock<IPasswordHasher>();
             var userRepositoryMock = new Mock<IUserRepository>();
+            var jwtGeneratorMock = new Mock<IJwtGenerator>();
 
             var user = new User(
                 "testuser",
@@ -36,9 +34,17 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
                 .Setup(x => x.GetByUsernameAsync("testuser"))
                 .ReturnsAsync(user);
 
+            userRepositoryMock
+                .Setup(x => x.UpdateAsync(It.IsAny<User>()))
+                .Returns(Task.CompletedTask);
+
             passwordHasherMock
                 .Setup(x => x.Verify("123456", "hashedPassword"))
                 .Returns(true);
+
+            jwtGeneratorMock
+                .Setup(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()))
+                .Returns("fake-jwt-token");
 
             var command = new LoginCommand
             {
@@ -48,7 +54,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             var handler = new LoginHandler(
                 userRepositoryMock.Object,
-                passwordHasherMock.Object
+                passwordHasherMock.Object,
+                jwtGeneratorMock.Object
             );
 
             // Act
@@ -57,6 +64,11 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Assert
             Assert.True(result.Success);
             Assert.Null(result.Error);
+            Assert.Equal("fake-jwt-token", result.Token);
+            Assert.Equal(UserRole.Tourist, result.Role);
+
+            userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Once);
+            jwtGeneratorMock.Verify(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Once);
         }
 
         [Fact]
@@ -65,6 +77,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Arrange
             var passwordHasherMock = new Mock<IPasswordHasher>();
             var userRepositoryMock = new Mock<IUserRepository>();
+            var jwtGeneratorMock = new Mock<IJwtGenerator>();
 
             var user = new User(
                 "testuser",
@@ -80,6 +93,10 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             userRepositoryMock
                 .Setup(x => x.GetByUsernameAsync("testuser"))
                 .ReturnsAsync(user);
+
+            userRepositoryMock
+                .Setup(x => x.UpdateAsync(It.IsAny<User>()))
+                .Returns(Task.CompletedTask);
 
             passwordHasherMock
                 .Setup(x => x.Verify("wrongPassword", "hashedPassword"))
@@ -93,7 +110,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             var handler = new LoginHandler(
                 userRepositoryMock.Object,
-                passwordHasherMock.Object
+                passwordHasherMock.Object,
+                jwtGeneratorMock.Object
             );
 
             // Act
@@ -102,6 +120,10 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Assert
             Assert.False(result.Success);
             Assert.Equal("Invalid username or password", result.Error);
+            Assert.Null(result.Token);
+
+            userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Once);
+            jwtGeneratorMock.Verify(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -110,6 +132,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Arrange
             var passwordHasherMock = new Mock<IPasswordHasher>();
             var userRepositoryMock = new Mock<IUserRepository>();
+            var jwtGeneratorMock = new Mock<IJwtGenerator>();
 
             userRepositoryMock
                 .Setup(x => x.GetByUsernameAsync("unknownUser"))
@@ -123,7 +146,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             var handler = new LoginHandler(
                 userRepositoryMock.Object,
-                passwordHasherMock.Object
+                passwordHasherMock.Object,
+                jwtGeneratorMock.Object
             );
 
             // Act
@@ -132,6 +156,10 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Assert
             Assert.False(result.Success);
             Assert.Equal("Invalid username or password", result.Error);
+
+            passwordHasherMock.Verify(x => x.Verify(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+            userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Never);
+            jwtGeneratorMock.Verify(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -140,6 +168,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Arrange
             var passwordHasherMock = new Mock<IPasswordHasher>();
             var userRepositoryMock = new Mock<IUserRepository>();
+            var jwtGeneratorMock = new Mock<IJwtGenerator>();
 
             var command = new LoginCommand
             {
@@ -149,7 +178,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             var handler = new LoginHandler(
                 userRepositoryMock.Object,
-                passwordHasherMock.Object
+                passwordHasherMock.Object,
+                jwtGeneratorMock.Object
             );
 
             // Act
@@ -161,6 +191,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             userRepositoryMock.Verify(x => x.GetByUsernameAsync(It.IsAny<string>()), Times.Never);
             passwordHasherMock.Verify(x => x.Verify(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+            userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Never);
+            jwtGeneratorMock.Verify(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -169,6 +201,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Arrange
             var passwordHasherMock = new Mock<IPasswordHasher>();
             var userRepositoryMock = new Mock<IUserRepository>();
+            var jwtGeneratorMock = new Mock<IJwtGenerator>();
 
             var command = new LoginCommand
             {
@@ -178,7 +211,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             var handler = new LoginHandler(
                 userRepositoryMock.Object,
-                passwordHasherMock.Object
+                passwordHasherMock.Object,
+                jwtGeneratorMock.Object
             );
 
             // Act
@@ -190,6 +224,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             userRepositoryMock.Verify(x => x.GetByUsernameAsync(It.IsAny<string>()), Times.Never);
             passwordHasherMock.Verify(x => x.Verify(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+            userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Never);
+            jwtGeneratorMock.Verify(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
 
         [Fact]
@@ -198,6 +234,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             // Arrange
             var passwordHasherMock = new Mock<IPasswordHasher>();
             var userRepositoryMock = new Mock<IUserRepository>();
+            var jwtGeneratorMock = new Mock<IJwtGenerator>();
 
             userRepositoryMock
                 .Setup(x => x.GetByUsernameAsync("unknownUser"))
@@ -211,7 +248,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
 
             var handler = new LoginHandler(
                 userRepositoryMock.Object,
-                passwordHasherMock.Object
+                passwordHasherMock.Object,
+                jwtGeneratorMock.Object
             );
 
             // Act
@@ -222,6 +260,8 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             Assert.Equal("Invalid username or password", result.Error);
 
             passwordHasherMock.Verify(x => x.Verify(It.IsAny<string>(), It.IsAny<string>()), Times.Never);
+            userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Never);
+            jwtGeneratorMock.Verify(x => x.GenerateToken(It.IsAny<long>(), It.IsAny<string>(), It.IsAny<string>()), Times.Never);
         }
     }
 }

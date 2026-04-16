@@ -6,11 +6,16 @@ public class LoginHandler
 {
     private readonly IUserRepository _userRepository;
     private readonly IPasswordHasher _passwordHasher;
+    private readonly IJwtGenerator _jwtGenerator;
 
-    public LoginHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
+    public LoginHandler(
+        IUserRepository userRepository,
+        IPasswordHasher passwordHasher,
+        IJwtGenerator jwtGenerator)
     {
         _userRepository = userRepository;
         _passwordHasher = passwordHasher;
+        _jwtGenerator = jwtGenerator;
     }
 
     public async Task<LoginResult> Handle(LoginCommand command)
@@ -44,21 +49,43 @@ public class LoginHandler
             };
         }
 
-        var isPasswordValid = _passwordHasher.Verify(command.Password, user.PasswordHash);
-
-        if (!isPasswordValid)
+        if (user.IsBlocked)
         {
             return new LoginResult
             {
                 Success = false,
-                Error = "Invalid username or password"
+                Error = "User is blocked"
             };
         }
+
+        var isPasswordValid = _passwordHasher.Verify(command.Password, user.PasswordHash);
+
+        if (!isPasswordValid)
+        {
+            user.RecordFailedLogin();
+
+            await _userRepository.UpdateAsync(user);
+
+            return new LoginResult
+            {
+                Success = false,
+                Error = user.IsBlocked ? "User is blocked" : "Invalid username or password"
+            };
+        }
+
+        user.ResetFailedLoginAttempts();
+        await _userRepository.UpdateAsync(user);
+
+        var token = _jwtGenerator.GenerateToken(
+            user.Id,
+            user.Username,
+            user.Role.ToString());
 
         return new LoginResult
         {
             Success = true,
-            Error = null
+            Token = token,
+            Role = user.Role
         };
     }
 }

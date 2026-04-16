@@ -58,6 +58,11 @@ public class AuthController : ControllerBase
             return BadRequest(new { error = result.Error });
         }
 
-        return Ok(new { message = "Login successful" });
+        return Ok(new
+        {
+            message = "Login successful",
+            token = result.Token,
+            role = result.Role
+        });
     }
 }

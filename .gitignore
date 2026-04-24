@@ -23,3 +23,6 @@ Thumbs.db
 
 # Environment / config (VERY IMPORTANT)
 appsettings.Development.json
+
+# Debug controllers (NE IDE NA GIT)
+**/TestAuthController.cs

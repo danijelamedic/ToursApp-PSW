@@ -53,7 +53,7 @@ public class User
     {
         FailedLoginAttempts++;
 
-        if (FailedLoginAttempts >= 5)
+        if (FailedLoginAttempts >= 5 && !IsBlocked)
         {
             IsBlocked = true;
             BlockCount++;

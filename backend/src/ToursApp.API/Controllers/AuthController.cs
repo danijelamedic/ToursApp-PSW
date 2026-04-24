@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ToursApp.API.DTOs;
 using ToursApp.Users.Application.Features.Authentication.Register;
+using ToursApp.Users.Application.Features.Authentication.Login;
 
 namespace ToursApp.API.Controllers;
 
@@ -9,10 +10,12 @@ namespace ToursApp.API.Controllers;
 public class AuthController : ControllerBase
 {
     private readonly RegisterTouristHandler _registerTouristHandler;
+    private readonly LoginHandler _loginHandler;
 
-    public AuthController(RegisterTouristHandler registerTouristHandler)
+    public AuthController(RegisterTouristHandler registerTouristHandler, LoginHandler loginHandler)
     {
         _registerTouristHandler = registerTouristHandler;
+        _loginHandler = loginHandler;
     }
 
     [HttpPost("register")]
@@ -37,5 +40,29 @@ public class AuthController : ControllerBase
         }
 
         return Ok(new { message = "Registration successful" });
+    }
+
+    [HttpPost("login")]
+    public async Task<IActionResult> Login([FromBody] LoginRequest request)
+    {
+        var command = new LoginCommand
+        {
+            Username = request.Username,
+            Password = request.Password
+        };
+
+        var result = await _loginHandler.Handle(command);
+
+        if (!result.Success)
+        {
+            return BadRequest(new { error = result.Error });
+        }
+
+        return Ok(new
+        {
+            message = "Login successful",
+            token = result.Token,
+            role = result.Role
+        });
     }
 }

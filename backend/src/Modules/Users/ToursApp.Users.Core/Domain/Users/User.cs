@@ -55,9 +55,19 @@ public class User
 
         if (FailedLoginAttempts >= 5 && !IsBlocked)
         {
-            IsBlocked = true;
-            BlockCount++;
+            Block();
         }
+    }
+    private void Block()
+    {
+        IsBlocked = true;
+        FailedLoginAttempts = 0;
+        BlockCount++;
+    }
+
+    public bool CanBeUnblocked()
+    {
+        return BlockCount < 3;
     }
 
     public void ResetFailedLoginAttempts()
@@ -67,7 +77,7 @@ public class User
 
     public void Unblock()
     {
-        if (BlockCount >= 3)
+        if (!CanBeUnblocked())
             throw new InvalidOperationException("User cannot be unblocked after the third block.");
 
         IsBlocked = false;

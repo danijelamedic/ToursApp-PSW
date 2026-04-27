@@ -426,7 +426,7 @@ namespace ToursApp.Users.Tests.Features.Authentication.Login
             Assert.False(result.Success);
             Assert.Equal("User is blocked", result.Error);
             Assert.True(user.IsBlocked);
-            Assert.Equal(5, user.FailedLoginAttempts);
+            Assert.Equal(0, user.FailedLoginAttempts);
             Assert.Equal(1, user.BlockCount);
 
             userRepositoryMock.Verify(x => x.UpdateAsync(It.IsAny<User>()), Times.Once);

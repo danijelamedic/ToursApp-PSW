@@ -19,7 +19,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("register")]
-    public async Task<IActionResult> Register([FromBody] RegisterTouristRequest request)
+    public async Task<IActionResult> Register([FromBody] RegisterTouristRequestDTO request)
     {
         var command = new RegisterTouristCommand
         {
@@ -43,7 +43,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<IActionResult> Login([FromBody] LoginRequest request)
+    public async Task<IActionResult> Login([FromBody] LoginRequestDTO request)
     {
         var command = new LoginCommand
         {

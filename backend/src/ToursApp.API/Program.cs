@@ -6,6 +6,8 @@ using System.Text;
 using System.Text.Json.Serialization;
 using ToursApp.Users.Application.Features.Authentication.Login;
 using ToursApp.Users.Application.Features.Authentication.Register;
+using ToursApp.Users.Application.Features.Administration.GetBlockedUsers;
+using ToursApp.Users.Application.Features.Administration.UnblockUser;
 using ToursApp.Users.Application.Interfaces;
 using ToursApp.Users.Infrastructure.Data;
 using ToursApp.Users.Infrastructure.Repositories;
@@ -84,6 +86,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddScoped<RegisterTouristHandler>();
+builder.Services.AddScoped<LoginHandler>();
+builder.Services.AddScoped<GetBlockedUsersHandler>();
+builder.Services.AddScoped<UnblockUserHandler>();
 
 var app = builder.Build();
 

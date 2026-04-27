@@ -1,1 +1,26 @@
 /* You can add global styles to this file, and also import other style files */
+:root {
+    --primary: #355f7c;
+    --secondary: #5bbf9a;
+    --background: #f4f6f5;
+    --text: #2f3e46;
+    --card: #ffffff;
+    --border: #d9e2e1;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.navbar {
+    background-color: var(--card);
+}
+
+.primary-button {
+    background-color: var(--primary);
+}
+
+.primary-button:hover {
+    background-color: var(--secondary);
+}

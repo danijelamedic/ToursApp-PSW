@@ -1,1 +1,96 @@
-<p>register works!</p>
+<div class="auth-page">
+    <div class="auth-card">
+        <a routerLink="/" class="back-link">← Back to home</a>
+
+        <div class="auth-header">
+            <img src="/logo.png" alt="Tours App logo" class="auth-logo" />
+            <h1>Create account</h1>
+            <p>Register as a tourist and start exploring tours.</p>
+        </div>
+
+        <form class="auth-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First name</label>
+                    <input id="firstName" type="text" formControlName="firstName" placeholder="Enter first name" />
+            
+                    <small class="field-error"
+                        *ngIf="form.get('firstName')?.touched && form.get('firstName')?.hasError('required')">
+                        First name is required.
+                    </small>
+                </div>
+            
+                <div class="form-group">
+                    <label for="lastName">Last name</label>
+                    <input id="lastName" type="text" formControlName="lastName" placeholder="Enter last name" />
+            
+                    <small class="field-error" *ngIf="form.get('lastName')?.touched && form.get('lastName')?.hasError('required')">
+                        Last name is required.
+                    </small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input id="username" type="text" formControlName="username" placeholder="Choose username" />
+            </div>
+            <small class="field-error" *ngIf="form.get('username')?.touched && form.get('username')?.hasError('required')">
+                Username is required.
+            </small>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" formControlName="email" placeholder="Enter email address" />
+            </div>
+            <small class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('required')">
+                Email is required.
+            </small>
+            
+            <small class="field-error" *ngIf="form.get('email')?.touched && form.get('email')?.hasError('email')">
+                Email format is not valid.
+            </small>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" formControlName="password" placeholder="Choose password" />
+            </div>
+            <small class="field-error" *ngIf="form.get('password')?.touched && form.get('password')?.hasError('required')">
+                Password is required.
+            </small>
+
+            <div class="form-group">
+                <label>Interests</label>
+
+                <div class="interest-list">
+                    <button type="button" class="interest-chip" *ngFor="let interest of interests"
+                        [class.selected]="isInterestSelected(interest)" (click)="toggleInterest(interest)">
+                        {{ interest }}
+                    </button>
+                </div>
+            </div>
+            <small class="field-error" *ngIf="form.get('interests')?.touched && form.get('interests')?.hasError('required')">
+                Please select at least one interest.
+            </small>
+
+            <label class="checkbox-row">
+                <input type="checkbox" formControlName="wantsRecommendations" />
+                <span>I want to receive tour recommendations based on my interests.</span>
+            </label>
+
+            <div *ngIf="errorMessage" class="error-message">
+                {{ errorMessage }}
+            </div>
+
+            <div *ngIf="successMessage" class="success-message">
+                {{ successMessage }}
+            </div>
+
+            <button type="submit" class="primary-button">Register</button>
+        </form>
+
+        <p class="auth-footer">
+            Already have an account?
+            <a routerLink="/login">Log in</a>
+        </p>
+    </div>
+</div>

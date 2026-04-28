@@ -36,7 +36,15 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
-  register(data: any): Observable<any> {
+  register(data: {
+    username: string;
+    password: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    interests: string[];
+    wantsRecommendations: boolean;
+  }) {
     return this.http.post(`${this.apiUrl}/register`, data);
   }
 }

@@ -1,77 +1,104 @@
-import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { ChangeDetectorRef, Component } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-register',
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, CommonModule],
   templateUrl: './register.html',
-  styleUrl: './register.scss',
+  styleUrl: './register.scss'
 })
 export class Register {
-  registerForm: FormGroup;
+  form: FormGroup;
+  errorMessage: string = '';
+  successMessage: string = '';
 
-  interests = [
-    { label: 'Nature', value: 'Nature' },
-    { label: 'Art', value: 'Art' },
-    { label: 'Sport', value: 'Sport' },
-    { label: 'Shopping', value: 'Shopping' },
-    { label: 'Food', value: 'Food' }
-  ];
-
-  successMessage = '';
-  errorMessage = '';
+  interests = ['Nature', 'Art', 'Sport', 'Shopping', 'Food'];
 
   constructor(
     private fb: FormBuilder,
-    private authService: AuthService
+    private router: Router,
+    private authService: AuthService,
+    private cdr: ChangeDetectorRef
   ) {
-    this.registerForm = this.fb.group({
+    this.form = this.fb.group({
       username: ['', Validators.required],
-      password: ['', [Validators.required, Validators.minLength(6)]],
+      password: ['', Validators.required],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
-      interests: [[]],
+      interests: [[], Validators.required],
       wantsRecommendations: [false]
     });
   }
 
-  onInterestChange(event: Event, interest: string): void {
-    const checkbox = event.target as HTMLInputElement;
-    const selectedInterests = this.registerForm.get('interests')?.value as string[];
+  toggleInterest(interest: string) {
+    const currentInterests = this.form.value.interests as string[];
 
-    if (checkbox.checked) {
-      this.registerForm.patchValue({
-        interests: [...selectedInterests, interest]
+    if (currentInterests.includes(interest)) {
+      this.form.patchValue({
+        interests: currentInterests.filter(i => i !== interest)
       });
     } else {
-      this.registerForm.patchValue({
-        interests: selectedInterests.filter(i => i !== interest)
+      this.form.patchValue({
+        interests: [...currentInterests, interest]
       });
     }
+
+    this.form.get('interests')?.markAsTouched();
+    this.form.get('interests')?.updateValueAndValidity();
   }
 
-  onSubmit(): void {
-    this.successMessage = '';
-    this.errorMessage = '';
+  isInterestSelected(interest: string): boolean {
+    return this.form.value.interests.includes(interest);
+  }
 
-    if (this.registerForm.invalid) {
-      this.registerForm.markAllAsTouched();
+  onSubmit() {
+    this.errorMessage = '';
+    this.successMessage = '';
+
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.errorMessage = 'Please fill in all required fields correctly.';
+      this.cdr.detectChanges();
       return;
     }
+    
+    const registerData = this.form.value;
 
-    this.authService.register(this.registerForm.value).subscribe({
-      next: () => {
-        this.successMessage = 'Registration successful. You can now log in.';
-        this.registerForm.reset({
-          interests: [],
-          wantsRecommendations: false
+    this.authService.register(registerData).subscribe({
+      next: (res) => {
+        console.log('REGISTER SUCCESS', res);
+
+        this.authService.login({
+          username: registerData.username,
+          password: registerData.password
+        }).subscribe({
+          next: (loginResponse: any) => {
+            console.log('REGISTER + AUTO LOGIN SUCCESS', loginResponse);
+
+            this.authService.saveToken(loginResponse.token);
+            this.authService.saveRole(loginResponse.role);
+
+            this.router.navigate(['/tourist']);
+          },
+          error: () => {
+            this.successMessage = 'Registration successful. Please log in.';
+            this.router.navigate(['/login']);
+          }
         });
       },
-      error: () => {
-        this.errorMessage = 'Registration failed. Please check your data.';
+      error: (err) => {
+        console.error('REGISTER ERROR', err);
+        if (err.status === 400) {
+          this.errorMessage = err.error?.error || 'Registration failed.';
+        } else {
+          this.errorMessage = 'Something went wrong. Try again.';
+        }
+
+        this.cdr.detectChanges();
       }
     });
   }

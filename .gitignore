@@ -1,0 +1,28 @@
+# Build folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment / config (VERY IMPORTANT)
+appsettings.Development.json
+
+# Debug controllers (NE IDE NA GIT)
+**/TestAuthController.cs

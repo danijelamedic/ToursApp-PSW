@@ -31,6 +31,10 @@ export class AuthService {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
   }
+  
+  isLoggedIn(): boolean {
+    return !!localStorage.getItem('token');
+  }
 
   getToken() {
     return localStorage.getItem('token');

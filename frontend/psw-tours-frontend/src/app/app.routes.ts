@@ -5,6 +5,7 @@ import { Register } from './features/auth/register/register';
 import { TouristHome } from './features/tourist/tourist-home/tourist-home';
 import { GuideHome } from './features/guide/guide-home/guide-home';
 import { AdminHome } from './features/admin/admin-home/admin-home';
+import { authGuard } from './core/guards/auth-guard';
 
 export const routes: Routes = [
   {
@@ -21,15 +22,21 @@ export const routes: Routes = [
   },
   {
     path: 'tourist',
-    component: TouristHome
+    component: TouristHome,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
   },
   {
     path: 'guide',
-    component: GuideHome
+    component: GuideHome,
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
   },
   {
     path: 'admin',
-    component: AdminHome
+    component: AdminHome,
+    canActivate: [authGuard],
+    data: { roles: ['Administrator'] }
   },
   {
     path: '**',

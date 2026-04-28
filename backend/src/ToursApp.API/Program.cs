@@ -91,7 +91,21 @@ builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<GetBlockedUsersHandler>();
 builder.Services.AddScoped<UnblockUserHandler>();
 
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("FrontendPolicy", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:4200")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 var app = builder.Build();
+
+app.UseCors("FrontendPolicy");
 
 if (app.Environment.IsDevelopment())
 {

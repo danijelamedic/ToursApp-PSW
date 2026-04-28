@@ -1,1 +1,173 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+    --primary: #355f7c;
+    --secondary: #5bbf9a;
+    --background: #f4f6f5;
+    --text: #2f3e46;
+    --muted-text: #6b7c85;
+
+    --card: #ffffff;
+    --border: #d9e2e1;
+
+    --error-bg: #ffe5e5;
+    --error-text: #c62828;
+
+    --success-bg: #e7f8ef;
+    --success-text: #1f7a4d;
+
+    --radius-sm: 10px;
+    --radius-md: 12px;
+    --radius-lg: 24px;
+
+    --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.08);
+
+    --font-main: Georgia, 'Times New Roman', serif;
+}
+
+/* RESET */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: var(--font-main);
+}
+
+.navbar {
+    height: 72px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+}
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+.navbar-container {
+    width: 100%;
+    padding: 0 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.nav-link {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 700;
+    font-family: var(--font-main);
+    font-size: 15px;
+}
+
+.nav-link:visited,
+.nav-link:hover,
+.nav-link:active {
+    text-decoration: none;
+    color: var(--primary);
+}
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-img {
+    height: 36px;
+    border-radius: 8px;
+}
+
+.logo-text {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* BUTTONS */
+.primary-button {
+    border: none;
+    background: var(--primary);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-family: var(--font-main);
+    font-size: 15px;
+}
+
+.primary-button:hover,
+.primary-button:visited,
+.primary-button:active {
+    text-decoration: none;
+}
+
+.secondary-button {
+    background: var(--card);
+    color: var(--primary);
+    border: 1px solid var(--border);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.secondary-button:hover,
+.secondary-button:visited,
+.secondary-button:active {
+    text-decoration: none;
+}
+
+/* MESSAGES */
+.error-message {
+    padding: 12px;
+    background-color: var(--error-bg);
+    color: var(--error-text);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-align: center;
+}
+
+.success-message {
+    padding: 12px;
+    background-color: var(--success-bg);
+    color: var(--success-text);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    text-align: center;
+}
+
+.field-error {
+    color: var(--error-text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 64px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}

@@ -12,6 +12,7 @@ using ToursApp.Users.Application.Interfaces;
 using ToursApp.Users.Infrastructure.Data;
 using ToursApp.Users.Infrastructure.Repositories;
 using ToursApp.Users.Infrastructure.Security;
+using ToursApp.Tours.Infrastructure.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -59,6 +60,9 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 builder.Services.AddDbContext<UsersDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddDbContext<ToursDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 builder.Services.AddScoped<RegisterTouristHandler>();

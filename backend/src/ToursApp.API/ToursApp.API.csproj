@@ -29,6 +29,8 @@
     <ProjectReference Include="..\Modules\Users\ToursApp.Users.Application\ToursApp.Users.Application.csproj" />
     <ProjectReference Include="..\Modules\Users\ToursApp.Users.Core\ToursApp.Users.Core.csproj" />
     <ProjectReference Include="..\Modules\Users\ToursApp.Users.Infrastructure\ToursApp.Users.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Tours\ToursApp.Tours.Application\ToursApp.Tours.Application.csproj" />
+    <ProjectReference Include="..\Modules\Tours\ToursApp.Tours.Infrastructure\ToursApp.Tours.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

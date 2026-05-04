@@ -1,0 +1,63 @@
+﻿using ToursApp.Tours.Core.Domain.Tours.Enums;
+
+namespace ToursApp.Tours.Core.Domain.Tours;
+
+public class Tour
+{
+    public long Id { get; private set; }
+
+    public string Name { get; private set; }
+    public string Description { get; private set; }
+
+    public TourDifficulty Difficulty { get; private set; }
+    public TourCategory Category { get; private set; }
+
+    public decimal Price { get; private set; }
+    public DateTime Date { get; private set; }
+
+    public TourStatus Status { get; private set; }
+
+    public long GuideId { get; private set; }
+
+    private Tour()
+    {
+        Name = string.Empty;
+        Description = string.Empty;
+    }
+
+    public Tour(
+        string name,
+        string description,
+        TourDifficulty difficulty,
+        TourCategory category,
+        decimal price,
+        DateTime date,
+        long guideId)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Tour name is required.");
+
+        if (string.IsNullOrWhiteSpace(description))
+            throw new ArgumentException("Tour description is required.");
+
+        if (price < 0)
+            throw new ArgumentException("Tour price cannot be negative.");
+
+        if (guideId <= 0)
+            throw new ArgumentException("Guide id is required.");
+
+        Name = name;
+        Description = description;
+        Difficulty = difficulty;
+        Category = category;
+        Price = price;
+        Date = date;
+        GuideId = guideId;
+        Status = TourStatus.Draft;
+    }
+
+    public void Publish()
+    {
+        Status = TourStatus.Published;
+    }
+}

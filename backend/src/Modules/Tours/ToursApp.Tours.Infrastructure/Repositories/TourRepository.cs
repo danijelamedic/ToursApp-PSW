@@ -23,12 +23,19 @@ public class TourRepository : ITourRepository
     public async Task<Tour?> GetByIdAsync(long id)
     {
         return await _dbContext.Tours
+            .Include(t => t.KeyPoints)
             .FirstOrDefaultAsync(t => t.Id == id);
     }
 
     public async Task AddKeyPointAsync(KeyPoint keyPoint)
     {
         await _dbContext.KeyPoints.AddAsync(keyPoint);
+        await _dbContext.SaveChangesAsync();
+    }
+
+    public async Task UpdateAsync(Tour tour)
+    {
+        _dbContext.Tours.Update(tour);
         await _dbContext.SaveChangesAsync();
     }
 }

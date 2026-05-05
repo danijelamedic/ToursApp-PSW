@@ -1,0 +1,67 @@
+<section class="create-tour-page">
+    <div class="form-card">
+        <p class="eyebrow">Guide panel</p>
+        <h1>Create new tour</h1>
+        <p class="subtitle">Enter basic tour information. Key points will be added in the next step.</p>
+
+        <form (ngSubmit)="createTour(tourForm)" #tourForm="ngForm">
+            <label>
+                Tour name
+                <input type="text" name="name" [(ngModel)]="tour.name" required #name="ngModel" />
+            </label>
+            <p class="error-message" *ngIf="name.invalid && name.touched">
+                Name is required.
+            </p>
+
+            <label>
+                Description
+                <textarea name="description" [(ngModel)]="tour.description" required #description="ngModel">
+                </textarea>
+                
+                <p class="error-message" *ngIf="submitted && description.invalid">
+                    Description is required.
+                </p>
+            </label>
+
+            <label>
+                Difficulty
+                <select name="difficulty" [(ngModel)]="tour.difficulty" required>
+                    <option value="">Select difficulty</option>
+                    <option *ngFor="let difficulty of difficulties" [value]="difficulty">
+                        {{ difficulty }}
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                Category
+                <select name="category" [(ngModel)]="tour.category" required>
+                    <option value="">Select category</option>
+                    <option *ngFor="let category of categories" [value]="category">
+                        {{ category }}
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                Price
+                <input type="number" name="price" [(ngModel)]="tour.price" min="0" required />
+            </label>
+
+            <label>
+                Tour date
+                <input type="date" name="date" [(ngModel)]="tour.date" [min]="today" required />
+            </label>
+            <p class="error-message" *ngIf="tourForm.controls['date']?.invalid && tourForm.controls['date']?.touched">
+                Please select a valid date.
+            </p>
+
+            <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+            <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+
+            <button type="submit" class="primary-button" (click)="tourForm.control.markAllAsTouched()">
+                Save draft
+            </button>
+        </form>
+    </div>
+</section>

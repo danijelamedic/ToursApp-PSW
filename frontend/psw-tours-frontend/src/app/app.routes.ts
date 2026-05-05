@@ -6,6 +6,7 @@ import { TouristHome } from './features/tourist/tourist-home/tourist-home';
 import { GuideHome } from './features/guide/guide-home/guide-home';
 import { AdminHome } from './features/admin/admin-home/admin-home';
 import { authGuard } from './core/guards/auth-guard';
+import { CreateTour } from './features/guide/create-tour/create-tour';
 
 export const routes: Routes = [
   {
@@ -29,6 +30,12 @@ export const routes: Routes = [
   {
     path: 'guide',
     component: GuideHome,
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
+  },
+  {
+    path: 'guide/create-tour',
+    component: CreateTour,
     canActivate: [authGuard],
     data: { roles: ['Guide'] }
   },

@@ -19,6 +19,9 @@ public class Tour
 
     public long GuideId { get; private set; }
 
+    private readonly List<KeyPoint> _keyPoints = new();
+    public IReadOnlyCollection<KeyPoint> KeyPoints => _keyPoints.AsReadOnly();
+
     private Tour()
     {
         Name = string.Empty;
@@ -59,5 +62,13 @@ public class Tour
     public void Publish()
     {
         Status = TourStatus.Published;
+    }
+
+    public void AddKeyPoint(KeyPoint keyPoint)
+    {
+        if (keyPoint == null)
+            throw new ArgumentNullException(nameof(keyPoint));
+
+        _keyPoints.Add(keyPoint);
     }
 }

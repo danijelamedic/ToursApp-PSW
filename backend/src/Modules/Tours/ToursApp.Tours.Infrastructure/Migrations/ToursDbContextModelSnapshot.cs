@@ -22,6 +22,45 @@ namespace ToursApp.Tours.Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.KeyPoint", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("ImageUrl")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("double precision");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<long>("TourId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TourId");
+
+                    b.ToTable("KeyPoints");
+                });
+
             modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.Tour", b =>
                 {
                     b.Property<long>("Id")
@@ -61,6 +100,22 @@ namespace ToursApp.Tours.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Tours");
+                });
+
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.KeyPoint", b =>
+                {
+                    b.HasOne("ToursApp.Tours.Core.Domain.Tours.Tour", "Tour")
+                        .WithMany("KeyPoints")
+                        .HasForeignKey("TourId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Tour");
+                });
+
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.Tour", b =>
+                {
+                    b.Navigation("KeyPoints");
                 });
 #pragma warning restore 612, 618
         }

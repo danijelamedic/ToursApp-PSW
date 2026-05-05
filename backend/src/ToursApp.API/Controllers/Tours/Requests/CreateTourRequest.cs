@@ -1,6 +1,6 @@
 ﻿using ToursApp.Tours.Core.Domain.Tours.Enums;
 
-namespace ToursApp.API.Controllers.Tours;
+namespace ToursApp.API.Controllers.Tours.Requests;
 
 public class CreateTourRequest
 {

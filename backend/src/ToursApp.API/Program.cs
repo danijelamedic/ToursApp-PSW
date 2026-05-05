@@ -16,6 +16,7 @@ using ToursApp.Tours.Infrastructure.Data;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Infrastructure.Repositories;
+using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -76,6 +77,8 @@ builder.Services.AddDbContext<ToursDbContext>(options =>
 
 builder.Services.AddScoped<CreateTourHandler>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();
+
+builder.Services.AddScoped<AddKeyPointHandler>();
 
 var jwtKey = builder.Configuration["Jwt:Key"]
              ?? throw new InvalidOperationException("JWT key is not configured.");

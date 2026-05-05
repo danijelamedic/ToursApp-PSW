@@ -1,8 +1,8 @@
 ﻿using ToursApp.Tours.Core.Domain.Tours.Enums;
 
-namespace ToursApp.API.Controllers.Tours.Requests;
+namespace ToursApp.API.DTOs;
 
-public class CreateTourRequest
+public class CreateTourRequestDTO
 {
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;

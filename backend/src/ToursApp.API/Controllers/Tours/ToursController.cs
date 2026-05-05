@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
+using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.API.DTOs;
 
 namespace ToursApp.API.Controllers.Tours;
@@ -13,11 +14,13 @@ public class ToursController : ControllerBase
 {
     private readonly CreateTourHandler _createTourHandler;
     private readonly AddKeyPointHandler _addKeyPointHandler;
+    private readonly PublishTourHandler _publishTourHandler;
 
-    public ToursController(CreateTourHandler createTourHandler, AddKeyPointHandler addKeyPointHandler)
+    public ToursController(CreateTourHandler createTourHandler, AddKeyPointHandler addKeyPointHandler, PublishTourHandler publishTourHandler)
     {
         _createTourHandler = createTourHandler;
         _addKeyPointHandler = addKeyPointHandler;
+        _publishTourHandler = publishTourHandler;
     }
 
     [HttpPost]
@@ -76,6 +79,31 @@ public class ToursController : ControllerBase
         };
 
         var result = await _addKeyPointHandler.Handle(command);
+
+        if (!result.Success)
+            return BadRequest(result.Error);
+
+        return Ok(result);
+    }
+
+    [Authorize(Roles = "Guide")]
+    [HttpPost("{tourId:long}/publish")]
+    public async Task<IActionResult> Publish(long tourId)
+    {
+        var guideIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!long.TryParse(guideIdClaim, out var guideId))
+        {
+            return Unauthorized();
+        }
+
+        var command = new PublishTourCommand
+        {
+            TourId = tourId,
+            GuideId = guideId
+        };
+
+        var result = await _publishTourHandler.Handle(command);
 
         if (!result.Success)
             return BadRequest(result.Error);

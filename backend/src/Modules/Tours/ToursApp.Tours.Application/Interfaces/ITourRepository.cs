@@ -7,4 +7,5 @@ public interface ITourRepository
     Task AddAsync(Tour tour);
     Task<Tour?> GetByIdAsync(long id);
     Task AddKeyPointAsync(KeyPoint keyPoint);
+    Task UpdateAsync(Tour tour);
 }

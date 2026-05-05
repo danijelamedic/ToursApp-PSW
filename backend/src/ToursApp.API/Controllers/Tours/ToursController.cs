@@ -2,8 +2,8 @@
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
-using ToursApp.API.Controllers.Tours.Requests;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
+using ToursApp.API.DTOs;
 
 namespace ToursApp.API.Controllers.Tours;
 
@@ -22,7 +22,7 @@ public class ToursController : ControllerBase
 
     [HttpPost]
     [Authorize(Roles = "Guide")]
-    public async Task<IActionResult> Create([FromBody] CreateTourRequest request)
+    public async Task<IActionResult> Create([FromBody] CreateTourRequestDTO request)
     {
         var guideIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 

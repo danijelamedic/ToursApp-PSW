@@ -1,4 +1,4 @@
-﻿namespace ToursApp.API.Controllers.Tours.Requests;
+﻿namespace ToursApp.API.DTOs;
 
 public class AddKeyPointRequest
 {

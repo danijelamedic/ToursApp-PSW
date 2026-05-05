@@ -5,18 +5,13 @@ namespace ToursApp.Tours.Core.Domain.Tours;
 public class Tour
 {
     public long Id { get; private set; }
-
     public string Name { get; private set; }
     public string Description { get; private set; }
-
     public TourDifficulty Difficulty { get; private set; }
     public TourCategory Category { get; private set; }
-
     public decimal Price { get; private set; }
     public DateTime Date { get; private set; }
-
     public TourStatus Status { get; private set; }
-
     public long GuideId { get; private set; }
 
     private readonly List<KeyPoint> _keyPoints = new();
@@ -61,6 +56,12 @@ public class Tour
 
     public void Publish()
     {
+        if (Status != TourStatus.Draft)
+            throw new InvalidOperationException("Only draft tours can be published.");
+
+        if (_keyPoints.Count < 2)
+            throw new InvalidOperationException("Tour must have at least 2 key points.");
+
         Status = TourStatus.Published;
     }
 

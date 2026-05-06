@@ -27,4 +27,8 @@ export class TourService {
       formData
     );
   }
+
+  getKeyPoints(tourId: number) {
+    return this.http.get<any[]>(`${this.apiUrl}/${tourId}/keypoints`);
+  }
 }

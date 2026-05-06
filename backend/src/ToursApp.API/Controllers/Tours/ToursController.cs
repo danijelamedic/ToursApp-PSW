@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using ToursApp.Tours.Application.Features.Tours.CreateTour;
-using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
-using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.API.DTOs;
+using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
+using ToursApp.Tours.Application.Features.Tours.CreateTour;
+using ToursApp.Tours.Application.Features.Tours.PublishTour;
+using ToursApp.Tours.Application.Interfaces;
 
 namespace ToursApp.API.Controllers.Tours;
 
@@ -15,12 +16,14 @@ public class ToursController : ControllerBase
     private readonly CreateTourHandler _createTourHandler;
     private readonly AddKeyPointHandler _addKeyPointHandler;
     private readonly PublishTourHandler _publishTourHandler;
+    private readonly ITourRepository _tourRepository;
 
-    public ToursController(CreateTourHandler createTourHandler, AddKeyPointHandler addKeyPointHandler, PublishTourHandler publishTourHandler)
+    public ToursController(CreateTourHandler createTourHandler, AddKeyPointHandler addKeyPointHandler, PublishTourHandler publishTourHandler, ITourRepository tourRepository)
     {
         _createTourHandler = createTourHandler;
         _addKeyPointHandler = addKeyPointHandler;
         _publishTourHandler = publishTourHandler;
+        _tourRepository = tourRepository;
     }
 
     [HttpPost]
@@ -109,5 +112,24 @@ public class ToursController : ControllerBase
             return BadRequest(result.Error);
 
         return Ok(result);
+    }
+
+    [HttpGet("{tourId:long}/keypoints")]
+    [Authorize(Roles = "Guide")]
+    public async Task<IActionResult> GetKeyPoints(long tourId)
+    {
+        var keyPoints = await _tourRepository.GetKeyPointsByTourIdAsync(tourId);
+
+        var response = keyPoints.Select(kp => new KeyPointResponseDTO
+        {
+            Id = kp.Id,
+            Name = kp.Name,
+            Description = kp.Description,
+            ImageUrl = kp.ImageUrl,
+            Latitude = kp.Latitude,
+            Longitude = kp.Longitude
+        }).ToList();
+
+        return Ok(response);
     }
 }

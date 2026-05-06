@@ -66,6 +66,8 @@ export class CreateTour implements AfterViewInit {
   keyPointErrorMessage = '';
   keyPointSuccessMessage = '';
 
+  keyPoints: any[] = [];
+
   createTour(form: NgForm): void {
     this.submitted = true;
     this.errorMessage = '';
@@ -217,6 +219,8 @@ export class CreateTour implements AfterViewInit {
           next: (result) => {
             console.log('Key point saved successfully:', result);
 
+            this.loadKeyPoints();
+
             this.keyPointSuccessMessage = 'Key point added successfully!';
             this.keyPointErrorMessage = '';
 
@@ -282,5 +286,20 @@ export class CreateTour implements AfterViewInit {
 
     this.keyPointErrorMessage = '';
     this.keyPointSuccessMessage = ''; 
+  }
+
+  loadKeyPoints(): void {
+    if (!this.createdTourId) return;
+
+    this.tourService.getKeyPoints(this.createdTourId).subscribe({
+      next: (keyPoints) => {
+        console.log('Loaded key points:', keyPoints);
+        this.keyPoints = keyPoints;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error loading key points:', error);
+      }
+    });
   }
 }

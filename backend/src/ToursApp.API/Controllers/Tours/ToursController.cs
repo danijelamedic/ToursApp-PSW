@@ -52,7 +52,7 @@ public class ToursController : ControllerBase
             return BadRequest(result.Error);
         }
 
-        return Ok();
+        return Ok(new { id = result.TourId });
     }
 
 

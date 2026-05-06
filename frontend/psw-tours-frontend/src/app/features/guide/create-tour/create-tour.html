@@ -63,5 +63,50 @@
                 Save draft
             </button>
         </form>
+
+        <div id="map" class="map-container"></div>
+
+        <p *ngIf="keyPoint.latitude !== 0 && keyPoint.longitude !== 0">
+            Selected location: {{ keyPoint.latitude }}, {{ keyPoint.longitude }}
+        </p>
+        
+        <p class="subtitle" *ngIf="keyPoint.latitude === 0 && keyPoint.longitude === 0">
+            No location selected. Click on the map to choose a point.
+        </p>
+
+        <form class="keypoint-card" *ngIf="createdTourId" #keyPointForm="ngForm" (ngSubmit)="addKeyPoint(keyPointForm)">
+            <h2>Add key point</h2>
+            <p class="subtitle">Click on the map to select latitude and longitude.</p>
+        
+            <label>
+                Key point name
+                <input type="text" [(ngModel)]="keyPoint.name" name="keyPointName" required />
+            </label>
+        
+            <label>
+                Description
+                <textarea [(ngModel)]="keyPoint.description" name="keyPointDescription" required></textarea>
+            </label>
+        
+            <label>
+                Image URL
+                <input type="text" [(ngModel)]="keyPoint.imageUrl" name="keyPointImageUrl" />
+            </label>
+        
+            <p *ngIf="keyPoint.latitude !== 0 && keyPoint.longitude !== 0">
+                Selected location: {{ keyPoint.latitude }}, {{ keyPoint.longitude }}
+            </p>
+        
+            <p class="subtitle" *ngIf="keyPoint.latitude === 0 && keyPoint.longitude === 0">
+                No location selected. Click on the map to choose a point.
+            </p>
+        
+            <p class="error-message" *ngIf="keyPointErrorMessage">{{ keyPointErrorMessage }}</p>
+            <p class="success-message" *ngIf="keyPointSuccessMessage">{{ keyPointSuccessMessage }}</p>
+        
+            <button type="submit" class="primary-button">
+                Add key point
+            </button>
+        </form>
     </div>
 </section>

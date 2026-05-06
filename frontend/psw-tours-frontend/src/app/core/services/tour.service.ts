@@ -13,4 +13,8 @@ export class TourService {
   createTour(tour: any) {
     return this.http.post(this.apiUrl, tour);
   }
+
+  addKeyPoint(tourId: number, keyPoint: any) {
+    return this.http.post(`${this.apiUrl}/${tourId}/keypoints`, keyPoint);
+  }
 }

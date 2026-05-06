@@ -17,4 +17,14 @@ export class TourService {
   addKeyPoint(tourId: number, keyPoint: any) {
     return this.http.post(`${this.apiUrl}/${tourId}/keypoints`, keyPoint);
   }
+
+  uploadKeyPointImage(file: File) {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    return this.http.post<{ imageUrl: string }>(
+      `${this.apiUrl}/keypoint-images`,
+      formData
+    );
+  }
 }

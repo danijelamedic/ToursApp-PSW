@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, AfterViewInit, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { TourService } from '../../../core/services/tour.service';
@@ -22,6 +22,9 @@ L.Marker.prototype.options.icon = defaultIcon;
   styleUrl: './create-tour.scss',
 })
 export class CreateTour implements AfterViewInit {
+  
+  @ViewChild('imageInput') imageInput!: ElementRef<HTMLInputElement>;
+
   tour = {
     name: '',
     description: '',
@@ -47,8 +50,10 @@ export class CreateTour implements AfterViewInit {
 
   map: any;
   markers: any[] = [];
+  temporaryMarker: any = null;
 
   createdTourId: number | null = null;
+  selectedImageFile: File | null = null;
 
   keyPoint = {
     name: '',
@@ -157,7 +162,11 @@ export class CreateTour implements AfterViewInit {
   }
 
   addMarker(lat: number, lng: number): void {
-    const marker = L.marker([lat, lng]).addTo(this.map);
+    if (this.temporaryMarker) {
+      this.map.removeLayer(this.temporaryMarker);
+    }
+
+    this.temporaryMarker = L.marker([lat, lng]).addTo(this.map);
 
     this.keyPoint.latitude = lat;
     this.keyPoint.longitude = lng;
@@ -165,16 +174,10 @@ export class CreateTour implements AfterViewInit {
     this.keyPointSuccessMessage = '';
     this.keyPointErrorMessage = '';
 
-    this.markers.push({
-      lat,
-      lng,
-      marker
-    });
-
     this.cdr.detectChanges();
   }
 
-  addKeyPoint(form: NgForm): void {
+  addKeyPoint(form: any) {
     this.keyPointErrorMessage = '';
     this.keyPointSuccessMessage = '';
 
@@ -193,16 +196,59 @@ export class CreateTour implements AfterViewInit {
       return;
     }
 
-    const keyPointToSend = { ...this.keyPoint };
+    if (!this.selectedImageFile) {
+      this.keyPointErrorMessage = 'Image is required.';
+      return;
+    }
 
-    console.log('Sending key point:', keyPointToSend);
-
-    this.tourService.addKeyPoint(this.createdTourId, keyPointToSend).subscribe({
+    this.tourService.uploadKeyPointImage(this.selectedImageFile).subscribe({
       next: (response) => {
         console.log('Key point added successfully:', response);
+        console.log('Saved key point:', this.keyPoint);
 
-        this.keyPointSuccessMessage = 'Key point added successfully! Click on the map to add another one.';
+        const keyPointToSend = {
+          ...this.keyPoint,
+          imageUrl: response.imageUrl
+        };
+
+        console.log('Sending key point:', keyPointToSend);
+
+        this.tourService.addKeyPoint(this.createdTourId!, keyPointToSend).subscribe({
+          next: (result) => {
+            console.log('Key point saved successfully:', result);
+
+            this.keyPointSuccessMessage = 'Key point added successfully!';
+            this.keyPointErrorMessage = '';
+
+            this.temporaryMarker = null;
+
+            this.keyPoint = {
+              name: '',
+              description: '',
+              imageUrl: '',
+              latitude: 0,
+              longitude: 0
+            };
+
+            this.selectedImageFile = null;
+
+            if (this.imageInput) {
+              this.imageInput.nativeElement.value = '';
+            }
+
+            form.resetForm();
+            this.cdr.detectChanges();
+          },
+          error: (error) => {
+            console.error('Error saving key point:', error);
+            this.keyPointErrorMessage = 'Failed to add key point.';
+          }
+        });
+
+        this.keyPointSuccessMessage = '';
         this.keyPointErrorMessage = '';
+
+        this.temporaryMarker = null;
 
         this.keyPoint = {
           name: '',
@@ -212,17 +258,29 @@ export class CreateTour implements AfterViewInit {
           longitude: 0
         };
 
-        form.resetForm({
-          keyPointName: '',
-          keyPointDescription: '',
-          keyPointImageUrl: ''
-        });
+        this.selectedImageFile = null;
+
+        if (this.imageInput) {
+          this.imageInput.nativeElement.value = '';
+        }
+
+        form.resetForm();
+        this.cdr.detectChanges();
+        
       },
-      error: (error) => {
-        console.error('Error adding key point:', error);
-        this.keyPointSuccessMessage = '';
-        this.keyPointErrorMessage = 'Failed to add key point.';
+      error: () => {
+        this.keyPointErrorMessage = "Image upload failed.";
       }
     });
+  }
+
+  onImageSelected(event: any) {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedImageFile = file;
+    }
+
+    this.keyPointErrorMessage = '';
+    this.keyPointSuccessMessage = ''; 
   }
 }

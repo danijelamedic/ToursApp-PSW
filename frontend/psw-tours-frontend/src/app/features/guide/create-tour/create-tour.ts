@@ -51,6 +51,8 @@ export class CreateTour implements AfterViewInit {
   map: any;
   markers: any[] = [];
   temporaryMarker: any = null;
+  routeLine: L.Polyline | null = null;
+  savedMarkers: L.Marker[] = [];
 
   createdTourId: number | null = null;
   selectedImageFile: File | null = null;
@@ -67,6 +69,11 @@ export class CreateTour implements AfterViewInit {
   keyPointSuccessMessage = '';
 
   keyPoints: any[] = [];
+
+  publishSuccessMessage = '';
+  publishErrorMessage = '';
+  isPublished = false;
+  createdTourName = '';
 
   createTour(form: NgForm): void {
     this.submitted = true;
@@ -97,12 +104,42 @@ export class CreateTour implements AfterViewInit {
 
     this.tourService.createTour(formattedTour).subscribe({
       next: (response: any) => {
+
+        this.resetMapForNewTour();
+
+        this.keyPoints = [];
+        this.isPublished = false;
+
+        this.publishSuccessMessage = '';
+        this.publishErrorMessage = '';
+
+        if (this.routeLine) {
+          this.map.removeLayer(this.routeLine);
+          this.routeLine = null;
+        }
+
+        this.savedMarkers.forEach(marker => {
+          this.map.removeLayer(marker);
+        });
+
+        this.savedMarkers = [];
+
+        if (this.temporaryMarker) {
+          this.map.removeLayer(this.temporaryMarker);
+          this.temporaryMarker = null;
+        }
+        
         console.log('Tour created successfully:', response);
 
         this.createdTourId = response.id;
 
         this.successMessage = 'Tour created successfully! You can now add key points.';
         this.errorMessage = '';
+       
+        this.createdTourName = this.tour.name;
+        this.isPublished = false;
+        this.publishSuccessMessage = '';
+        this.publishErrorMessage = '';
 
         this.tour = {
           name: '',
@@ -217,9 +254,15 @@ export class CreateTour implements AfterViewInit {
 
         this.tourService.addKeyPoint(this.createdTourId!, keyPointToSend).subscribe({
           next: (result) => {
+            
             console.log('Key point saved successfully:', result);
 
             this.loadKeyPoints();
+
+            if (this.temporaryMarker) {
+              this.map.removeLayer(this.temporaryMarker);
+              this.temporaryMarker = null;
+            }
 
             this.keyPointSuccessMessage = 'Key point added successfully!';
             this.keyPointErrorMessage = '';
@@ -294,11 +337,118 @@ export class CreateTour implements AfterViewInit {
     this.tourService.getKeyPoints(this.createdTourId).subscribe({
       next: (keyPoints) => {
         console.log('Loaded key points:', keyPoints);
+
         this.keyPoints = keyPoints;
+
+        this.renderSavedKeyPoints();
+        this.drawRoute();
+
         this.cdr.detectChanges();
       },
       error: (error) => {
         console.error('Error loading key points:', error);
+      }
+    });
+  }
+
+  renderSavedKeyPoints(): void {
+    this.savedMarkers.forEach(marker => {
+      this.map.removeLayer(marker);
+    });
+
+    this.savedMarkers = [];
+
+    this.keyPoints.forEach((keyPoint, index) => {
+      const marker = L.marker([keyPoint.latitude, keyPoint.longitude])
+        .addTo(this.map)
+        .bindPopup(`${index + 1}. ${keyPoint.name}`);
+
+      this.savedMarkers.push(marker);
+    });
+  }
+
+  drawRoute(): void {
+    if (this.routeLine) {
+      this.map.removeLayer(this.routeLine);
+    }
+
+    if (this.keyPoints.length < 2) {
+      return;
+    }
+
+    const routeCoordinates: L.LatLngExpression[] = this.keyPoints.map(keyPoint => [
+      keyPoint.latitude,
+      keyPoint.longitude
+    ]);
+
+    this.routeLine = L.polyline(routeCoordinates, {
+      weight: 4
+    }).addTo(this.map);
+
+    this.map.fitBounds(this.routeLine.getBounds(), {
+      padding: [30, 30]
+    });
+  }
+
+  canPublish(): boolean {
+    return !!this.createdTourId && this.keyPoints.length >= 2 && !this.isPublished;
+  }
+
+  publishTour(): void {
+    if (!this.createdTourId || this.isPublished) return;
+
+    this.tourService.publishTour(this.createdTourId).subscribe({
+      next: () => {
+        this.isPublished = true;
+        this.publishSuccessMessage = 'Tour published successfully!';
+        this.publishErrorMessage = '';
+
+        this.keyPointSuccessMessage = '';
+        this.keyPointErrorMessage = '';
+
+        console.log('Tour published');
+
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.publishErrorMessage =
+          error?.error?.message || error?.error || 'Tour cannot be published.';
+
+        this.publishSuccessMessage = '';
+
+        console.error('Error publishing tour:', error);
+
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  resetMapForNewTour(): void {
+    this.keyPoints = [];
+
+    this.routeLine = null;
+    this.savedMarkers = [];
+    this.markers = [];
+    this.temporaryMarker = null;
+
+    this.keyPoint = {
+      name: '',
+      description: '',
+      imageUrl: '',
+      latitude: 0,
+      longitude: 0
+    };
+
+    this.selectedImageFile = null;
+
+    this.publishSuccessMessage = '';
+    this.publishErrorMessage = '';
+    this.keyPointSuccessMessage = '';
+    this.keyPointErrorMessage = '';
+
+    this.map.eachLayer((layer: any) => {
+      if (layer instanceof L.Marker || layer instanceof L.Polyline) {
+        this.map.removeLayer(layer);
       }
     });
   }

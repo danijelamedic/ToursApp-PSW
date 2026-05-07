@@ -124,3 +124,33 @@ textarea {
     border-radius: 8px;
     margin-top: 0.5rem;
 }
+
+.publish-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.keypoint-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.publish-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tour-status {
+    color: var(--muted-text);
+    margin-bottom: 1rem;
+}
+
+.tour-status strong {
+    color: var(--text);
+}
+
+.tour-status strong.published {
+    color: var(--success-text);
+}

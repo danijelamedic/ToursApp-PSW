@@ -31,4 +31,11 @@ export class TourService {
   getKeyPoints(tourId: number) {
     return this.http.get<any[]>(`${this.apiUrl}/${tourId}/keypoints`);
   }
+
+  publishTour(id: number) {
+    return this.http.post(
+      `${this.apiUrl}/${id}/publish`,
+      {}
+    );
+  }
 }

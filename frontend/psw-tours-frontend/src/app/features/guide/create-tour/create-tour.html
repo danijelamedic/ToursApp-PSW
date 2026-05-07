@@ -83,7 +83,7 @@
                 </p>
 
                 <!-- ADD KEYPOINT -->
-                <form class="keypoint-card" *ngIf="createdTourId" #keyPointForm="ngForm"
+                <form class="keypoint-card" *ngIf="createdTourId && !isPublished" #keyPointForm="ngForm"
                     (ngSubmit)="addKeyPoint(keyPointForm)">
                     <h2>Add key point</h2>
                     <p class="subtitle">Click on the map to select latitude and longitude.</p>
@@ -114,9 +114,23 @@
                     <p class="error-message" *ngIf="keyPointErrorMessage">{{ keyPointErrorMessage }}</p>
                     <p class="success-message" *ngIf="keyPointSuccessMessage">{{ keyPointSuccessMessage }}</p>
 
-                    <button type="submit" class="primary-button">
-                        Add key point
-                    </button>
+                    <div class="keypoint-actions">
+                        <button type="submit" class="primary-button">
+                            Add key point
+                        </button>
+                    
+                        <button type="button" class="primary-button publish-button" [disabled]="!canPublish()" (click)="publishTour()">
+                            Publish tour
+                        </button>
+                    </div>
+
+                    <p class="success-message" *ngIf="publishSuccessMessage">
+                        {{ publishSuccessMessage }}
+                    </p>
+                    
+                    <p class="error-message" *ngIf="publishErrorMessage">
+                        {{ publishErrorMessage }}
+                    </p>
                 </form>
             </div>
         </div>
@@ -124,7 +138,17 @@
         <!-- RIGHT PANEL -->
         <div class="right-panel" *ngIf="keyPoints.length > 0">
             <div class="keypoints-list-card">
-                <h2>Key points</h2>
+                <h2>
+                    Key points
+                    <span *ngIf="createdTourName">- {{ createdTourName }}</span>
+                </h2>
+                
+                <p class="tour-status" *ngIf="createdTourId">
+                    Status:
+                    <strong [class.published]="isPublished">
+                        {{ isPublished ? 'Published' : 'Draft' }}
+                    </strong>
+                </p>
 
                 <div class="keypoint-item" *ngFor="let kp of keyPoints; let i = index">
                     <div class="kp-header">

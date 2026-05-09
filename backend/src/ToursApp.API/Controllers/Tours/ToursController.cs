@@ -162,4 +162,46 @@ public class ToursController : ControllerBase
         return Ok(response);
     }
 
+    [HttpGet("{tourId:long}")]
+    [Authorize(Roles = "Guide")]
+    public async Task<IActionResult> GetTourDetails(long tourId)
+    {
+        var guideIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!long.TryParse(guideIdClaim, out var guideId))
+        {
+            return Unauthorized();
+        }
+
+        var tour = await _tourRepository.GetByIdAsync(tourId);
+
+        if (tour == null)
+            return NotFound();
+
+        if (tour.GuideId != guideId)
+            return Forbid();
+
+        var response = new
+        {
+            Id = tour.Id,
+            Name = tour.Name,
+            Description = tour.Description,
+            Difficulty = tour.Difficulty.ToString(),
+            Category = tour.Category.ToString(),
+            Price = tour.Price,
+            Date = tour.Date,
+            Status = tour.Status.ToString(),
+            KeyPoints = tour.KeyPoints.Select(kp => new
+            {
+                Id = kp.Id,
+                Name = kp.Name,
+                Description = kp.Description,
+                ImageUrl = kp.ImageUrl,
+                Latitude = kp.Latitude,
+                Longitude = kp.Longitude
+            })
+        };
+
+        return Ok(response);
+    }
 }

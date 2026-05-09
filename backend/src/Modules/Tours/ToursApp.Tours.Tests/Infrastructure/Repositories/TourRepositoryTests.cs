@@ -63,4 +63,47 @@ public class TourRepositoryTests
         Assert.All(result, tour => Assert.Equal(guideId, tour.GuideId));
         Assert.DoesNotContain(result, tour => tour.GuideId == otherGuideId);
     }
+
+    [Fact]
+    public async Task GetByIdAsync_ReturnsTourWithKeyPoints()
+    {
+        using var dbContext = CreateDbContext();
+        var repository = new TourRepository(dbContext);
+
+        var tour = new Tour(
+            "Test tour",
+            "Test description",
+            TourDifficulty.Easy,
+            TourCategory.Nature,
+            50,
+            DateTime.UtcNow.AddDays(5),
+            1);
+
+        await repository.AddAsync(tour);
+
+        var keyPoint1 = new KeyPoint(
+            "Point 1",
+            "Description 1",
+            "/images/point1.jpg",
+            45.2671,
+            19.8335,
+            tour.Id);
+
+        var keyPoint2 = new KeyPoint(
+            "Point 2",
+            "Description 2",
+            "/images/point2.jpg",
+            45.2600,
+            19.8400,
+            tour.Id);
+
+        await repository.AddKeyPointAsync(keyPoint1);
+        await repository.AddKeyPointAsync(keyPoint2);
+
+        var result = await repository.GetByIdAsync(tour.Id);
+
+        Assert.NotNull(result);
+        Assert.Equal(tour.Id, result.Id);
+        Assert.Equal(2, result.KeyPoints.Count);
+    }
 }

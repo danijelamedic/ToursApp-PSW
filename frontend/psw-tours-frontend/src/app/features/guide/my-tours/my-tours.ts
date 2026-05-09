@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GuideTour, TourService } from '../../../core/services/tour.service';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-my-tours',
@@ -15,9 +16,13 @@ export class MyTours implements OnInit {
   isLoading = false;
   sortOrder = 'newest';
 
+  filteredTours: GuideTour[] = [];
+  statusFilter = 'all';
+
   constructor(
     private tourService: TourService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -32,7 +37,7 @@ export class MyTours implements OnInit {
       next: (tours) => {
         console.log('Loaded tours in component:', tours);
         this.tours = tours;
-        this.sortTours();
+        this.applyFilters();
         this.isLoading = false;
         this.cdr.detectChanges();
         console.log('isLoading:', this.isLoading);
@@ -46,7 +51,27 @@ export class MyTours implements OnInit {
   }
 
   sortTours(): void {
-    this.tours.sort((a, b) => {
+    this.sortFilteredTours();
+  }
+
+  goToDetails(tourId: number): void {
+    this.router.navigate(['/guide/tours', tourId]);
+  }
+
+  applyFilters(): void {
+    this.filteredTours = this.tours.filter(tour => {
+      if (this.statusFilter === 'all') {
+        return true;
+      }
+
+      return tour.status === this.statusFilter;
+    });
+
+    this.sortFilteredTours();
+  }
+
+  sortFilteredTours(): void {
+    this.filteredTours.sort((a, b) => {
       const firstDate = new Date(a.date).getTime();
       const secondDate = new Date(b.date).getTime();
 

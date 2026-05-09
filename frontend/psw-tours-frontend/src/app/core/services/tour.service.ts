@@ -13,6 +13,25 @@ export interface GuideTour {
   keyPointCount: number;
 }
 
+export interface TourDetails {
+  id: number;
+  name: string;
+  description: string;
+  difficulty: string;
+  category: string;
+  price: number;
+  date: string;
+  status: string;
+  keyPoints: {
+    id: number;
+    name: string;
+    description: string;
+    imageUrl: string;
+    latitude: number;
+    longitude: number;
+  }[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -54,5 +73,9 @@ export class TourService {
   getMyTours() {
     console.log('Calling get my tours endpoint');
     return this.http.get<GuideTour[]>(`${this.apiUrl}/my`);
+  }
+
+  getTourDetails(id: number) {
+    return this.http.get<TourDetails>(`${this.apiUrl}/${id}`);
   }
 }

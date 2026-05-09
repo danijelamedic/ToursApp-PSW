@@ -103,20 +103,23 @@ h1 {
     background: var(--error-bg);
 }
 
-.sort-section {
+.sort-section,
+.filter-section {
     display: flex;
     align-items: center;
     gap: 12px;
     margin: 18px 0 28px;
 }
 
-.sort-section label {
+.sort-section label,
+.filter-section label {
     font-weight: 700;
     color: var(--text);
     font-size: 14px;
 }
 
-.sort-section select {
+.sort-section select,
+.filter-section select {
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 8px 34px 8px 12px;
@@ -130,4 +133,11 @@ h1 {
 
 .sort-section select:focus {
     border-color: var(--primary);
+}
+
+.controls-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin: 18px 0 28px;
 }

@@ -4,26 +4,37 @@
         <h1>My tours</h1>
         <p class="subtitle">View all tours you created.</p>
 
-        <div class="sort-section">
-            <label for="sort">Sort by date:</label>
-        
-            <select id="sort" [(ngModel)]="sortOrder" (change)="sortTours()">
-                <option value="newest">Newest first</option>
-                <option value="oldest">Oldest first</option>
-            </select>
+        <div class="controls-row">
+            <div class="sort-section">
+                <label for="sort">Sort by date:</label>
+            
+                <select id="sort" [(ngModel)]="sortOrder" (change)="sortTours()">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                </select>
+            </div>
+            <div class="filter-section">
+                <label for="status">Status:</label>
+            
+                <select id="status" [(ngModel)]="statusFilter" (change)="applyFilters()">
+                    <option value="all">All</option>
+                    <option value="Draft">Draft</option>
+                    <option value="Published">Published</option>
+                </select>
+            </div>
         </div>
     </div>
 
     <p class="loading-message" *ngIf="isLoading">Loading tours...</p>
     <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-    <div class="empty-state" *ngIf="!isLoading && tours.length === 0">
+    <div class="empty-state" *ngIf="!isLoading && filteredTours.length === 0">
         <h2>No tours yet</h2>
         <p>Create your first tour and it will appear here.</p>
     </div>
 
-    <div class="tour-grid" *ngIf="tours.length > 0">
-        <article class="tour-card" *ngFor="let tour of tours">
+    <div class="tour-grid" *ngIf="filteredTours.length > 0">
+        <article class="tour-card" *ngFor="let tour of filteredTours">
             <div class="tour-card-header">
                 <span class="status-badge" [class.published]="tour.status === 'Published'">
                     {{ tour.status }}
@@ -41,7 +52,7 @@
                 <span>Key points: {{ tour.keyPointCount }}</span>
             </div>
 
-            <button type="button" class="secondary-button">
+            <button type="button" class="secondary-button" (click)="goToDetails(tour.id)">
                 Details
             </button>
         </article>

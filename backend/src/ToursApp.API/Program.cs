@@ -4,10 +4,16 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using System.Text.Json.Serialization;
-using ToursApp.Users.Application.Features.Authentication.Login;
-using ToursApp.Users.Application.Features.Authentication.Register;
+using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
+using ToursApp.Tours.Application.Features.Tours.CreateTour;
+using ToursApp.Tours.Application.Features.Tours.PublishTour;
+using ToursApp.Tours.Application.Interfaces;
+using ToursApp.Tours.Infrastructure.Data;
+using ToursApp.Tours.Infrastructure.Repositories;
 using ToursApp.Users.Application.Features.Administration.GetBlockedUsers;
 using ToursApp.Users.Application.Features.Administration.UnblockUser;
+using ToursApp.Users.Application.Features.Authentication.Login;
+using ToursApp.Users.Application.Features.Authentication.Register;
 using ToursApp.Users.Application.Interfaces;
 using ToursApp.Users.Infrastructure.Data;
 using ToursApp.Users.Infrastructure.Repositories;
@@ -61,11 +67,21 @@ builder.Services.AddSwaggerGen(options =>
 builder.Services.AddDbContext<UsersDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddDbContext<ToursDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddScoped<RegisterTouristHandler>();
 builder.Services.AddScoped<LoginHandler>();
+builder.Services.AddScoped<CreateTourHandler>();
+builder.Services.AddScoped<AddKeyPointHandler>();
+builder.Services.AddScoped<PublishTourHandler>();
+
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ITourRepository, TourRepository>();
+
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IJwtGenerator, JwtGenerator>();
+
 
 var jwtKey = builder.Configuration["Jwt:Key"]
              ?? throw new InvalidOperationException("JWT key is not configured.");
@@ -115,6 +131,8 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

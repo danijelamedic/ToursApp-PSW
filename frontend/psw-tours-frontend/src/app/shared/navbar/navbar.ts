@@ -14,7 +14,13 @@ export class Navbar {
   constructor(
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) { }
+  
+  role: string | null = null;
+
+  ngOnInit(): void {
+    this.role = this.authService.getRole();
+  }
 
   isLoggedIn(): boolean {
     return !!this.authService.getToken();

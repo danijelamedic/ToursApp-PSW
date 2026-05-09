@@ -1,0 +1,13 @@
+﻿using ToursApp.Tours.Core.Domain.Tours;
+
+namespace ToursApp.Tours.Application.Interfaces;
+
+public interface ITourRepository
+{
+    Task AddAsync(Tour tour);
+    Task<Tour?> GetByIdAsync(long id);
+    Task AddKeyPointAsync(KeyPoint keyPoint);
+    Task UpdateAsync(Tour tour);
+    Task<List<KeyPoint>> GetKeyPointsByTourIdAsync(long tourId);
+    Task<List<Tour>> GetByGuideIdAsync(long guideId);
+}

@@ -38,4 +38,21 @@ public class TourRepository : ITourRepository
         _dbContext.Tours.Update(tour);
         await _dbContext.SaveChangesAsync();
     }
+
+    public async Task<List<KeyPoint>> GetKeyPointsByTourIdAsync(long tourId)
+    {
+        return await _dbContext.KeyPoints
+            .Where(kp => kp.TourId == tourId)
+            .OrderBy(kp => kp.Id)
+            .ToListAsync();
+    }
+
+    public async Task<List<Tour>> GetByGuideIdAsync(long guideId)
+    {
+        return await _dbContext.Tours
+            .Include(t => t.KeyPoints)
+            .Where(t => t.GuideId == guideId)
+            .OrderByDescending(t => t.Date)
+            .ToListAsync();
+    }
 }

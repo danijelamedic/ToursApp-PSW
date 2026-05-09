@@ -1,0 +1,169 @@
+.tour-details-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.back-button {
+    margin-bottom: 2rem;
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.75rem;
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        color: var(--text);
+    }
+}
+
+.description {
+    max-width: 700px;
+    color: var(--muted-text);
+    line-height: 1.6;
+}
+
+.status-badge {
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    &.published {
+        background: #dff5e5;
+        color: #1b7a3d;
+    }
+
+    &.draft {
+        background: #fff1c9;
+        color: #8a6500;
+    }
+}
+
+.details-grid {
+    margin-top: 2.5rem;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.5rem;
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        color: var(--text);
+    }
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #eef1f0;
+
+    span {
+        color: var(--muted-text);
+    }
+
+    strong {
+        color: var(--text);
+    }
+}
+
+.keypoint-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eef1f0;
+
+    p {
+        margin: 0.5rem 0;
+        color: var(--muted-text);
+    }
+}
+
+.keypoint-image {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}
+
+.keypoint-card {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+}
+
+.keypoint-content h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.coordinates {
+    font-size: 0.85rem;
+    color: var(--primary);
+}
+
+.empty-state {
+    color: var(--muted-text);
+    font-style: italic;
+}
+
+@media (max-width: 900px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .title-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.map-card {
+    margin-top: 2rem;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 1.5rem;
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+    }
+}
+
+#tour-map {
+    height: 500px;
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+}
+

@@ -4,12 +4,15 @@ public class CreateTourResult
 {
     public bool Success { get; set; }
     public string? Error { get; set; }
-
-    public static CreateTourResult Ok()
+    public long? TourId { get; set; }
+    public static CreateTourResult Ok(long tourId)
     {
-        return new CreateTourResult { Success = true };
+        return new CreateTourResult
+        {
+            Success = true,
+            TourId = tourId
+        };
     }
-
     public static CreateTourResult Fail(string error)
     {
         return new CreateTourResult

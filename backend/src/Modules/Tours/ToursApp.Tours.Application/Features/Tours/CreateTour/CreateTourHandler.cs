@@ -27,7 +27,7 @@ public class CreateTourHandler
 
             await _tourRepository.AddAsync(tour);
 
-            return CreateTourResult.Ok();
+            return CreateTourResult.Ok(tour.Id);
         }
         catch (ArgumentException ex)
         {

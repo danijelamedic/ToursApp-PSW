@@ -15,6 +15,11 @@
         
             <!-- Ako JESTE ulogovan -->
             <ng-template #loggedIn>
+                <ng-container *ngIf="role === 'Guide'">
+                    <a routerLink="/guide" class="nav-link">Guide home</a>
+                    <a routerLink="/guide/create-tour" class="nav-link">Create tour</a>
+                </ng-container>
+            
                 <button class="primary-button" (click)="logout()">Logout</button>
             </ng-template>
         

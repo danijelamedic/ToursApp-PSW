@@ -1,0 +1,93 @@
+<section class="tour-details-page" *ngIf="tour">
+
+    <button type="button" class="back-button" (click)="goBack()">
+        ← Back to my tours
+    </button>
+
+    <div class="tour-header">
+        <div>
+            <p class="eyebrow">Tour details</p>
+
+            <div class="title-row">
+                <h1>{{ tour.name }}</h1>
+
+                <span class="status-badge" [class.published]="tour.status === 'Published'"
+                    [class.draft]="tour.status === 'Draft'">
+                    {{ tour.status }}
+                </span>
+            </div>
+
+            <p class="description">
+                {{ tour.description }}
+            </p>
+        </div>
+    </div>
+
+    <div class="details-grid">
+
+        <div class="info-card">
+            <h3>General information</h3>
+
+            <div class="info-row">
+                <span>Category</span>
+                <strong>{{ tour.category }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Difficulty</span>
+                <strong>{{ tour.difficulty }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Date</span>
+                <strong>{{ tour.date | date:'mediumDate' }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Price</span>
+                <strong>{{ tour.price }} €</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Key points</span>
+                <strong>{{ tour.keyPoints.length }}</strong>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>Key points</h3>
+
+            <div class="keypoint-card" *ngFor="let keyPoint of tour.keyPoints; let i = index">
+
+                <img *ngIf="keyPoint.imageUrl" [src]="'https://localhost:7041' + keyPoint.imageUrl" [alt]="keyPoint.name"
+                    class="keypoint-image" />
+                
+                <div class="keypoint-content">
+                    <span class="keypoint-number">#{{ i + 1 }}</span>
+                
+                    <h3>{{ keyPoint.name }}</h3>
+                
+                    <p class="keypoint-description">
+                        {{ keyPoint.description }}
+                    </p>
+                
+                    <p class="coordinates">
+                        {{ keyPoint.latitude }},
+                        {{ keyPoint.longitude }}
+                    </p>
+                </div>
+            </div>
+
+            <p *ngIf="tour.keyPoints.length === 0" class="empty-state">
+                No key points added yet.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="map-card" *ngIf="tour.keyPoints.length > 0">
+        <h3>Tour route</h3>
+        <div id="tour-map"></div>
+    </div>
+
+</section>

@@ -3,9 +3,11 @@ import { Home } from './features/home/home';
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
 import { TouristHome } from './features/tourist/tourist-home/tourist-home';
-import { GuideHome } from './features/guide/guide-home/guide-home';
+import { TourDetails } from './features/guide/tour-details/tour-details';
 import { AdminHome } from './features/admin/admin-home/admin-home';
 import { authGuard } from './core/guards/auth-guard';
+import { CreateTour } from './features/guide/create-tour/create-tour';
+import { MyTours } from './features/guide/my-tours/my-tours';
 
 export const routes: Routes = [
   {
@@ -28,7 +30,19 @@ export const routes: Routes = [
   },
   {
     path: 'guide',
-    component: GuideHome,
+    component: MyTours, //GuideHome
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
+  },
+  {
+    path: 'guide/create-tour',
+    component: CreateTour,
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
+  },
+  {
+    path: 'guide/tours/:id',
+    component: TourDetails,
     canActivate: [authGuard],
     data: { roles: ['Guide'] }
   },

@@ -7,6 +7,7 @@ import { GuideHome } from './features/guide/guide-home/guide-home';
 import { AdminHome } from './features/admin/admin-home/admin-home';
 import { authGuard } from './core/guards/auth-guard';
 import { CreateTour } from './features/guide/create-tour/create-tour';
+import { MyTours } from './features/guide/my-tours/my-tours';
 
 export const routes: Routes = [
   {
@@ -29,7 +30,7 @@ export const routes: Routes = [
   },
   {
     path: 'guide',
-    component: GuideHome,
+    component: MyTours, //GuideHome
     canActivate: [authGuard],
     data: { roles: ['Guide'] }
   },

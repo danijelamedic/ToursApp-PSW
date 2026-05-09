@@ -1,6 +1,18 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 
+export interface GuideTour {
+  id: number;
+  name: string;
+  description: string;
+  difficulty: string;
+  category: string;
+  price: number;
+  date: string;
+  status: string;
+  keyPointCount: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -37,5 +49,10 @@ export class TourService {
       `${this.apiUrl}/${id}/publish`,
       {}
     );
+  }
+
+  getMyTours() {
+    console.log('Calling get my tours endpoint');
+    return this.http.get<GuideTour[]>(`${this.apiUrl}/my`);
   }
 }

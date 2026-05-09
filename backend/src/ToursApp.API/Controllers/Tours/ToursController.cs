@@ -132,4 +132,34 @@ public class ToursController : ControllerBase
 
         return Ok(response);
     }
+
+    [HttpGet("my")]
+    [Authorize(Roles = "Guide")]
+    public async Task<IActionResult> GetMyTours()
+    {
+        var guideIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!long.TryParse(guideIdClaim, out var guideId))
+        {
+            return Unauthorized();
+        }
+
+        var tours = await _tourRepository.GetByGuideIdAsync(guideId);
+
+        var response = tours.Select(t => new TourResponseDTO
+        {
+            Id = t.Id,
+            Name = t.Name,
+            Description = t.Description,
+            Difficulty = t.Difficulty.ToString(),
+            Category = t.Category.ToString(),
+            Price = t.Price,
+            Date = t.Date,
+            Status = t.Status.ToString(),
+            KeyPointCount = t.KeyPoints.Count
+        }).ToList();
+
+        return Ok(response);
+    }
+
 }

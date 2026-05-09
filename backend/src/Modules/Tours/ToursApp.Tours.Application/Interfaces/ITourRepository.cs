@@ -9,4 +9,5 @@ public interface ITourRepository
     Task AddKeyPointAsync(KeyPoint keyPoint);
     Task UpdateAsync(Tour tour);
     Task<List<KeyPoint>> GetKeyPointsByTourIdAsync(long tourId);
+    Task<List<Tour>> GetByGuideIdAsync(long guideId);
 }

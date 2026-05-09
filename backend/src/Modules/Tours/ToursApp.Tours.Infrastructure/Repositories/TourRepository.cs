@@ -46,4 +46,13 @@ public class TourRepository : ITourRepository
             .OrderBy(kp => kp.Id)
             .ToListAsync();
     }
+
+    public async Task<List<Tour>> GetByGuideIdAsync(long guideId)
+    {
+        return await _dbContext.Tours
+            .Include(t => t.KeyPoints)
+            .Where(t => t.GuideId == guideId)
+            .OrderByDescending(t => t.Date)
+            .ToListAsync();
+    }
 }

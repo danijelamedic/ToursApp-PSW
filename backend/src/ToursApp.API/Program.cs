@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json.Serialization;
 using ToursApp.Shopping.Application.Features.AddTourToCart;
 using ToursApp.Shopping.Application.Features.GetCart;
+using ToursApp.Shopping.Application.Features.RemoveFromCart;
 using ToursApp.Shopping.Application.Interfaces;
 using ToursApp.Shopping.Infrastructure.Data;
 using ToursApp.Shopping.Infrastructure.Repositories;
@@ -90,6 +91,7 @@ builder.Services.AddScoped<GetPublishedToursHandler>();
 builder.Services.AddScoped<GetPublishedTourDetailsHandler>();
 builder.Services.AddScoped<AddTourToCartHandler>();
 builder.Services.AddScoped<GetCartHandler>();
+builder.Services.AddScoped<RemoveFromCartHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();

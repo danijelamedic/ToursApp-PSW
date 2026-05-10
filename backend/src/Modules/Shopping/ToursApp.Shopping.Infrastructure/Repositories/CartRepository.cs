@@ -34,4 +34,19 @@ public class CartRepository : ICartRepository
             .Where(x => x.TouristId == touristId)
             .ToListAsync();
     }
+
+    public async Task<CartItem?> GetAsync(long touristId, long tourId)
+    {
+        return await _dbContext.CartItems
+            .FirstOrDefaultAsync(x =>
+                x.TouristId == touristId &&
+                x.TourId == tourId);
+    }
+
+    public async Task DeleteAsync(CartItem cartItem)
+    {
+        _dbContext.CartItems.Remove(cartItem);
+
+        await _dbContext.SaveChangesAsync();
+    }
 }

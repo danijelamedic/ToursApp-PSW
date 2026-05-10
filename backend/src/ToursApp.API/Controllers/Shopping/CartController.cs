@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using ToursApp.Shopping.Application.Features.AddTourToCart;
 using ToursApp.Shopping.Application.Features.GetCart;
+using ToursApp.Shopping.Application.Features.RemoveFromCart;
 
 namespace ToursApp.API.Controllers.Shopping;
 
@@ -13,11 +14,16 @@ public class CartController : ControllerBase
 {
     private readonly AddTourToCartHandler _addTourToCartHandler;
     private readonly GetCartHandler _getCartHandler;
+    private readonly RemoveFromCartHandler _removeFromCartHandler;
 
-    public CartController(AddTourToCartHandler addTourToCartHandler, GetCartHandler getCartHandler)
+    public CartController(
+            AddTourToCartHandler addTourToCartHandler,
+            GetCartHandler getCartHandler,
+            RemoveFromCartHandler removeFromCartHandler)
     {
         _addTourToCartHandler = addTourToCartHandler;
         _getCartHandler = getCartHandler;
+        _removeFromCartHandler = removeFromCartHandler;
     }
 
     [HttpPost("{tourId:long}")]
@@ -57,5 +63,29 @@ public class CartController : ControllerBase
         var cart = await _getCartHandler.Handle(new GetCartQuery(touristId));
 
         return Ok(cart);
+    }
+
+
+    [HttpDelete("{tourId:long}")]
+    public async Task<IActionResult> RemoveFromCart(long tourId)
+    {
+        var touristIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!long.TryParse(touristIdClaim, out var touristId))
+        {
+            return Unauthorized();
+        }
+
+        try
+        {
+            await _removeFromCartHandler.Handle(
+                new RemoveFromCartCommand(touristId, tourId));
+
+            return Ok(new { message = "Tour removed from cart." });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
     }
 }

@@ -23,6 +23,12 @@ using ToursApp.Users.Infrastructure.Data;
 using ToursApp.Users.Infrastructure.Repositories;
 using ToursApp.Users.Infrastructure.Security;
 
+using ToursApp.Shopping.Application.Interfaces;
+using ToursApp.Shopping.Infrastructure.Data;
+using ToursApp.Shopping.Infrastructure.Repositories;
+using ToursApp.Shopping.Infrastructure.Services;
+using ToursApp.Shopping.Application.Features.AddTourToCart;
+
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
@@ -74,6 +80,9 @@ builder.Services.AddDbContext<UsersDbContext>(options =>
 builder.Services.AddDbContext<ToursDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddDbContext<ShoppingDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddScoped<RegisterTouristHandler>();
 builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<CreateTourHandler>();
@@ -81,9 +90,13 @@ builder.Services.AddScoped<AddKeyPointHandler>();
 builder.Services.AddScoped<PublishTourHandler>();
 builder.Services.AddScoped<GetPublishedToursHandler>();
 builder.Services.AddScoped<GetPublishedTourDetailsHandler>();
+builder.Services.AddScoped<AddTourToCartHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();
+builder.Services.AddScoped<ICartRepository, CartRepository>();
+
+builder.Services.AddScoped<ITourCatalog, TourCatalog>();
 
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IJwtGenerator, JwtGenerator>();

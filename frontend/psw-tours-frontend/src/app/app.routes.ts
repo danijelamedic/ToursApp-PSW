@@ -3,6 +3,7 @@ import { Home } from './features/home/home';
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
 import { TouristHome } from './features/tourist/tourist-home/tourist-home';
+import { TouristTours } from './features/tourist/tourist-tours/tourist-tours';
 import { TourDetails } from './features/guide/tour-details/tour-details';
 import { AdminHome } from './features/admin/admin-home/admin-home';
 import { authGuard } from './core/guards/auth-guard';
@@ -25,6 +26,12 @@ export const routes: Routes = [
   {
     path: 'tourist',
     component: TouristHome,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
+    path: 'tourist/tours',
+    component: TouristTours,
     canActivate: [authGuard],
     data: { roles: ['Tourist'] }
   },

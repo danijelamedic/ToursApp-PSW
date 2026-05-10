@@ -32,6 +32,26 @@ export interface TourDetails {
   }[];
 }
 
+export interface PublishedTour {
+  id: number;
+  name: string;
+  description: string;
+  difficulty: string;
+  category: string;
+  price: number;
+  date: string;
+  status: string;
+  guideId: number;
+  keyPoints: {
+    id: number;
+    name: string;
+    description: string;
+    imageUrl: string;
+    latitude: number;
+    longitude: number;
+  }[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -77,5 +97,9 @@ export class TourService {
 
   getTourDetails(id: number) {
     return this.http.get<TourDetails>(`${this.apiUrl}/${id}`);
+  }
+
+  getPublishedTours() {
+    return this.http.get<PublishedTour[]>(`${this.apiUrl}/published`);
   }
 }

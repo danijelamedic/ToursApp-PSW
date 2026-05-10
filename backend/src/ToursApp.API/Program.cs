@@ -9,6 +9,7 @@ using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
+using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Infrastructure.Data;
 using ToursApp.Tours.Infrastructure.Repositories;
@@ -79,6 +80,7 @@ builder.Services.AddScoped<CreateTourHandler>();
 builder.Services.AddScoped<AddKeyPointHandler>();
 builder.Services.AddScoped<PublishTourHandler>();
 builder.Services.AddScoped<GetPublishedToursHandler>();
+builder.Services.AddScoped<GetPublishedTourDetailsHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();

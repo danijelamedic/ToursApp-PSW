@@ -1,0 +1,87 @@
+<section class="tour-details-page" *ngIf="tour">
+
+    <button type="button" class="back-button" (click)="goBack()">
+        ← Back to tours
+    </button>
+
+    <div class="tour-header">
+
+        <div class="tour-main-info">
+            <p class="eyebrow">Tour details</p>
+
+            <div class="title-row">
+                <h1>{{ tour.name }}</h1>
+
+                <span class="difficulty-badge">
+                    {{ tour.difficulty }}
+                </span>
+            </div>
+
+            <p class="description">
+                {{ tour.description }}
+            </p>
+
+            <div class="header-actions">
+            
+                <button type="button" class="primary-button">
+                    Add to cart
+                </button>
+            
+            </div>
+        </div>
+
+        <div class="tour-summary-card">
+
+            <div class="summary-item">
+                <span>Category</span>
+                <strong>{{ tour.category }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Date</span>
+                <strong>{{ tour.date | date }}</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Price</span>
+                <strong>{{ tour.price }} €</strong>
+            </div>
+
+            <div class="summary-item">
+                <span>Key points</span>
+                <strong>{{ tour.keyPoints.length }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="content-grid">
+
+        <div id="tourist-tour-map" class="tour-map"></div>
+
+        <div class="keypoints-card">
+
+            <h2>Key points</h2>
+
+            <div class="keypoint-item" *ngFor="let keyPoint of tour.keyPoints">
+
+                <div class="keypoint-order">
+                    {{ keyPoint.order }}
+                </div>
+
+                <div class="keypoint-info">
+                    <h3>{{ keyPoint.name }}</h3>
+
+                    <p>
+                        {{ keyPoint.description }}
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

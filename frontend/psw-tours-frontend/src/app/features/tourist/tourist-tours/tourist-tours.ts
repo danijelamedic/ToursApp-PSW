@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TourService, PublishedTour } from '../../../core/services/tour.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-tourist-tours',
@@ -15,7 +16,8 @@ export class TouristTours implements OnInit {
 
   constructor(
     private tourService: TourService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private router: Router
   ) { }
 
   ngOnInit(): void {
@@ -49,6 +51,7 @@ export class TouristTours implements OnInit {
 
   viewDetails(tourId: number): void {
     console.log('View details for tour', tourId);
+    this.router.navigate(['/tourist/tours', tourId]);
   }
 
   addToCart(tourId: number): void {

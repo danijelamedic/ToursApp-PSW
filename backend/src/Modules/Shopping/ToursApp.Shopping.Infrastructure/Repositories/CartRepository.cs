@@ -27,4 +27,11 @@ public class CartRepository : ICartRepository
         await _dbContext.CartItems.AddAsync(cartItem);
         await _dbContext.SaveChangesAsync();
     }
+
+    public async Task<IReadOnlyCollection<CartItem>> GetByTouristIdAsync(long touristId)
+    {
+        return await _dbContext.CartItems
+            .Where(x => x.TouristId == touristId)
+            .ToListAsync();
+    }
 }

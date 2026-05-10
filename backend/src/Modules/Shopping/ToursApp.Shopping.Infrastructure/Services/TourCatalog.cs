@@ -21,4 +21,16 @@ public class TourCatalog : ITourCatalog
                 tour.Id == tourId &&
                 tour.Status == TourStatus.Published);
     }
+
+    public async Task<IReadOnlyCollection<CartTourInfo>> GetTourInfoAsync(IEnumerable<long> tourIds)
+    {
+        return await _toursDbContext.Tours
+            .Where(tour => tourIds.Contains(tour.Id))
+            .Select(tour => new CartTourInfo(
+                tour.Id,
+                tour.Name,
+                tour.Price,
+                tour.Date))
+            .ToListAsync();
+    }
 }

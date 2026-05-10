@@ -6,4 +6,5 @@ public interface ICartRepository
 {
     Task<bool> ExistsAsync(long touristId, long tourId);
     Task AddAsync(CartItem cartItem);
+    Task<IReadOnlyCollection<CartItem>> GetByTouristIdAsync(long touristId);
 }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TourService, PublishedTour } from '../../../core/services/tour.service';
 
@@ -13,7 +13,10 @@ export class TouristTours implements OnInit {
   isLoading = false;
   errorMessage = '';
 
-  constructor(private tourService: TourService) {}
+  constructor(
+    private tourService: TourService,
+    private cdr: ChangeDetectorRef
+  ) { }
 
   ngOnInit(): void {
     this.loadPublishedTours();
@@ -26,16 +29,21 @@ export class TouristTours implements OnInit {
     this.errorMessage = '';
 
     this.tourService.getPublishedTours().subscribe({
-      next: (tours) => {
-        console.log('Published tours loaded:', tours);
-        this.tours = tours;
-        this.isLoading = false;
-      },
+     next: (tours) => {
+      console.log('Published tours loaded:', tours);
+      this.tours = tours;
+      this.isLoading = false;
+      console.log('isLoading after load:', this.isLoading);
+
+      this.cdr.detectChanges();
+    },
       error: (error) => {
-        console.error('Failed to load published tours', error);
-        this.errorMessage = 'Failed to load available tours.';
-        this.isLoading = false;
-      }
+      console.error('Failed to load published tours', error);
+      this.errorMessage = 'Failed to load available tours.';
+      this.isLoading = false;
+
+      this.cdr.detectChanges();
+    }
     });
   }
 

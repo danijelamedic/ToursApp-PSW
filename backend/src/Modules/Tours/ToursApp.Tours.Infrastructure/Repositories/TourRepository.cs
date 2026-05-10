@@ -61,7 +61,10 @@ public class TourRepository : ITourRepository
     {
         return await _dbContext.Tours
             .Include(t => t.KeyPoints)
-            .Where(t => t.Status == TourStatus.Published)
+            .Where(t =>
+                t.Status == TourStatus.Published &&
+                t.Date > DateTime.UtcNow
+            )
             .OrderBy(t => t.Date)
             .ToListAsync();
     }

@@ -95,11 +95,18 @@ export class TourService {
     return this.http.get<GuideTour[]>(`${this.apiUrl}/my`);
   }
 
+  //guide
   getTourDetails(id: number) {
     return this.http.get<TourDetails>(`${this.apiUrl}/${id}`);
   }
 
+  //tourist
   getPublishedTours() {
     return this.http.get<PublishedTour[]>(`${this.apiUrl}/published`);
+  }
+
+  //tourist
+  getPublishedTourDetails(tourId: number) {
+    return this.http.get<any>(`${this.apiUrl}/published/${tourId}`);
   }
 }

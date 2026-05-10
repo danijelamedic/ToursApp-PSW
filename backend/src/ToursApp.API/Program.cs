@@ -4,12 +4,15 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using System.Text.Json.Serialization;
+
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
+using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Infrastructure.Data;
 using ToursApp.Tours.Infrastructure.Repositories;
+
 using ToursApp.Users.Application.Features.Administration.GetBlockedUsers;
 using ToursApp.Users.Application.Features.Administration.UnblockUser;
 using ToursApp.Users.Application.Features.Authentication.Login;
@@ -75,6 +78,7 @@ builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<CreateTourHandler>();
 builder.Services.AddScoped<AddKeyPointHandler>();
 builder.Services.AddScoped<PublishTourHandler>();
+builder.Services.AddScoped<GetPublishedToursHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();

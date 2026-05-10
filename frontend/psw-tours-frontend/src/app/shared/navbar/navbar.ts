@@ -16,12 +16,6 @@ export class Navbar {
     private router: Router
   ) { }
   
-  role: string | null = null;
-
-  ngOnInit(): void {
-    this.role = this.authService.getRole();
-  }
-
   isLoggedIn(): boolean {
     return !!this.authService.getToken();
   }
@@ -29,5 +23,9 @@ export class Navbar {
   logout(): void {
     this.authService.logout();
     this.router.navigate(['/login']);
+  }
+
+  getRole(): string | null {
+    return this.authService.getRole();
   }
 }

@@ -1,0 +1,57 @@
+<section class="tourist-tours-page">
+    <div class="page-header">
+        <p class="eyebrow">Tourist panel</p>
+        <h1>Available tours</h1>
+        <p class="subtitle">Explore published tours and choose your next trip.</p>
+    </div>
+
+    <p class="loading-message" *ngIf="isLoading">Loading tours...</p>
+
+    <p class="error-message" *ngIf="!isLoading && errorMessage">
+        {{ errorMessage }}
+    </p>
+
+    <p class="empty-message" *ngIf="!isLoading && !errorMessage && tours.length === 0">
+        There are no available tours at the moment.
+    </p>
+
+    <div class="tour-grid" *ngIf="!isLoading && !errorMessage && tours.length > 0">
+        <article class="tour-card" *ngFor="let tour of tours">
+            <div class="tour-card-header">
+                <span class="category-badge">{{ tour.category }}</span>
+                <span class="difficulty">{{ tour.difficulty }}</span>
+            </div>
+
+            <h2>{{ tour.name }}</h2>
+
+            <p class="description">
+                {{ tour.description }}
+            </p>
+
+            <div class="tour-info">
+                <span>Date</span>
+                <strong>{{ tour.date | date: 'mediumDate' }}</strong>
+            </div>
+
+            <div class="tour-info">
+                <span>Price</span>
+                <strong>{{ tour.price }} €</strong>
+            </div>
+
+            <div class="tour-info">
+                <span>Key points</span>
+                <strong>{{ tour.keyPoints.length }}</strong>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary-button" (click)="viewDetails(tour.id)">
+                    Details
+                </button>
+
+                <button type="button" class="primary-button" (click)="addToCart(tour.id)">
+                    Add to cart
+                </button>
+            </div>
+        </article>
+    </div>
+</section>

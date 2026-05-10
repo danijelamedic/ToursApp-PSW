@@ -6,23 +6,28 @@
         </div>
 
         <div class="nav-actions">
-        
-            <!-- Ako NIJE ulogovan -->
             <ng-container *ngIf="!isLoggedIn(); else loggedIn">
                 <a routerLink="/login" class="nav-link">Login</a>
                 <a routerLink="/register" class="primary-button">Register</a>
             </ng-container>
-        
-            <!-- Ako JESTE ulogovan -->
+
             <ng-template #loggedIn>
-                <ng-container *ngIf="role === 'Guide'">
-                    <a routerLink="/guide" class="nav-link">Guide home</a>
+                <ng-container *ngIf="getRole() === 'Guide'">
+                    <a routerLink="/guide" class="nav-link">My tours</a>
                     <a routerLink="/guide/create-tour" class="nav-link">Create tour</a>
+                </ng-container>
+            
+                <ng-container *ngIf="getRole() === 'Tourist'">
+                    <a routerLink="/tourist" class="nav-link">Tourist home</a>
+                    <a routerLink="/tourist/tours" class="nav-link">Tours</a>
+                </ng-container>
+            
+                <ng-container *ngIf="getRole() === 'Administrator'">
+                    <a routerLink="/admin" class="nav-link">Admin home</a>
                 </ng-container>
             
                 <button class="primary-button" (click)="logout()">Logout</button>
             </ng-template>
-        
         </div>
     </div>
 </nav>

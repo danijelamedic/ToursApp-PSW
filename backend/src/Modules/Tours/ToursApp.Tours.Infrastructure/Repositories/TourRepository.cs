@@ -1,7 +1,8 @@
-﻿using ToursApp.Tours.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Core.Domain.Tours;
+using ToursApp.Tours.Core.Domain.Tours.Enums;
 using ToursApp.Tours.Infrastructure.Data;
-using Microsoft.EntityFrameworkCore;
 
 namespace ToursApp.Tours.Infrastructure.Repositories;
 
@@ -53,6 +54,15 @@ public class TourRepository : ITourRepository
             .Include(t => t.KeyPoints)
             .Where(t => t.GuideId == guideId)
             .OrderByDescending(t => t.Date)
+            .ToListAsync();
+    }
+
+    public async Task<List<Tour>> GetPublishedAsync()
+    {
+        return await _dbContext.Tours
+            .Include(t => t.KeyPoints)
+            .Where(t => t.Status == TourStatus.Published)
+            .OrderBy(t => t.Date)
             .ToListAsync();
     }
 }

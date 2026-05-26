@@ -1,0 +1,54 @@
+<section class="cart-page">
+    <div class="page-header">
+        <p class="eyebrow">Tourist panel</p>
+        <h1>My cart</h1>
+        <p class="subtitle">Review selected tours before purchase.</p>
+    </div>
+
+    <button type="button" class="back-button" (click)="goBack()">
+        ← Back to tours
+    </button>
+
+    <p class="loading-message" *ngIf="isLoading">Loading cart...</p>
+
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="empty-cart" *ngIf="!isLoading && cart && cart.items.length === 0">
+        <h2>Your cart is empty</h2>
+        <p>Add published tours to your cart to continue.</p>
+    </div>
+
+    <div class="cart-content" *ngIf="!isLoading && cart && cart.items.length > 0">
+        <div class="cart-items">
+            <div class="cart-item" *ngFor="let item of cart.items">
+                <div>
+                    <h2>{{ item.name }}</h2>
+                    <p>{{ item.date | date: 'mediumDate' }}</p>
+                    <p>{{ item.price }} €</p>
+                </div>
+
+                <div class="cart-item-actions">
+                
+                    <button type="button" class="details-button" (click)="viewDetails(item.tourId)">
+                        See tour
+                    </button>
+                
+                    <button type="button" class="remove-button" (click)="removeFromCart(item.tourId)">
+                        Remove
+                    </button>
+                
+                </div>
+            </div>
+        </div>
+
+        <div class="cart-summary">
+            <h2>Total</h2>
+            <p class="total-price">{{ cart.totalPrice }} €</p>
+
+            <button type="button" class="purchase-button" disabled>
+                Confirm purchase
+            </button>
+        </div>
+    </div>
+</section>

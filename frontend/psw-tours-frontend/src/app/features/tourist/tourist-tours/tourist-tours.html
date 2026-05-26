@@ -48,8 +48,8 @@
                     Details
                 </button>
 
-                <button type="button" class="primary-button" (click)="addToCart(tour.id)">
-                    Add to cart
+                <button type="button" class="primary-button" (click)="addToCart(tour.id)" [disabled]="isInCart(tour.id)">
+                    {{ isInCart(tour.id) ? 'In cart' : 'Add to cart' }}
                 </button>
             </div>
         </article>

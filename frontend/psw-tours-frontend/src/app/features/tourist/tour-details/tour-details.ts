@@ -2,6 +2,7 @@ import { Component, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Route, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TourService } from '../../../core/services/tour.service';
+import { CartService } from '../../../core/services/cart.service';
 import * as L from 'leaflet';
 
 @Component({
@@ -15,11 +16,14 @@ export class TourDetails {
   tour: any = null;
   isLoading = true;
   errorMessage = '';
+  successMessage = '';
+  isTourInCart = false;
   private map: L.Map | null = null;
 
   constructor(
     private route: ActivatedRoute,
     private tourService: TourService,
+    private cartService: CartService,
     private cdr: ChangeDetectorRef,
     private router: Router
   ) { }
@@ -35,6 +39,7 @@ export class TourDetails {
         console.log('Tour details loaded:', response);
 
         this.cdr.detectChanges();
+        this.loadCart();
 
         setTimeout(() => {
           this.initializeMap();
@@ -93,5 +98,37 @@ export class TourDetails {
         padding: [40, 40]
       });
     }
+  }
+
+  addToCart(): void {
+    if (!this.tour) {
+      return;
+    }
+
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    this.cartService.addToCart(this.tour.id).subscribe({
+      next: () => {
+        console.log('Tour added from details');
+        this.successMessage = 'Tour added to cart.';
+        this.isTourInCart = true;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        this.errorMessage = error.error?.message || 'Failed to add tour to cart.';
+      }
+    });
+  }
+
+  loadCart(): void {
+    this.cartService.getCart().subscribe({
+      next: (cart) => {
+        if (this.tour) {
+          this.isTourInCart = cart.items.some(item => item.tourId === this.tour!.id);
+          this.cdr.detectChanges();
+        }
+      }
+    });
   }
 }

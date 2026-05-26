@@ -10,6 +10,7 @@ import { AdminHome } from './features/admin/admin-home/admin-home';
 import { authGuard } from './core/guards/auth-guard';
 import { CreateTour } from './features/guide/create-tour/create-tour';
 import { MyTours } from './features/guide/my-tours/my-tours';
+import { Cart } from './features/tourist/cart/cart';
 
 export const routes: Routes = [
   {
@@ -41,6 +42,12 @@ export const routes: Routes = [
     component: TouristTourDetails,
     canActivate: [authGuard],
     data: { roles: ['Tourist'] }
+  },
+  {
+    path: 'cart',
+    component: Cart,
+    canActivate: [authGuard],
+    data: { role: 'Tourist' }
   },
   {
     path: 'guide',

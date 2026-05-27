@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
-using ToursApp.Shopping.Application.Features.AddTourToCart;
-using ToursApp.Shopping.Application.Features.GetCart;
-using ToursApp.Shopping.Application.Features.RemoveFromCart;
+using ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
+using ToursApp.Shopping.Application.Features.Cart.GetCart;
+using ToursApp.Shopping.Application.Features.Cart.RemoveFromCart;
 
 namespace ToursApp.API.Controllers.Shopping;
 

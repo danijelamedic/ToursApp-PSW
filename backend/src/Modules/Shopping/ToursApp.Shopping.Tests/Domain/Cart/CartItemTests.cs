@@ -1,7 +1,7 @@
 ﻿using ToursApp.Shopping.Core.Domain.Cart;
 using Xunit;
 
-namespace ToursApp.Shopping.Tests.Domain;
+namespace ToursApp.Shopping.Tests.Domain.Cart;
 
 public class CartItemTests
 {

@@ -1,9 +1,8 @@
 ﻿using Moq;
-using ToursApp.Shopping.Application.Features.AddTourToCart;
+using ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
 using ToursApp.Shopping.Application.Interfaces;
-using Xunit;
 
-namespace ToursApp.Shopping.Tests.Features;
+namespace ToursApp.Shopping.Tests.Features.Cart;
 
 public class AddTourToCartHandlerTests
 {

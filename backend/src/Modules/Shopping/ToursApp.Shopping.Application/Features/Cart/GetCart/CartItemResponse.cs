@@ -1,4 +1,4 @@
-﻿namespace ToursApp.Shopping.Application.Features.GetCart;
+﻿namespace ToursApp.Shopping.Application.Features.Cart.GetCart;
 
 public class CartItemResponse
 {

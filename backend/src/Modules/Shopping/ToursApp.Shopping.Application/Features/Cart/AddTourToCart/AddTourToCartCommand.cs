@@ -1,4 +1,4 @@
-﻿namespace ToursApp.Shopping.Application.Features.AddTourToCart;
+﻿namespace ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
 
 public class AddTourToCartCommand
 {

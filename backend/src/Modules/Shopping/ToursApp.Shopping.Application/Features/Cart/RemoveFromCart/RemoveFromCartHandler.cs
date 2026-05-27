@@ -1,6 +1,6 @@
 ﻿using ToursApp.Shopping.Application.Interfaces;
 
-namespace ToursApp.Shopping.Application.Features.RemoveFromCart;
+namespace ToursApp.Shopping.Application.Features.Cart.RemoveFromCart;
 
 public class RemoveFromCartHandler
 {

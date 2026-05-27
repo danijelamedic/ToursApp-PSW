@@ -1,5 +1,6 @@
 ﻿using ToursApp.Shopping.Application.Interfaces;
 using ToursApp.Shopping.Core.Domain.Purchase;
+using ToursApp.BuildingBlocks.Core.Emails;
 
 namespace ToursApp.Shopping.Application.Features.Purchase.ConfirmPurchase;
 
@@ -8,18 +9,25 @@ public class ConfirmPurchaseHandler
     private readonly ICartRepository _cartRepository;
     private readonly IPurchaseRepository _purchaseRepository;
     private readonly IUserBonusPointsService _userBonusPointsService;
+    private readonly IEmailService _emailService;
     private readonly ITourCatalog _tourCatalog;
+    private readonly IUserCatalog _userCatalog;
+    
 
     public ConfirmPurchaseHandler(
         ICartRepository cartRepository,
         IPurchaseRepository purchaseRepository,
         IUserBonusPointsService userBonusPointsService,
-        ITourCatalog tourCatalog)
+        ITourCatalog tourCatalog,
+        IEmailService emailService,
+        IUserCatalog userCatalog)
     {
         _cartRepository = cartRepository;
         _purchaseRepository = purchaseRepository;
         _userBonusPointsService = userBonusPointsService;
         _tourCatalog = tourCatalog;
+        _emailService = emailService;
+        _userCatalog = userCatalog;
     }
 
     public async Task<ConfirmPurchaseResponse> HandleAsync(ConfirmPurchaseCommand command)
@@ -60,6 +68,31 @@ public class ConfirmPurchaseHandler
 
         foreach (var cartItem in cartItems)
             await _cartRepository.DeleteAsync(cartItem);
+
+        var user = await _userCatalog.GetUserInfoAsync(command.TouristId);
+
+        if (user is not null)
+        {
+            var emailBody = "You have successfully purchased the following tours:\n\n";
+
+            foreach (var tour in tourInfos)
+            {
+                emailBody +=
+                    $"Tour: {tour.Name}\n" +
+                    $"Date: {tour.Date:dd.MM.yyyy. HH:mm}\n" +
+                    $"Price: {tour.Price}\n\n";
+            }
+
+            emailBody +=
+                $"Original price: {originalPrice}\n" +
+                $"Used bonus points: {usedBonusPoints}\n" +
+                $"Final price: {finalPrice}";
+
+            await _emailService.SendEmailAsync(
+                user.Email,
+                "Purchase confirmation",
+                emailBody);
+        }
 
         return new ConfirmPurchaseResponse
         {

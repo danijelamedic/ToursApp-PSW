@@ -29,6 +29,8 @@ using ToursApp.Users.Application.Interfaces;
 using ToursApp.Users.Infrastructure.Data;
 using ToursApp.Users.Infrastructure.Repositories;
 using ToursApp.Users.Infrastructure.Security;
+using ToursApp.BuildingBlocks.Core.Emails;
+using ToursApp.BuildingBlocks.Infrastructure.Emails;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -74,6 +76,9 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
+builder.Services.Configure<SmtpSettings>(
+    builder.Configuration.GetSection("SmtpSettings"));
+
 
 builder.Services.AddDbContext<UsersDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -103,7 +108,10 @@ builder.Services.AddScoped<ICartRepository, CartRepository>();
 builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
 
 builder.Services.AddScoped<ITourCatalog, TourCatalog>();
+builder.Services.AddScoped<IUserCatalog, UserCatalog>();
 builder.Services.AddScoped<IUserBonusPointsService, UserBonusPointsService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
+
 
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IJwtGenerator, JwtGenerator>();

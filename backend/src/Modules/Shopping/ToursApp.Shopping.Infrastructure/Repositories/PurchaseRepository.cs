@@ -28,4 +28,18 @@ public class PurchaseRepository : IPurchaseRepository
             .OrderByDescending(p => p.PurchasedAt)
             .ToListAsync();
     }
+
+    public async Task<List<Purchase>> GetPurchasesWithoutReminderAsync()
+    {
+        return await _context.Purchases
+            .Include(p => p.Items)
+            .Where(p => !p.ReminderSent)
+            .ToListAsync();
+    }
+
+    public async Task UpdateAsync(Purchase purchase)
+    {
+        _context.Purchases.Update(purchase);
+        await _context.SaveChangesAsync();
+    }
 }

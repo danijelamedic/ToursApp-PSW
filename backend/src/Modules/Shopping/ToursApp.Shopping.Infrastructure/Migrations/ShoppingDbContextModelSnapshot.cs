@@ -64,6 +64,9 @@ namespace ToursApp.Shopping.Infrastructure.Migrations
                     b.Property<DateTime>("PurchasedAt")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<bool>("ReminderSent")
+                        .HasColumnType("boolean");
+
                     b.Property<long>("TouristId")
                         .HasColumnType("bigint");
 

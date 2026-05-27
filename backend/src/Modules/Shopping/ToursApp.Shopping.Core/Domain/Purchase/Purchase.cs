@@ -3,18 +3,13 @@
 public class Purchase
 {
     public long Id { get; private set; }
-
     public long TouristId { get; private set; }
-
     public DateTime PurchasedAt { get; private set; }
-
     public decimal OriginalPrice { get; private set; }
-
     public decimal UsedBonusPoints { get; private set; }
-
     public decimal FinalPrice { get; private set; }
-
     public List<PurchaseItem> Items { get; private set; }
+    public bool ReminderSent { get; private set; }
 
     protected Purchase()
     {
@@ -52,5 +47,10 @@ public class Purchase
         FinalPrice = finalPrice;
 
         Items = items ?? new List<PurchaseItem>();
+    }
+
+    public void MarkReminderAsSent()
+    {
+        ReminderSent = true;
     }
 }

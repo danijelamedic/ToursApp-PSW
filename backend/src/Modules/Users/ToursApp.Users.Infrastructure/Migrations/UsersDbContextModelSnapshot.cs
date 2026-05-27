@@ -16,7 +16,7 @@ namespace ToursApp.Users.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.4")
+                .HasAnnotation("ProductVersion", "9.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -31,6 +31,9 @@ namespace ToursApp.Users.Infrastructure.Migrations
 
                     b.Property<int>("BlockCount")
                         .HasColumnType("integer");
+
+                    b.Property<decimal>("BonusPoints")
+                        .HasColumnType("numeric");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -73,6 +76,7 @@ namespace ToursApp.Users.Infrastructure.Migrations
                         {
                             Id = 1L,
                             BlockCount = 0,
+                            BonusPoints = 0m,
                             Email = "slike.rimini2024@gmail.com",
                             FailedLoginAttempts = 0,
                             FirstName = "Admin",
@@ -87,6 +91,7 @@ namespace ToursApp.Users.Infrastructure.Migrations
                         {
                             Id = 2L,
                             BlockCount = 0,
+                            BonusPoints = 0m,
                             Email = "slike.rimini2024@gmail.com",
                             FailedLoginAttempts = 0,
                             FirstName = "Guide",

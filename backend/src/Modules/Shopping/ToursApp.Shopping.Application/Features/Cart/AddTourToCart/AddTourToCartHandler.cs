@@ -1,7 +1,7 @@
 ﻿using ToursApp.Shopping.Application.Interfaces;
 using ToursApp.Shopping.Core.Domain.Cart;
 
-namespace ToursApp.Shopping.Application.Features.AddTourToCart;
+namespace ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
 
 public class AddTourToCartHandler
 {

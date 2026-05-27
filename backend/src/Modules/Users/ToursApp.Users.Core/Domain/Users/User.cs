@@ -20,6 +20,7 @@ public class User
     public int FailedLoginAttempts { get; private set; }
     public bool IsBlocked { get; private set; }
     public int BlockCount { get; private set; }
+    public decimal BonusPoints { get; private set; } = 0;
 
     protected User()
     {
@@ -29,6 +30,7 @@ public class User
         LastName = string.Empty;
         Email = string.Empty;
         Interests = new List<UserInterest>();
+        BonusPoints = 0;
     }
 
     public User(
@@ -82,5 +84,24 @@ public class User
 
         IsBlocked = false;
         FailedLoginAttempts = 0;
+    }
+
+    public void AddBonusPoints(decimal points)
+    {
+        if (points <= 0)
+            throw new ArgumentException("Bonus points must be greater than zero.");
+
+        BonusPoints += points;
+    }
+
+    public void UseBonusPoints(decimal points)
+    {
+        if (points < 0)
+            throw new ArgumentException("Bonus points cannot be negative.");
+
+        if (points > BonusPoints)
+            throw new InvalidOperationException("Not enough bonus points.");
+
+        BonusPoints -= points;
     }
 }

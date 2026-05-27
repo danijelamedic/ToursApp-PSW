@@ -4,9 +4,11 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using System.Text.Json.Serialization;
-using ToursApp.Shopping.Application.Features.AddTourToCart;
-using ToursApp.Shopping.Application.Features.GetCart;
-using ToursApp.Shopping.Application.Features.RemoveFromCart;
+using ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
+using ToursApp.Shopping.Application.Features.Cart.GetCart;
+using ToursApp.Shopping.Application.Features.Cart.RemoveFromCart;
+using ToursApp.Shopping.Application.Features.Purchase.ConfirmPurchase;
+using ToursApp.Shopping.Application.Features.Purchase.GetMyPurchasedTours;
 using ToursApp.Shopping.Application.Interfaces;
 using ToursApp.Shopping.Infrastructure.Data;
 using ToursApp.Shopping.Infrastructure.Repositories;
@@ -92,12 +94,16 @@ builder.Services.AddScoped<GetPublishedTourDetailsHandler>();
 builder.Services.AddScoped<AddTourToCartHandler>();
 builder.Services.AddScoped<GetCartHandler>();
 builder.Services.AddScoped<RemoveFromCartHandler>();
+builder.Services.AddScoped<ConfirmPurchaseHandler>();
+builder.Services.AddScoped<GetMyPurchasedToursHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();
 builder.Services.AddScoped<ICartRepository, CartRepository>();
+builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
 
 builder.Services.AddScoped<ITourCatalog, TourCatalog>();
+builder.Services.AddScoped<IUserBonusPointsService, UserBonusPointsService>();
 
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IJwtGenerator, JwtGenerator>();

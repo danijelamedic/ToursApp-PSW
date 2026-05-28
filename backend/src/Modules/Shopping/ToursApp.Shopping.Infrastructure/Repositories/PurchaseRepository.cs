@@ -42,4 +42,13 @@ public class PurchaseRepository : IPurchaseRepository
         _context.Purchases.Update(purchase);
         await _context.SaveChangesAsync();
     }
+
+    public async Task<bool> ExistsAsync(long touristId, long tourId)
+    {
+        return await _context.Purchases
+            .Include(p => p.Items)
+            .AnyAsync(p =>
+                p.TouristId == touristId &&
+                p.Items.Any(i => i.TourId == tourId));
+    }
 }

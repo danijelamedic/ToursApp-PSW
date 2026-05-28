@@ -1,0 +1,165 @@
+.purchased-page {
+    min-height: calc(100vh - 80px);
+    padding: 48px 64px;
+    background: var(--background);
+    color: var(--text);
+}
+
+.page-header {
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 44px;
+    line-height: 1.05;
+    margin: 0;
+    color: var(--text);
+}
+
+.subtitle {
+    margin-top: 12px;
+    color: var(--muted-text);
+    font-size: 16px;
+}
+
+.back-button {
+    border: none;
+    background: transparent;
+    color: var(--primary);
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 32px;
+    font-size: 15px;
+}
+
+.purchased-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+}
+
+.purchased-card,
+.empty-state {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+}
+
+.purchased-card {
+    padding: 26px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.status-badge {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #e7f7ef;
+    color: var(--secondary);
+    font-weight: 800;
+    font-size: 13px;
+}
+
+.status-badge.finished {
+    background: #eef2f7;
+    color: var(--muted-text);
+}
+
+.price {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+.purchased-card h2 {
+    margin: 0 0 24px;
+    font-size: 26px;
+    color: var(--text);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted-text);
+}
+
+.info-row strong {
+    color: var(--text);
+    text-align: right;
+}
+
+.empty-state {
+    padding: 42px;
+    text-align: center;
+}
+
+.empty-state h2 {
+    margin: 0 0 12px;
+}
+
+.loading-message {
+    color: var(--muted-text);
+}
+
+.error-message {
+    color: #b91c1c;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .purchased-page {
+        padding: 32px 24px;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
+}
+
+.details-button {
+    margin-top: 24px;
+
+    width: 100%;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: white;
+    color: var(--primary);
+
+    padding: 12px 18px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.15s ease;
+}
+
+.details-button:hover {
+    background: #f3f7fa;
+    border-color: var(--primary);
+
+    transform: translateY(-1px);
+}

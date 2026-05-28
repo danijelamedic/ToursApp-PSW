@@ -38,6 +38,17 @@ public class ConfirmPurchaseHandler
             throw new InvalidOperationException("Cart is empty.");
 
         var tourIds = cartItems.Select(item => item.TourId).ToList();
+
+        foreach (var tourId in tourIds)
+        {
+            var alreadyPurchased = await _purchaseRepository.ExistsAsync(command.TouristId, tourId);
+
+            if (alreadyPurchased)
+            {
+                throw new InvalidOperationException("You have already purchased one of the tours in your cart.");
+            }
+        }
+
         var tourInfos = await _tourCatalog.GetTourInfoAsync(tourIds);
 
         var originalPrice = tourInfos.Sum(tour => tour.Price);

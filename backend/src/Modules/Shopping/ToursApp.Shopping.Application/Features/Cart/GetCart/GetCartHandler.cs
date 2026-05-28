@@ -6,13 +6,16 @@ public class GetCartHandler
 {
     private readonly ICartRepository _cartRepository;
     private readonly ITourCatalog _tourCatalog;
+    private readonly IUserCatalog _userCatalog;
 
     public GetCartHandler(
         ICartRepository cartRepository,
-        ITourCatalog tourCatalog)
+        ITourCatalog tourCatalog,
+        IUserCatalog userCatalog)
     {
         _cartRepository = cartRepository;
         _tourCatalog = tourCatalog;
+        _userCatalog = userCatalog;
     }
 
     public async Task<CartResponse> Handle(GetCartQuery query)
@@ -32,7 +35,8 @@ public class GetCartHandler
             .ToList();
 
         var totalPrice = items.Sum(x => x.Price);
+        var userInfo = await _userCatalog.GetUserInfoAsync(query.TouristId);
 
-        return new CartResponse(items, totalPrice);
+        return new CartResponse(items, totalPrice, userInfo.BonusPoints);
     }
 }

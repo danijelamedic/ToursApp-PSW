@@ -21,7 +21,8 @@ public class UserCatalog : IUserCatalog
             {
                 Id = u.Id,
                 Email = u.Email,
-                FullName = u.FirstName + " " + u.LastName
+                FullName = u.FirstName + " " + u.LastName,
+                BonusPoints = u.BonusPoints
             })
             .FirstOrDefaultAsync();
     }

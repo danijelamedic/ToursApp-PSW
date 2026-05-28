@@ -192,3 +192,12 @@ h1 {
 .primary-button:hover {
     opacity: 0.9;
 }
+
+.keypoint-image {
+    width: 96px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+}

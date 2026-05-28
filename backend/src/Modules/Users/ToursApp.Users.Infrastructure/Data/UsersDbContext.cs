@@ -36,7 +36,8 @@ public class UsersDbContext : DbContext
                WantsRecommendations = false,
                FailedLoginAttempts = 0,
                IsBlocked = false,
-               BlockCount = 0
+               BlockCount = 0,
+               BonusPoints = 0m
            },
            new
            {
@@ -50,7 +51,8 @@ public class UsersDbContext : DbContext
                WantsRecommendations = false,
                FailedLoginAttempts = 0,
                IsBlocked = false,
-               BlockCount = 0
+               BlockCount = 0,
+               BonusPoints = 0m
            });
 
 

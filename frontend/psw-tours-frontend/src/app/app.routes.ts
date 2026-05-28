@@ -3,11 +3,15 @@ import { Home } from './features/home/home';
 import { Login } from './features/auth/login/login';
 import { Register } from './features/auth/register/register';
 import { TouristHome } from './features/tourist/tourist-home/tourist-home';
-import { TourDetails } from './features/guide/tour-details/tour-details';
+import { TouristTours } from './features/tourist/tourist-tours/tourist-tours';
+import { TourDetails as TouristTourDetails } from './features/tourist/tour-details/tour-details';
+import { TourDetails as GuideTourDetails } from './features/guide/tour-details/tour-details';
 import { AdminHome } from './features/admin/admin-home/admin-home';
 import { authGuard } from './core/guards/auth-guard';
 import { CreateTour } from './features/guide/create-tour/create-tour';
 import { MyTours } from './features/guide/my-tours/my-tours';
+import { Cart } from './features/tourist/cart/cart';
+import { MyPurchasedTours } from './features/tourist/my-purchased-tours/my-purchased-tours';
 
 export const routes: Routes = [
   {
@@ -29,6 +33,30 @@ export const routes: Routes = [
     data: { roles: ['Tourist'] }
   },
   {
+    path: 'tourist/tours',
+    component: TouristTours,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
+    path: 'tourist/tours/:id',
+    component: TouristTourDetails,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
+    path: 'cart',
+    component: Cart,
+    canActivate: [authGuard],
+    data: { role: 'Tourist' }
+  },
+  {
+    path: 'tourist/my-purchased-tours',
+    component: MyPurchasedTours,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
     path: 'guide',
     component: MyTours, //GuideHome
     canActivate: [authGuard],
@@ -42,7 +70,7 @@ export const routes: Routes = [
   },
   {
     path: 'guide/tours/:id',
-    component: TourDetails,
+    component: GuideTourDetails,
     canActivate: [authGuard],
     data: { roles: ['Guide'] }
   },

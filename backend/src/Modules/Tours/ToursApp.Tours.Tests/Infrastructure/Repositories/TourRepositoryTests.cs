@@ -106,4 +106,87 @@ public class TourRepositoryTests
         Assert.Equal(tour.Id, result.Id);
         Assert.Equal(2, result.KeyPoints.Count);
     }
+
+    [Fact]
+    public async Task GetPublishedAsync_ReturnsOnlyPublishedTours()
+    {
+        using var dbContext = CreateDbContext();
+        var repository = new TourRepository(dbContext);
+
+        var draftTour = new Tour(
+            "Draft tour",
+            "Draft description",
+            TourDifficulty.Easy,
+            TourCategory.Art,
+            20,
+            DateTime.UtcNow.AddDays(5),
+            1);
+
+        var publishedTour1 = new Tour(
+            "Published tour 1",
+            "Published description 1",
+            TourDifficulty.Medium,
+            TourCategory.Nature,
+            30,
+            DateTime.UtcNow.AddDays(10),
+            1);
+
+        var publishedTour2 = new Tour(
+            "Published tour 2",
+            "Published description 2",
+            TourDifficulty.Hard,
+            TourCategory.Sport,
+            40,
+            DateTime.UtcNow.AddDays(15),
+            2);
+
+        await repository.AddAsync(draftTour);
+        await repository.AddAsync(publishedTour1);
+        await repository.AddAsync(publishedTour2);
+
+        publishedTour1.AddKeyPoint(new KeyPoint(
+    "Point 1",
+    "Description 1",
+    "/images/point1.jpg",
+    45.2671,
+    19.8335,
+    publishedTour1.Id));
+
+        publishedTour1.AddKeyPoint(new KeyPoint(
+            "Point 2",
+            "Description 2",
+            "/images/point2.jpg",
+            45.2600,
+            19.8400,
+            publishedTour1.Id));
+
+        publishedTour2.AddKeyPoint(new KeyPoint(
+            "Point 3",
+            "Description 3",
+            "/images/point3.jpg",
+            45.2500,
+            19.8500,
+            publishedTour2.Id));
+
+        publishedTour2.AddKeyPoint(new KeyPoint(
+            "Point 4",
+            "Description 4",
+            "/images/point4.jpg",
+            45.2400,
+            19.8600,
+            publishedTour2.Id));
+
+        publishedTour1.Publish();
+        publishedTour2.Publish();
+
+        await repository.UpdateAsync(publishedTour1);
+        await repository.UpdateAsync(publishedTour2);
+
+        var result = await repository.GetPublishedAsync();
+
+        Assert.Equal(2, result.Count);
+        Assert.All(result, tour => Assert.Equal(TourStatus.Published, tour.Status));
+        Assert.DoesNotContain(result, tour => tour.Status == TourStatus.Draft);
+        Assert.All(result, tour => Assert.Equal(2, tour.KeyPoints.Count));
+    }
 }

@@ -4,8 +4,22 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using System.Text.Json.Serialization;
+using ToursApp.BuildingBlocks.Core.Emails;
+using ToursApp.BuildingBlocks.Infrastructure.Emails;
+using ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
+using ToursApp.Shopping.Application.Features.Cart.GetCart;
+using ToursApp.Shopping.Application.Features.Cart.RemoveFromCart;
+using ToursApp.Shopping.Application.Features.Purchase.ConfirmPurchase;
+using ToursApp.Shopping.Application.Features.Purchase.GetMyPurchasedTours;
+using ToursApp.Shopping.Application.Interfaces;
+using ToursApp.Shopping.Infrastructure.BackgroundServices;
+using ToursApp.Shopping.Infrastructure.Data;
+using ToursApp.Shopping.Infrastructure.Repositories;
+using ToursApp.Shopping.Infrastructure.Services;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
+using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
+using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Infrastructure.Data;
@@ -63,6 +77,9 @@ builder.Services.AddSwaggerGen(options =>
         }
     });
 });
+builder.Services.Configure<SmtpSettings>(
+    builder.Configuration.GetSection("SmtpSettings"));
+
 
 builder.Services.AddDbContext<UsersDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -70,14 +87,33 @@ builder.Services.AddDbContext<UsersDbContext>(options =>
 builder.Services.AddDbContext<ToursDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddDbContext<ShoppingDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
+
 builder.Services.AddScoped<RegisterTouristHandler>();
 builder.Services.AddScoped<LoginHandler>();
 builder.Services.AddScoped<CreateTourHandler>();
 builder.Services.AddScoped<AddKeyPointHandler>();
 builder.Services.AddScoped<PublishTourHandler>();
+builder.Services.AddScoped<GetPublishedToursHandler>();
+builder.Services.AddScoped<GetPublishedTourDetailsHandler>();
+builder.Services.AddScoped<AddTourToCartHandler>();
+builder.Services.AddScoped<GetCartHandler>();
+builder.Services.AddScoped<RemoveFromCartHandler>();
+builder.Services.AddScoped<ConfirmPurchaseHandler>();
+builder.Services.AddScoped<GetMyPurchasedToursHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();
+builder.Services.AddScoped<ICartRepository, CartRepository>();
+builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
+
+builder.Services.AddScoped<ITourCatalog, TourCatalog>();
+builder.Services.AddScoped<IUserCatalog, UserCatalog>();
+builder.Services.AddScoped<IUserBonusPointsService, UserBonusPointsService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddHostedService<TourReminderBackgroundService>();
+
 
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();
 builder.Services.AddScoped<IJwtGenerator, JwtGenerator>();

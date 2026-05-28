@@ -5,7 +5,9 @@ using ToursApp.API.DTOs;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
+using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
 using ToursApp.Tours.Application.Interfaces;
+using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
 
 namespace ToursApp.API.Controllers.Tours;
 
@@ -16,14 +18,24 @@ public class ToursController : ControllerBase
     private readonly CreateTourHandler _createTourHandler;
     private readonly AddKeyPointHandler _addKeyPointHandler;
     private readonly PublishTourHandler _publishTourHandler;
+    private readonly GetPublishedToursHandler _getPublishedToursHandler;
+    private readonly GetPublishedTourDetailsHandler _getPublishedTourDetailsHandler;
     private readonly ITourRepository _tourRepository;
 
-    public ToursController(CreateTourHandler createTourHandler, AddKeyPointHandler addKeyPointHandler, PublishTourHandler publishTourHandler, ITourRepository tourRepository)
+    public ToursController(
+        CreateTourHandler createTourHandler,
+        AddKeyPointHandler addKeyPointHandler,
+        PublishTourHandler publishTourHandler,
+        ITourRepository tourRepository, 
+        GetPublishedToursHandler getPublishedToursHandler,
+        GetPublishedTourDetailsHandler getPublishedTourDetailsHandler)
     {
         _createTourHandler = createTourHandler;
         _addKeyPointHandler = addKeyPointHandler;
         _publishTourHandler = publishTourHandler;
         _tourRepository = tourRepository;
+        _getPublishedToursHandler = getPublishedToursHandler;
+        _getPublishedTourDetailsHandler = getPublishedTourDetailsHandler;
     }
 
     [HttpPost]
@@ -89,6 +101,7 @@ public class ToursController : ControllerBase
         return Ok(result);
     }
 
+
     [Authorize(Roles = "Guide")]
     [HttpPost("{tourId:long}/publish")]
     public async Task<IActionResult> Publish(long tourId)
@@ -114,6 +127,7 @@ public class ToursController : ControllerBase
         return Ok(result);
     }
 
+
     [HttpGet("{tourId:long}/keypoints")]
     [Authorize(Roles = "Guide")]
     public async Task<IActionResult> GetKeyPoints(long tourId)
@@ -132,6 +146,7 @@ public class ToursController : ControllerBase
 
         return Ok(response);
     }
+
 
     [HttpGet("my")]
     [Authorize(Roles = "Guide")]
@@ -161,6 +176,7 @@ public class ToursController : ControllerBase
 
         return Ok(response);
     }
+
 
     [HttpGet("{tourId:long}")]
     [Authorize(Roles = "Guide")]
@@ -203,5 +219,31 @@ public class ToursController : ControllerBase
         };
 
         return Ok(response);
+    }
+
+
+
+    [HttpGet("published")]
+    [Authorize(Roles = "Tourist")]
+    public async Task<IActionResult> GetPublishedTours()
+    {
+        var tours = await _getPublishedToursHandler.Handle();
+
+        return Ok(tours);
+    }
+
+
+    [HttpGet("published/{tourId:long}")]
+    [Authorize(Roles = "Tourist")]
+    public async Task<IActionResult> GetPublishedTourDetails(long tourId)
+    {
+        var result = await _getPublishedTourDetailsHandler.Handle(tourId);
+
+        if (!result.Success)
+        {
+            return NotFound(result.Error);
+        }
+
+        return Ok(result.Tour);
     }
 }

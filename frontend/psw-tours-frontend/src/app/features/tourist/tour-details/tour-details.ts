@@ -104,7 +104,16 @@ export class TourDetails {
         addWaypoints: false,
         fitSelectedRoutes: true,
         show: false,
-        createMarker: () => null
+
+        lineOptions: {
+          styles: [
+            {
+              color: '#355f7c',
+              weight: 5
+            }
+          ]
+        }
+
       } as any) as any).addTo(this.map);
     }
   }

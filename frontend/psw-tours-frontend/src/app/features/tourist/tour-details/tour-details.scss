@@ -201,3 +201,7 @@ h1 {
     border: 1px solid var(--border);
     flex-shrink: 0;
 }
+
+.leaflet-routing-container {
+    display: none;
+}

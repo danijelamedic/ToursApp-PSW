@@ -66,19 +66,22 @@
             <h2>Key points</h2>
 
             <div class="keypoint-item" *ngFor="let keyPoint of tour.keyPoints">
-
+            
                 <div class="keypoint-order">
                     {{ keyPoint.order }}
                 </div>
-
+            
+                <img class="keypoint-image" *ngIf="keyPoint.imageUrl" [src]="getImageUrl(keyPoint.imageUrl)"
+                    [alt]="keyPoint.name" />
+            
                 <div class="keypoint-info">
                     <h3>{{ keyPoint.name }}</h3>
-
+            
                     <p>
                         {{ keyPoint.description }}
                     </p>
                 </div>
-
+            
             </div>
 
         </div>

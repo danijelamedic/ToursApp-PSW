@@ -3,7 +3,9 @@ import { ActivatedRoute, Route, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { TourService } from '../../../core/services/tour.service';
 import { CartService } from '../../../core/services/cart.service';
+import { environment } from '../../../../environments/environment';
 import * as L from 'leaflet';
+import 'leaflet-routing-machine';
 
 @Component({
   selector: 'app-tour-details',
@@ -93,10 +95,17 @@ export class TourDetails {
     });
 
     if (coordinates.length >= 2) {
-      L.polyline(coordinates).addTo(this.map);
-      this.map.fitBounds(L.latLngBounds(coordinates), {
-        padding: [40, 40]
-      });
+      (L.Routing.control({
+        waypoints: coordinates.map(coord => {
+          const point = coord as [number, number];
+          return L.latLng(point[0], point[1]);
+        }),
+        routeWhileDragging: false,
+        addWaypoints: false,
+        fitSelectedRoutes: true,
+        show: false,
+        createMarker: () => null
+      } as any) as any).addTo(this.map);
     }
   }
 
@@ -130,5 +139,17 @@ export class TourDetails {
         }
       }
     });
+  }
+
+  getImageUrl(imageUrl: string): string {
+    if (!imageUrl) {
+      return '';
+    }
+
+    if (imageUrl.startsWith('http')) {
+      return imageUrl;
+    }
+
+    return `${environment.apiUrl}${imageUrl}`;
   }
 }

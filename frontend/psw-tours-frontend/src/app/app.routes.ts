@@ -11,6 +11,7 @@ import { authGuard } from './core/guards/auth-guard';
 import { CreateTour } from './features/guide/create-tour/create-tour';
 import { MyTours } from './features/guide/my-tours/my-tours';
 import { Cart } from './features/tourist/cart/cart';
+import { MyPurchasedTours } from './features/tourist/my-purchased-tours/my-purchased-tours';
 
 export const routes: Routes = [
   {
@@ -48,6 +49,12 @@ export const routes: Routes = [
     component: Cart,
     canActivate: [authGuard],
     data: { role: 'Tourist' }
+  },
+  {
+    path: 'tourist/my-purchased-tours',
+    component: MyPurchasedTours,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
   },
   {
     path: 'guide',

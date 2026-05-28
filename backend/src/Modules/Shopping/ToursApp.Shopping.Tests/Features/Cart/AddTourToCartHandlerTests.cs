@@ -12,6 +12,7 @@ public class AddTourToCartHandlerTests
         // Arrange
         var cartRepository = new Mock<ICartRepository>();
         var tourCatalog = new Mock<ITourCatalog>();
+        var purchaseRepository = new Mock<IPurchaseRepository>();
 
         tourCatalog
             .Setup(x => x.IsPublishedAsync(10))
@@ -21,9 +22,14 @@ public class AddTourToCartHandlerTests
             .Setup(x => x.ExistsAsync(1, 10))
             .ReturnsAsync(false);
 
+        purchaseRepository
+            .Setup(x => x.ExistsAsync(1, 10))
+            .ReturnsAsync(false);
+
         var handler = new AddTourToCartHandler(
             cartRepository.Object,
-            tourCatalog.Object);
+            tourCatalog.Object,
+            purchaseRepository.Object);
 
         var command = new AddTourToCartCommand(1, 10);
 
@@ -42,14 +48,20 @@ public class AddTourToCartHandlerTests
         // Arrange
         var cartRepository = new Mock<ICartRepository>();
         var tourCatalog = new Mock<ITourCatalog>();
+        var purchaseRepository = new Mock<IPurchaseRepository>();
 
         tourCatalog
             .Setup(x => x.IsPublishedAsync(10))
             .ReturnsAsync(false);
 
+        purchaseRepository
+            .Setup(x => x.ExistsAsync(1, 10))
+            .ReturnsAsync(false);
+
         var handler = new AddTourToCartHandler(
             cartRepository.Object,
-            tourCatalog.Object);
+            tourCatalog.Object,
+            purchaseRepository.Object);
 
         var command = new AddTourToCartCommand(1, 10);
 
@@ -68,6 +80,7 @@ public class AddTourToCartHandlerTests
         // Arrange
         var cartRepository = new Mock<ICartRepository>();
         var tourCatalog = new Mock<ITourCatalog>();
+        var purchaseRepository = new Mock<IPurchaseRepository>();
 
         tourCatalog
             .Setup(x => x.IsPublishedAsync(10))
@@ -77,9 +90,14 @@ public class AddTourToCartHandlerTests
             .Setup(x => x.ExistsAsync(1, 10))
             .ReturnsAsync(true);
 
+        purchaseRepository
+            .Setup(x => x.ExistsAsync(1, 10))
+            .ReturnsAsync(false);
+
         var handler = new AddTourToCartHandler(
             cartRepository.Object,
-            tourCatalog.Object);
+            tourCatalog.Object,
+            purchaseRepository.Object);
 
         var command = new AddTourToCartCommand(1, 10);
 

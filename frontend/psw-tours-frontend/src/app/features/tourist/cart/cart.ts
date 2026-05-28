@@ -15,6 +15,8 @@ export class Cart implements OnInit {
   isLoading = false;
   successMessage = '';
   errorMessage = '';
+  useBonusPoints = false;
+  isPurchasing = false;
 
   constructor(
     private cartService: CartService,
@@ -46,6 +48,30 @@ export class Cart implements OnInit {
     });
   }
 
+  get availableBonusPoints(): number {
+    return this.cart?.availableBonusPoints ?? 0;
+  }
+
+  get usedBonusPoints(): number {
+    if (!this.cart || !this.useBonusPoints) {
+      return 0;
+    }
+
+    return Math.min(this.cart.totalPrice, this.availableBonusPoints);
+  }
+
+  get finalPrice(): number {
+    if (!this.cart) {
+      return 0;
+    }
+
+    return this.cart.totalPrice - this.usedBonusPoints;
+  }
+
+  toggleBonusPoints(): void {
+    this.useBonusPoints = !this.useBonusPoints;
+  }
+
   removeFromCart(tourId: number): void {
     this.successMessage = '';
     this.errorMessage = '';
@@ -67,5 +93,29 @@ export class Cart implements OnInit {
 
   viewDetails(tourId: number): void {
     this.router.navigate(['/tourist/tours', tourId]);
+  }
+
+  confirmPurchase(): void {
+    this.isPurchasing = true;
+
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    this.cartService.confirmPurchase(this.useBonusPoints).subscribe({
+      next: (response) => {
+        this.successMessage = 'Purchase confirmed successfully!';
+        
+        this.isPurchasing = false;
+
+        this.loadCart();
+      },
+
+      error: (error) => {
+        this.errorMessage =
+          error.error?.message || 'Failed to confirm purchase.';
+
+        this.isPurchasing = false;
+      }
+    });
   }
 }

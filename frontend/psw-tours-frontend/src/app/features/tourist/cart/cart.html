@@ -43,11 +43,43 @@
         </div>
 
         <div class="cart-summary">
-            <h2>Total</h2>
-            <p class="total-price">{{ cart.totalPrice }} €</p>
-
-            <button type="button" class="purchase-button" disabled>
-                Confirm purchase
+            <h2>Order summary</h2>
+        
+            <div class="summary-row">
+                <span>Original price</span>
+                <strong>{{ cart.totalPrice }} €</strong>
+            </div>
+        
+            <div class="summary-row">
+                <span>Available bonus points</span>
+                <strong>{{ availableBonusPoints }}</strong>
+            </div>
+        
+            <label class="bonus-option" *ngIf="availableBonusPoints > 0">
+                <input type="checkbox" [checked]="useBonusPoints" (change)="toggleBonusPoints()" />
+                Use bonus points
+            </label>
+        
+            <div class="summary-row discount" *ngIf="useBonusPoints">
+                <span>Used bonus points</span>
+                <strong>-{{ usedBonusPoints }} €</strong>
+            </div>
+        
+            <div class="summary-row final">
+                <span>Final price</span>
+                <strong>{{ finalPrice }} €</strong>
+            </div>
+        
+            <button type="button" class="purchase-button" [disabled]="isPurchasing" (click)="confirmPurchase()">
+            
+                <span *ngIf="!isPurchasing">
+                    Confirm purchase
+                </span>
+            
+                <span *ngIf="isPurchasing" class="button-loading">
+                    <span class="spinner"></span>
+                    Confirming...
+                </span>
             </button>
         </div>
     </div>

@@ -12,6 +12,7 @@ import { CreateTour } from './features/guide/create-tour/create-tour';
 import { MyTours } from './features/guide/my-tours/my-tours';
 import { Cart } from './features/tourist/cart/cart';
 import { MyPurchasedTours } from './features/tourist/my-purchased-tours/my-purchased-tours';
+import { Replacements } from './features/guide/replacements/replacements';
 
 export const routes: Routes = [
   {
@@ -71,6 +72,12 @@ export const routes: Routes = [
   {
     path: 'guide/tours/:id',
     component: GuideTourDetails,
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
+  },
+  {
+    path: 'guide/replacements',
+    component: Replacements,
     canActivate: [authGuard],
     data: { roles: ['Guide'] }
   },

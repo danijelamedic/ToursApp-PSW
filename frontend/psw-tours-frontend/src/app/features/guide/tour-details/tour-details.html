@@ -4,6 +4,9 @@
         ← Back to my tours
     </button>
 
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
     <div class="tour-header">
         <div>
             <p class="eyebrow">Tour details</p>
@@ -20,6 +23,14 @@
             <p class="description">
                 {{ tour.description }}
             </p>
+
+            <button type="button" class="request-button" *ngIf="tour.status === 'Published'" (click)="requestReplacement()">
+                Request replacement
+            </button>
+            
+            <span class="request-sent-badge" *ngIf="tour.status === 'ReplacementRequested'">
+                Request sent
+            </span>
         </div>
     </div>
 

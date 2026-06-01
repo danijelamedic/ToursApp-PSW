@@ -1,6 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { GuideTour, TourService } from '../../../core/services/tour.service';
+import { ReplacementService } from '../../../core/services/replacement.service';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
@@ -13,6 +14,7 @@ import { Router } from '@angular/router';
 export class MyTours implements OnInit {
   tours: GuideTour[] = [];
   errorMessage = '';
+  successMessage = '';
   isLoading = false;
   sortOrder = 'newest';
 
@@ -21,6 +23,7 @@ export class MyTours implements OnInit {
 
   constructor(
     private tourService: TourService,
+    private replacementService: ReplacementService,
     private cdr: ChangeDetectorRef,
     private router: Router
   ) {}
@@ -80,6 +83,28 @@ export class MyTours implements OnInit {
       }
 
       return firstDate - secondDate;
+    });
+  }
+
+  requestReplacement(tourId: number): void {
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    this.replacementService.requestReplacement(tourId).subscribe({
+      next: () => {
+        this.successMessage = 'Replacement request created successfully.';
+
+        this.loadTours();
+
+        setTimeout(() => {
+          this.successMessage = '';
+          this.cdr.detectChanges();
+        }, 3000);
+      },
+      error: (error) => {
+        console.error('Error requesting replacement:', error);
+        this.errorMessage = error.error?.message || 'Failed to request replacement.';
+      }
     });
   }
 }

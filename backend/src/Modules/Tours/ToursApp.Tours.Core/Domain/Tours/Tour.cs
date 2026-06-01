@@ -65,6 +65,40 @@ public class Tour
         Status = TourStatus.Published;
     }
 
+    public void RequestReplacement(long guideId)
+    {
+        if (GuideId != guideId)
+            throw new InvalidOperationException("Only the original guide can request replacement.");
+
+        if (Status != TourStatus.Published)
+            throw new InvalidOperationException("Only published tours can request replacement.");
+
+        Status = TourStatus.ReplacementRequested;
+    }
+
+    public void TakeReplacement(long newGuideId)
+    {
+        if (newGuideId <= 0)
+            throw new ArgumentException("Guide id is required.");
+
+        if (GuideId == newGuideId)
+            throw new InvalidOperationException("Original guide cannot take replacement.");
+
+        if (Status != TourStatus.ReplacementRequested)
+            throw new InvalidOperationException("Tour is not requesting replacement.");
+
+        GuideId = newGuideId;
+        Status = TourStatus.Published;
+    }
+
+    public void Cancel()
+    {
+        if (Status == TourStatus.Cancelled)
+            throw new InvalidOperationException("Tour is already cancelled.");
+
+        Status = TourStatus.Cancelled;
+    }
+
     public void AddKeyPoint(KeyPoint keyPoint)
     {
         if (keyPoint == null)

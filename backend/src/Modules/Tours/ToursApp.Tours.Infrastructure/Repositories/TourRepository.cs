@@ -68,4 +68,12 @@ public class TourRepository : ITourRepository
             .OrderBy(t => t.Date)
             .ToListAsync();
     }
+
+    public async Task<List<Tour>> GetReplacementRequestedAsync()
+    {
+        return await _dbContext.Tours
+            .Where(tour => tour.Status == TourStatus.ReplacementRequested)
+            .OrderBy(tour => tour.Date)
+            .ToListAsync();
+    }
 }

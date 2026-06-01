@@ -27,6 +27,7 @@
 
     <p class="loading-message" *ngIf="isLoading">Loading tours...</p>
     <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
 
     <div class="empty-state" *ngIf="!isLoading && filteredTours.length === 0">
         <h2>No tours yet</h2>
@@ -52,9 +53,20 @@
                 <span>Key points: {{ tour.keyPointCount }}</span>
             </div>
 
-            <button type="button" class="secondary-button" (click)="goToDetails(tour.id)">
-                Details
-            </button>
+            <div class="card-actions">
+                <button type="button" class="secondary-button" (click)="goToDetails(tour.id)">
+                    Details
+                </button>
+            
+                <button type="button" class="request-button" *ngIf="tour.status === 'Published'" (click)="requestReplacement(tour.id)">
+                    Request replacement
+                </button>
+                
+                <span class="request-sent-badge" *ngIf="tour.status === 'ReplacementRequested'">
+                    Request sent
+                </span>
+            </div>
+
         </article>
     </div>
 </section>

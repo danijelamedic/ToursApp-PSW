@@ -167,3 +167,47 @@
     overflow: hidden;
 }
 
+.request-button {
+    margin-top: 1rem;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 18px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.success-message,
+.error-message {
+    border-radius: 16px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+}
+
+.success-message {
+    color: #155724;
+    background: #d4edda;
+}
+
+.error-message {
+    color: var(--error-text);
+    background: var(--error-bg);
+}
+
+.request-sent-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: #fff3cd;
+    color: #856404;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.request-sent-badge {
+    margin-top: 1rem;
+}

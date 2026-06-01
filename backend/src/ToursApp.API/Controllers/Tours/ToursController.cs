@@ -4,6 +4,7 @@ using System.Security.Claims;
 using ToursApp.API.DTOs;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
+using ToursApp.Tours.Application.Features.Tours.CreateTourRating;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
 using ToursApp.Tours.Application.Features.Tours.GetReplacementRequests;
@@ -11,6 +12,7 @@ using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.Tours.Application.Features.Tours.RequestReplacement;
 using ToursApp.Tours.Application.Features.Tours.TakeReplacement;
 using ToursApp.Tours.Application.Interfaces;
+using ToursApp.Tours.Application.Tours.CreateTourRating;
 
 namespace ToursApp.API.Controllers.Tours;
 
@@ -26,6 +28,7 @@ public class ToursController : ControllerBase
     private readonly RequestReplacementHandler _requestReplacementHandler;
     private readonly GetReplacementRequestsHandler _getReplacementRequestsHandler;
     private readonly TakeReplacementHandler _takeReplacementHandler;
+    private readonly CreateTourRatingHandler _createTourRatingHandler;
     private readonly ITourRepository _tourRepository;
 
     public ToursController(
@@ -37,7 +40,8 @@ public class ToursController : ControllerBase
         GetPublishedTourDetailsHandler getPublishedTourDetailsHandler,
         RequestReplacementHandler requestReplacementHandler,
         GetReplacementRequestsHandler getReplacementRequestsHandler,
-        TakeReplacementHandler takeReplacementHandler)
+        TakeReplacementHandler takeReplacementHandler,
+        CreateTourRatingHandler createTourRatingHandler)
     {
         _createTourHandler = createTourHandler;
         _addKeyPointHandler = addKeyPointHandler;
@@ -48,6 +52,7 @@ public class ToursController : ControllerBase
         _requestReplacementHandler = requestReplacementHandler;
         _getReplacementRequestsHandler = getReplacementRequestsHandler;
         _takeReplacementHandler = takeReplacementHandler;
+        _createTourRatingHandler = createTourRatingHandler;
     }
 
     [HttpPost]
@@ -315,6 +320,34 @@ public class ToursController : ControllerBase
         }
 
         return Ok(result.Tour);
+    }
+
+    [Authorize(Roles = "Tourist")]
+    [HttpPost("{tourId:long}/ratings")]
+    public async Task<IActionResult> RateTour(
+    long tourId,
+    [FromBody] CreateTourRatingRequestDTO request)
+    {
+        var touristIdClaim =
+            User.FindFirst("id")?.Value ??
+            User.FindFirst("userId")?.Value ??
+            User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (string.IsNullOrWhiteSpace(touristIdClaim))
+            return Unauthorized();
+
+        var command = new CreateTourRatingCommand(
+            tourId,
+            long.Parse(touristIdClaim),
+            request.Rating,
+            request.Comment);
+
+        var result = await _createTourRatingHandler.Handle(command);
+
+        if (!result.Success)
+            return BadRequest(result.Error);
+
+        return Ok();
     }
 
 }

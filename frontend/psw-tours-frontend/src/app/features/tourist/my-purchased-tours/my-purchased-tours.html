@@ -11,6 +11,7 @@
 
     <p class="loading-message" *ngIf="isLoading">Loading purchased tours...</p>
     <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
 
     <div class="empty-state" *ngIf="!isLoading && purchasedTours.length === 0">
         <h2>No purchased tours yet</h2>
@@ -18,7 +19,7 @@
     </div>
 
     <div class="purchased-grid" *ngIf="!isLoading && purchasedTours.length > 0">
-        <article class="purchased-card" *ngFor="let tour of purchasedTours">
+        <article class="purchased-card" *ngFor="let tour of purchasedTours; let i = index">
             <div class="card-top">
                 <span class="status-badge" [class.finished]="tour.status === 'Finished'">
                     {{ tour.status }}
@@ -41,6 +42,44 @@
             <button type="button" class="details-button" (click)="viewDetails(tour.tourId)">
                 Details
             </button>
+
+            <button type="button" class="details-button" *ngIf="tour.status === 'Finished'"
+                (click)="openRatingForm(tour.tourId, i)">
+                Rate tour
+            </button>
+            
         </article>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="selectedPurchaseIndex !== null">
+        <div class="rating-modal">
+            <h2>Rate tour</h2>
+    
+            <label>
+                Rating
+                <select [(ngModel)]="selectedRating">
+                    <option [ngValue]="1">1</option>
+                    <option [ngValue]="2">2</option>
+                    <option [ngValue]="3">3</option>
+                    <option [ngValue]="4">4</option>
+                    <option [ngValue]="5">5</option>
+                </select>
+            </label>
+    
+            <label>
+                Comment
+                <textarea [(ngModel)]="ratingComment" placeholder="Leave a comment"></textarea>
+            </label>
+    
+            <div class="rating-actions">
+                <button type="button" (click)="submitRating()">
+                    Submit rating
+                </button>
+    
+                <button type="button" (click)="cancelRating()">
+                    Cancel
+                </button>
+            </div>
+        </div>
     </div>
 </section>

@@ -52,6 +52,11 @@ export interface PublishedTour {
   }[];
 }
 
+export interface CreateTourRatingRequest {
+  rating: number;
+  comment: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -90,6 +95,7 @@ export class TourService {
     );
   }
 
+  //guide
   getMyTours() {
     console.log('Calling get my tours endpoint');
     return this.http.get<GuideTour[]>(`${this.apiUrl}/my`);
@@ -98,6 +104,11 @@ export class TourService {
   //guide
   getTourDetails(id: number) {
     return this.http.get<TourDetails>(`${this.apiUrl}/${id}`);
+  }
+
+  //tourist
+  rateTour(tourId: number, request: CreateTourRatingRequest) {
+    return this.http.post(`${this.apiUrl}/${tourId}/ratings`, request);
   }
 
   //tourist

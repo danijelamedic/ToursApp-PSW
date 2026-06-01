@@ -6,6 +6,8 @@ using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
+using ToursApp.Tours.Application.Features.Tours.RequestReplacement;
+using ToursApp.Tours.Application.Features.Tours.GetReplacementRequests;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
 
@@ -20,6 +22,8 @@ public class ToursController : ControllerBase
     private readonly PublishTourHandler _publishTourHandler;
     private readonly GetPublishedToursHandler _getPublishedToursHandler;
     private readonly GetPublishedTourDetailsHandler _getPublishedTourDetailsHandler;
+    private readonly RequestReplacementHandler _requestReplacementHandler;
+    private readonly GetReplacementRequestsHandler _getReplacementRequestsHandler;
     private readonly ITourRepository _tourRepository;
 
     public ToursController(
@@ -28,7 +32,9 @@ public class ToursController : ControllerBase
         PublishTourHandler publishTourHandler,
         ITourRepository tourRepository, 
         GetPublishedToursHandler getPublishedToursHandler,
-        GetPublishedTourDetailsHandler getPublishedTourDetailsHandler)
+        GetPublishedTourDetailsHandler getPublishedTourDetailsHandler,
+        RequestReplacementHandler requestReplacementHandler,
+        GetReplacementRequestsHandler getReplacementRequestsHandler)
     {
         _createTourHandler = createTourHandler;
         _addKeyPointHandler = addKeyPointHandler;
@@ -36,6 +42,8 @@ public class ToursController : ControllerBase
         _tourRepository = tourRepository;
         _getPublishedToursHandler = getPublishedToursHandler;
         _getPublishedTourDetailsHandler = getPublishedTourDetailsHandler;
+        _requestReplacementHandler = requestReplacementHandler;
+        _getReplacementRequestsHandler = getReplacementRequestsHandler;
     }
 
     [HttpPost]
@@ -245,5 +253,38 @@ public class ToursController : ControllerBase
         }
 
         return Ok(result.Tour);
+    }
+
+    [Authorize(Roles = "Guide")]
+    [HttpPost("{tourId:long}/request-replacement")]
+    public async Task<IActionResult> RequestReplacement(long tourId)
+    {
+        var guideIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!long.TryParse(guideIdClaim, out var guideId))
+        {
+            return Unauthorized();
+        }
+
+        var command = new RequestReplacementCommand(tourId, guideId);
+
+        var result = await _requestReplacementHandler.Handle(command);
+
+        if (!result.Success)
+            return BadRequest(result.ErrorMessage);
+
+        return Ok(result);
+    }
+
+    [Authorize(Roles = "Guide")]
+    [HttpGet("replacement-requests")]
+    public async Task<IActionResult> GetReplacementRequests()
+    {
+        var result = await _getReplacementRequestsHandler.Handle();
+
+        if (!result.Success)
+            return BadRequest(result.Error);
+
+        return Ok(result.Requests);
     }
 }

@@ -22,6 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Shopping\ToursApp.Shopping.Application\ToursApp.Shopping.Application.csproj" />
     <ProjectReference Include="..\ToursApp.Tours.Core\ToursApp.Tours.Core.csproj" />
     <ProjectReference Include="..\ToursApp.Tours.Application\ToursApp.Tours.Application.csproj" />
     <ProjectReference Include="..\ToursApp.Tours.Infrastructure\ToursApp.Tours.Infrastructure.csproj" />

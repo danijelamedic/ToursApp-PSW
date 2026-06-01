@@ -78,6 +78,36 @@ public class RequestReplacementHandlerTests
             Times.Never);
     }
 
+    [Fact]
+    public async Task Handle_Should_Fail_When_Tour_Is_Not_Published()
+    {
+        var tour = new Tour(
+            "Draft tour",
+            "Description",
+            TourDifficulty.Easy,
+            TourCategory.Art,
+            1000,
+            DateTime.UtcNow.AddDays(5),
+            1);
+
+        _tourRepositoryMock
+            .Setup(repository => repository.GetByIdAsync(1))
+            .ReturnsAsync(tour);
+
+        var command = new RequestReplacementCommand(1, 1);
+
+        var result = await _handler.Handle(command);
+
+        Assert.False(result.Success);
+        Assert.Equal(
+            "Only published tours can request replacement.",
+            result.ErrorMessage);
+
+        _tourRepositoryMock.Verify(
+            repository => repository.UpdateAsync(It.IsAny<Tour>()),
+            Times.Never);
+    }
+
     private static Tour CreatePublishedTour()
     {
         var tour = new Tour(

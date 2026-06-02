@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ToursApp.Users.Application.Interfaces;
 using ToursApp.Users.Core.Domain.Users;
+using ToursApp.Users.Core.Domain.Users.Enums;
 using ToursApp.Users.Infrastructure.Data;
 
 namespace ToursApp.Users.Infrastructure.Repositories;
@@ -48,6 +49,15 @@ public class UserRepository : IUserRepository
     public async Task<User?> GetByIdAsync(long id)
     {
         return await _context.Users
+            .Include(u => u.Interests)
             .FirstOrDefaultAsync(u => u.Id == id);
+    }
+
+    public async Task<List<User>> GetTouristsForRecommendationsAsync()
+    {
+        return await _context.Users
+            .Include(u => u.Interests)
+            .Where(u => u.Role == UserRole.Tourist && u.WantsRecommendations)
+            .ToListAsync();
     }
 }

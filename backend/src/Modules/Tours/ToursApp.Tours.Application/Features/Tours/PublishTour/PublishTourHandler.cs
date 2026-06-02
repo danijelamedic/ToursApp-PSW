@@ -5,10 +5,12 @@ namespace ToursApp.Tours.Application.Features.Tours.PublishTour;
 public class PublishTourHandler
 {
     private readonly ITourRepository _tourRepository;
+    private readonly ITourRecommendationService _tourRecommendationService;
 
-    public PublishTourHandler(ITourRepository tourRepository)
+    public PublishTourHandler(ITourRepository tourRepository, ITourRecommendationService tourRecommendationService)
     {
         _tourRepository = tourRepository;
+        _tourRecommendationService = tourRecommendationService;
     }
 
     public async Task<PublishTourResult> Handle(PublishTourCommand command)
@@ -26,6 +28,8 @@ public class PublishTourHandler
             tour.Publish();
 
             await _tourRepository.UpdateAsync(tour);
+
+            await _tourRecommendationService.SendRecommendationsAsync(tour.Id);
 
             return PublishTourResult.Ok();
         }

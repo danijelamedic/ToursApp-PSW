@@ -3,7 +3,7 @@ using ToursApp.API.DTOs;
 using ToursApp.Users.Application.Features.Authentication.Register;
 using ToursApp.Users.Application.Features.Authentication.Login;
 
-namespace ToursApp.API.Controllers;
+namespace ToursApp.API.Controllers.Users;
 
 [ApiController]
 [Route("api/auth")]

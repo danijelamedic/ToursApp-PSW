@@ -32,6 +32,7 @@ using ToursApp.Tours.Application.Tours.Repositories;
 using ToursApp.Tours.Infrastructure.BackgroundServices;
 using ToursApp.Tours.Infrastructure.Data;
 using ToursApp.Tours.Infrastructure.Repositories;
+using ToursApp.Tours.Infrastructure.Services;
 using ToursApp.Users.Application.Features.Administration.GetBlockedUsers;
 using ToursApp.Users.Application.Features.Administration.UnblockUser;
 using ToursApp.Users.Application.Features.Authentication.Login;
@@ -128,6 +129,7 @@ builder.Services.AddScoped<IPurchaseChecker, PurchaseChecker>();
 
 builder.Services.AddScoped<IUserBonusPointsService, UserBonusPointsService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<ITourRecommendationService, TourRecommendationService>();
 
 builder.Services.AddHostedService<TourReminderBackgroundService>();
 builder.Services.AddHostedService<TourCancellationBackgroundService>();

@@ -30,8 +30,9 @@ public class TourRecommendationService : ITourRecommendationService
         var tourists = await _userRepository.GetTouristsForRecommendationsAsync();
 
         var matchingTourists = tourists
-            .Where(tourist => tourist.Interests.Any(i =>
-                i.Interest.ToString() == tour.Category.ToString()))
+            .Where(tourist =>
+                tourist.WantsRecommendations &&
+                tourist.Interests.Any(i => i.Interest.ToString() == tour.Category.ToString()))
             .ToList();
 
         foreach (var tourist in matchingTourists)

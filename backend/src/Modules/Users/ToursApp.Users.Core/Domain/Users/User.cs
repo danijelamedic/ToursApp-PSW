@@ -104,4 +104,16 @@ public class User
 
         BonusPoints -= points;
     }
+
+    public void UpdateProfile(List<UserInterest> interests, bool wantsRecommendations)
+    {
+        Interests.Clear();
+
+        foreach (var interest in interests.DistinctBy(i => i.Interest))
+        {
+            Interests.Add(interest);
+        }
+
+        WantsRecommendations = wantsRecommendations;
+    }
 }

@@ -49,6 +49,7 @@ public class UserRepository : IUserRepository
     public async Task<User?> GetByIdAsync(long id)
     {
         return await _context.Users
+            .Include(u => u.Interests)
             .FirstOrDefaultAsync(u => u.Id == id);
     }
 

@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <ProjectReference Include="..\..\Users\ToursApp.Users.Application\ToursApp.Users.Application.csproj" />
     <ProjectReference Include="..\ToursApp.Tours.Core\ToursApp.Tours.Core.csproj" />
     <ProjectReference Include="..\ToursApp.Tours.Application\ToursApp.Tours.Application.csproj" />
   </ItemGroup>

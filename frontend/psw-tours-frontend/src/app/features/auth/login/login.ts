@@ -38,6 +38,12 @@ export class Login {
         this.authService.saveToken(res.token);
         this.authService.saveRole(res.role);
 
+        window.location.href =
+          res.role === 'Tourist' ? '/tourist' :
+          res.role === 'Guide' ? '/guide' :
+          res.role === 'Administrator' ? '/admin' :
+          '/';
+
         if (res.role === 'Tourist') {
           this.router.navigate(['/tourist']);
         } else if (res.role === 'Guide') {

@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using ToursApp.Users.Application.Features.Administration.GetBlockedUsers;
 using ToursApp.Users.Application.Features.Administration.UnblockUser;
 
-namespace ToursApp.API.Controllers;
+namespace ToursApp.API.Controllers.Users;
 
 [ApiController]
 [Route("api/admin/users")]

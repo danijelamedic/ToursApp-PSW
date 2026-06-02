@@ -36,4 +36,17 @@ public class UserBonusPointsService : IUserBonusPointsService
 
         await _usersDbContext.SaveChangesAsync();
     }
+
+    public async Task AddBonusPointsAsync(long touristId, decimal points)
+    {
+        var user = await _usersDbContext.Users
+            .FirstOrDefaultAsync(u => u.Id == touristId);
+
+        if (user == null)
+            throw new InvalidOperationException("User not found.");
+
+        user.AddBonusPoints(points);
+
+        await _usersDbContext.SaveChangesAsync();
+    }
 }

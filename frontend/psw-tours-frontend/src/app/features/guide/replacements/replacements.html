@@ -1,0 +1,36 @@
+<section class="replacements-page">
+    <div class="page-header">
+        <p class="eyebrow">Guide panel</p>
+        <h1>Replacement requests</h1>
+        <p class="subtitle">Tours that need another guide.</p>
+    </div>
+
+    <p class="loading-message" *ngIf="isLoading">Loading replacement requests...</p>
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="empty-state" *ngIf="!isLoading && requests.length === 0">
+        <h2>No replacement requests</h2>
+        <p>There are currently no tours waiting for a replacement guide.</p>
+    </div>
+
+    <div class="request-grid" *ngIf="requests.length > 0">
+        <article class="request-card" *ngFor="let request of requests">
+            <div class="request-card-header">
+                <span class="status-badge">Replacement needed</span>
+                <span class="date">{{ request.date | date:'mediumDate' }}</span>
+            </div>
+
+            <h2>{{ request.name }}</h2>
+
+            <div class="request-info">
+                <span>Price: {{ request.price }} €</span>
+                <span>Original guide id: {{ request.guideId }}</span>
+            </div>
+
+            <button type="button" class="primary-button" (click)="acceptReplacement(request.id)">
+                Accept replacement
+            </button>
+        </article>
+    </div>
+</section>

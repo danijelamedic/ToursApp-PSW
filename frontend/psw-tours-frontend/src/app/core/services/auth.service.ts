@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class AuthService {
 
-  private apiUrl = 'https://localhost:7041/api/auth'; // proveri endpoint!
+  private apiUrl = 'https://localhost:7041/api/auth'; 
 
   constructor(private http: HttpClient) {}
 
@@ -50,5 +50,49 @@ export class AuthService {
     wantsRecommendations: boolean;
   }) {
     return this.http.post(`${this.apiUrl}/register`, data);
+  }
+
+  getUserId(): number | null {
+    const payload = this.getTokenPayload();
+
+    if (!payload) {
+      return null;
+    }
+
+    return Number(
+      payload.nameid ||
+      payload.sub ||
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier']
+    );
+  }
+
+  getTokenPayload(): any | null {
+    const token = this.getToken();
+
+    if (!token) {
+      return null;
+    }
+
+    try {
+      return JSON.parse(atob(token.split('.')[1]));
+    } catch {
+      return null;
+    }
+  }
+
+  getUsername(): string | null {
+    const payload = this.getTokenPayload();
+
+    if (!payload) {
+      return null;
+    }
+
+    return (
+      payload.unique_name ||
+      payload.name ||
+      payload.username ||
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] ||
+      null
+    );
   }
 }

@@ -15,6 +15,12 @@ export class Navbar {
     private authService: AuthService,
     private router: Router
   ) { }
+
+  username: string | null = null;
+
+  ngOnInit(): void {
+    this.username = this.authService.getUsername();
+  }
   
   isLoggedIn(): boolean {
     return !!this.authService.getToken();
@@ -22,6 +28,7 @@ export class Navbar {
 
   logout(): void {
     this.authService.logout();
+    this.username = null;
     this.router.navigate(['/login']);
   }
 

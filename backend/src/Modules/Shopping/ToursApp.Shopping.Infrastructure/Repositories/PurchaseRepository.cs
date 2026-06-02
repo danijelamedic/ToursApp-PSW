@@ -51,4 +51,14 @@ public class PurchaseRepository : IPurchaseRepository
                 p.TouristId == touristId &&
                 p.Items.Any(i => i.TourId == tourId));
     }
+
+    public async Task<List<long>> GetTouristIdsByTourIdAsync(long tourId)
+    {
+        return await _context.Purchases
+            .Include(p => p.Items)
+            .Where(p => p.Items.Any(i => i.TourId == tourId))
+            .Select(p => p.TouristId)
+            .Distinct()
+            .ToListAsync();
+    }
 }

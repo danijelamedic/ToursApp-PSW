@@ -89,6 +89,24 @@ h1 {
     font-weight: 700;
 }
 
+.card-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.request-button {
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
 .empty-state,
 .loading-message,
 .error-message {
@@ -140,4 +158,16 @@ h1 {
     gap: 24px;
     flex-wrap: wrap;
     margin: 18px 0 28px;
+}
+
+.request-sent-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    padding: 10px 16px;
+    background: #fff3cd;
+    color: #856404;
+    font-weight: 700;
+    font-size: 13px;
 }

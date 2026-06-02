@@ -9,4 +9,5 @@ public interface IPurchaseRepository
     Task<List<Purchase>> GetPurchasesWithoutReminderAsync();
     Task UpdateAsync(Purchase purchase);
     Task<bool> ExistsAsync(long touristId, long tourId);
+    Task<List<long>> GetTouristIdsByTourIdAsync(long tourId);
 }

@@ -11,4 +11,5 @@ public interface ITourRepository
     Task<List<KeyPoint>> GetKeyPointsByTourIdAsync(long tourId);
     Task<List<Tour>> GetByGuideIdAsync(long guideId);
     Task<List<Tour>> GetPublishedAsync();
+    Task<List<Tour>> GetReplacementRequestedAsync();
 }

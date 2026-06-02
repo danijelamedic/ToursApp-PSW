@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TourDetails as TourDetailsModel, TourService } from '../../../core/services/tour.service';
+import { ReplacementService } from '../../../core/services/replacement.service';
 import * as L from 'leaflet';
 
 @Component({
@@ -14,6 +15,8 @@ export class TourDetails implements OnInit {
   tour: TourDetailsModel | null = null;
   isLoading = false;
   errorMessage = '';
+  successMessage = '';
+  tourId = 0;
 
   private map: L.Map | null = null;
   private routeLine: L.Polyline | null = null;
@@ -22,18 +25,19 @@ export class TourDetails implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private tourService: TourService,
+    private replacementService: ReplacementService,
     private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.tourId = Number(this.route.snapshot.paramMap.get('id'));
 
-    if (!id) {
+    if (!this.tourId) {
       this.errorMessage = 'Invalid tour id.';
       return;
     }
 
-    this.loadTour(id);
+    this.loadTour(this.tourId);
   }
 
   loadTour(id: number): void {
@@ -105,5 +109,27 @@ export class TourDetails implements OnInit {
 
   goBack(): void {
     this.router.navigate(['/guide']);
+  }
+
+  requestReplacement(): void {
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    this.replacementService.requestReplacement(this.tourId).subscribe({
+      next: () => {
+        this.successMessage = 'Replacement request created successfully.';
+
+        this.loadTour(this.tourId);
+
+        setTimeout(() => {
+          this.successMessage = '';
+          this.cdr.detectChanges();
+        }, 3000);
+      },
+      error: (error) => {
+        console.error('Error requesting replacement:', error);
+        this.errorMessage = error.error?.message || 'Failed to request replacement.';
+      }
+    });
   }
 }

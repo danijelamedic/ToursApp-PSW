@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
 using System.Text.Json.Serialization;
+using ToursApp.API.Services;
 using ToursApp.BuildingBlocks.Core.Emails;
 using ToursApp.BuildingBlocks.Infrastructure.Emails;
 using ToursApp.Shopping.Application.Features.Cart.AddTourToCart;
@@ -17,13 +18,21 @@ using ToursApp.Shopping.Infrastructure.Data;
 using ToursApp.Shopping.Infrastructure.Repositories;
 using ToursApp.Shopping.Infrastructure.Services;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
+using ToursApp.Tours.Application.Features.Tours.CancelReplacementTours;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
+using ToursApp.Tours.Application.Features.Tours.CreateTourRating;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
+using ToursApp.Tours.Application.Features.Tours.GetReplacementRequests;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
+using ToursApp.Tours.Application.Features.Tours.RequestReplacement;
+using ToursApp.Tours.Application.Features.Tours.TakeReplacement;
 using ToursApp.Tours.Application.Interfaces;
+using ToursApp.Tours.Application.Tours.Repositories;
+using ToursApp.Tours.Infrastructure.BackgroundServices;
 using ToursApp.Tours.Infrastructure.Data;
 using ToursApp.Tours.Infrastructure.Repositories;
+using ToursApp.Tours.Infrastructure.Services;
 using ToursApp.Users.Application.Features.Administration.GetBlockedUsers;
 using ToursApp.Users.Application.Features.Administration.UnblockUser;
 using ToursApp.Users.Application.Features.Authentication.Login;
@@ -102,17 +111,28 @@ builder.Services.AddScoped<GetCartHandler>();
 builder.Services.AddScoped<RemoveFromCartHandler>();
 builder.Services.AddScoped<ConfirmPurchaseHandler>();
 builder.Services.AddScoped<GetMyPurchasedToursHandler>();
+builder.Services.AddScoped<RequestReplacementHandler>();
+builder.Services.AddScoped<GetReplacementRequestsHandler>();
+builder.Services.AddScoped<TakeReplacementHandler>();
+builder.Services.AddScoped<CancelReplacementToursHandler>();
+builder.Services.AddScoped<CreateTourRatingHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();
+builder.Services.AddScoped<ITourRatingRepository, TourRatingRepository>();
 builder.Services.AddScoped<ICartRepository, CartRepository>();
 builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
 
 builder.Services.AddScoped<ITourCatalog, TourCatalog>();
 builder.Services.AddScoped<IUserCatalog, UserCatalog>();
+builder.Services.AddScoped<IPurchaseChecker, PurchaseChecker>();
+
 builder.Services.AddScoped<IUserBonusPointsService, UserBonusPointsService>();
 builder.Services.AddScoped<IEmailService, EmailService>();
+builder.Services.AddScoped<ITourRecommendationService, TourRecommendationService>();
+
 builder.Services.AddHostedService<TourReminderBackgroundService>();
+builder.Services.AddHostedService<TourCancellationBackgroundService>();
 
 
 builder.Services.AddScoped<IPasswordHasher, BCryptPasswordHasher>();

@@ -55,6 +55,7 @@ export class TourDetails {
       }
     });
   }
+  
   goBack(): void {
     this.router.navigate(['/tourist/tours']);
   }

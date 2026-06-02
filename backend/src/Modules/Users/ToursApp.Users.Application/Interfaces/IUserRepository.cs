@@ -11,4 +11,5 @@ public interface IUserRepository
     Task UpdateAsync(User user);
     Task<List<User>> GetBlockedUsersAsync();
     Task<User?> GetByIdAsync(long id);
+    Task<List<User>> GetTouristsForRecommendationsAsync();
 }

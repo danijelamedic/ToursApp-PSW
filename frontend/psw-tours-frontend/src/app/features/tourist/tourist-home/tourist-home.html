@@ -1,6 +1,57 @@
-<div class="page">
-    <main class="content">
-        <h1>Tourist dashboard</h1>
-        <p>Welcome! Here you will be able to browse and buy tours.</p>
-    </main>
-</div>
+<section class="profile-page">
+    <div class="page-header">
+        <p class="eyebrow">Tourist panel</p>
+        <h1>My profile</h1>
+        <p class="subtitle">Manage your interests and tour recommendation preferences.</p>
+    </div>
+
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="profile-content" *ngIf="profile">
+        <div class="profile-card" *ngIf="profile">
+            <div class="profile-info">
+                <h2>{{ profile.firstName }} {{ profile.lastName }}</h2>
+                <p>{{ profile.email }}</p>
+            </div>
+
+            <div class="section-block">
+                <h3>Your interests</h3>
+                <p class="hint">Choose categories you want to receive tour recommendations for.</p>
+
+                <div class="interest-grid">
+                    <label class="interest-option" *ngFor="let interest of availableInterests">
+                        <input type="checkbox" [checked]="selectedInterests.includes(interest)"
+                            (change)="toggleInterest(interest)" />
+                        <span>{{ interest }}</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="recommendation-box">
+                <label>
+                    <input type="checkbox" [(ngModel)]="wantsRecommendations" />
+                    <span>Enable email recommendations for new matching tours</span>
+                </label>
+            </div>
+
+            <button class="primary-action" type="button" (click)="saveProfile()">
+                Save changes
+            </button>
+        </div>
+
+        <div class="info-card">
+            <h3>How recommendations work</h3>
+            <p>
+                When a guide publishes a new tour that matches your interests,
+                you will receive an email recommendation.
+            </p>
+        
+            <ul>
+                <li>Choose one or more interests.</li>
+                <li>Enable email recommendations.</li>
+                <li>Save your changes.</li>
+            </ul>
+        </div>
+    </div>
+</section>

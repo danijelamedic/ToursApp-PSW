@@ -1,9 +1,20 @@
 <nav class="navbar">
     <div class="navbar-container">
         <div class="logo">
-            <img src="/logo.png" class="logo-img" />
-            Tours App
-        </div>
+            <div class="logo-wrapper">
+        
+                <div class="logo-section">
+                    <img src="/logo.png" class="logo-img" />
+                
+                    <span class="app-name">Tours App</span>
+                
+                    <span class="welcome-user" *ngIf="username">
+                        Welcome, {{ username }}
+                    </span>
+                </div>
+        
+            </div>
+        </div>        
 
         <div class="nav-actions">
             <ng-container *ngIf="!isLoggedIn(); else loggedIn">

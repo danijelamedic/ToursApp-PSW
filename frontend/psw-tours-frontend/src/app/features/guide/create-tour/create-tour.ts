@@ -367,27 +367,46 @@ export class CreateTour implements AfterViewInit {
     });
   }
 
-  drawRoute(): void {
+  async drawRoute(): Promise<void> {
     if (this.routeLine) {
       this.map.removeLayer(this.routeLine);
+      this.routeLine = null;
     }
 
-    if (this.keyPoints.length < 2) {
-      return;
+    if (this.keyPoints.length < 2) return;
+
+    const coordinates = this.keyPoints
+      .map(kp => `${kp.longitude},${kp.latitude}`)
+      .join(';');
+
+    const url =
+      `https://router.project-osrm.org/route/v1/driving/${coordinates}?overview=full&geometries=geojson`;
+
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+
+      if (!data.routes || data.routes.length === 0) {
+        console.error('No route found');
+        return;
+      }
+
+      const routeCoordinates: L.LatLngExpression[] =
+        data.routes[0].geometry.coordinates.map((coord: number[]) => [
+          coord[1],
+          coord[0]
+        ]);
+
+      this.routeLine = L.polyline(routeCoordinates, {
+        weight: 4
+      }).addTo(this.map);
+
+      this.map.fitBounds(this.routeLine.getBounds(), {
+        padding: [30, 30]
+      });
+    } catch (error) {
+      console.error('Error loading route:', error);
     }
-
-    const routeCoordinates: L.LatLngExpression[] = this.keyPoints.map(keyPoint => [
-      keyPoint.latitude,
-      keyPoint.longitude
-    ]);
-
-    this.routeLine = L.polyline(routeCoordinates, {
-      weight: 4
-    }).addTo(this.map);
-
-    this.map.fitBounds(this.routeLine.getBounds(), {
-      padding: [30, 30]
-    });
   }
 
   canPublish(): boolean {

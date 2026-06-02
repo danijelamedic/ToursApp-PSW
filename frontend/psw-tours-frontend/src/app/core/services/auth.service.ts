@@ -53,18 +53,46 @@ export class AuthService {
   }
 
   getUserId(): number | null {
+    const payload = this.getTokenPayload();
+
+    if (!payload) {
+      return null;
+    }
+
+    return Number(
+      payload.nameid ||
+      payload.sub ||
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier']
+    );
+  }
+
+  getTokenPayload(): any | null {
     const token = this.getToken();
 
     if (!token) {
       return null;
     }
 
-    const payload = JSON.parse(atob(token.split('.')[1]));
+    try {
+      return JSON.parse(atob(token.split('.')[1]));
+    } catch {
+      return null;
+    }
+  }
 
-    return Number(
-      payload.nameid ||
-      payload.sub ||
-      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier']
+  getUsername(): string | null {
+    const payload = this.getTokenPayload();
+
+    if (!payload) {
+      return null;
+    }
+
+    return (
+      payload.unique_name ||
+      payload.name ||
+      payload.username ||
+      payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'] ||
+      null
     );
   }
 }

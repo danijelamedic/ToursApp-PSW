@@ -12,6 +12,8 @@ public class ToursDbContext : DbContext
     public DbSet<Tour> Tours => Set<Tour>();
     public DbSet<KeyPoint> KeyPoints => Set<KeyPoint>();
     public DbSet<TourRating> TourRatings => Set<TourRating>();
+    public DbSet<TourProblem> TourProblems => Set<TourProblem>();
+    public DbSet<TourProblemStatusEvent> TourProblemStatusEvents => Set<TourProblemStatusEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -102,6 +102,63 @@ namespace ToursApp.Tours.Infrastructure.Migrations
                     b.ToTable("Tours");
                 });
 
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.TourProblem", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<long>("TourId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long>("TouristId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TourProblems");
+                });
+
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.TourProblemStatusEvent", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("TourProblemId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TourProblemId");
+
+                    b.ToTable("TourProblemStatusEvents");
+                });
+
             modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.TourRating", b =>
                 {
                     b.Property<long>("Id")
@@ -141,9 +198,23 @@ namespace ToursApp.Tours.Infrastructure.Migrations
                     b.Navigation("Tour");
                 });
 
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.TourProblemStatusEvent", b =>
+                {
+                    b.HasOne("ToursApp.Tours.Core.Domain.Tours.TourProblem", null)
+                        .WithMany("StatusEvents")
+                        .HasForeignKey("TourProblemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.Tour", b =>
                 {
                     b.Navigation("KeyPoints");
+                });
+
+            modelBuilder.Entity("ToursApp.Tours.Core.Domain.Tours.TourProblem", b =>
+                {
+                    b.Navigation("StatusEvents");
                 });
 #pragma warning restore 612, 618
         }

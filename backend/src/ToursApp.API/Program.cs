@@ -17,6 +17,7 @@ using ToursApp.Shopping.Infrastructure.BackgroundServices;
 using ToursApp.Shopping.Infrastructure.Data;
 using ToursApp.Shopping.Infrastructure.Repositories;
 using ToursApp.Shopping.Infrastructure.Services;
+using ToursApp.Tours.Application.Features.ReportTourProblems;
 using ToursApp.Tours.Application.Features.Tours.AddKeyPoint;
 using ToursApp.Tours.Application.Features.Tours.CancelReplacementTours;
 using ToursApp.Tours.Application.Features.Tours.CreateTour;
@@ -116,12 +117,14 @@ builder.Services.AddScoped<GetReplacementRequestsHandler>();
 builder.Services.AddScoped<TakeReplacementHandler>();
 builder.Services.AddScoped<CancelReplacementToursHandler>();
 builder.Services.AddScoped<CreateTourRatingHandler>();
+builder.Services.AddScoped<CreateTourProblemHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();
 builder.Services.AddScoped<ITourRatingRepository, TourRatingRepository>();
 builder.Services.AddScoped<ICartRepository, CartRepository>();
 builder.Services.AddScoped<IPurchaseRepository, PurchaseRepository>();
+builder.Services.AddScoped<ITourProblemRepository, TourProblemRepository>();
 
 builder.Services.AddScoped<ITourCatalog, TourCatalog>();
 builder.Services.AddScoped<IUserCatalog, UserCatalog>();

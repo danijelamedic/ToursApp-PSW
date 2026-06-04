@@ -1,4 +1,5 @@
-﻿using ToursApp.Tours.Application.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
+using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Core.Domain.Tours;
 using ToursApp.Tours.Infrastructure.Data;
 
@@ -16,6 +17,18 @@ public class TourProblemRepository : ITourProblemRepository
     public async Task AddAsync(TourProblem problem)
     {
         await _context.TourProblems.AddAsync(problem);
+        await _context.SaveChangesAsync();
+    }
+
+    public async Task<TourProblem?> GetByIdAsync(long id)
+    {
+        return await _context.TourProblems
+            .Include(p => p.StatusEvents)
+            .FirstOrDefaultAsync(p => p.Id == id);
+    }
+
+    public async Task SaveChangesAsync()
+    {
         await _context.SaveChangesAsync();
     }
 }

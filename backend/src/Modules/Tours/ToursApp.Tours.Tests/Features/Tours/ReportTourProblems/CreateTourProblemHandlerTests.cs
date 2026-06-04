@@ -3,6 +3,7 @@ using ToursApp.Tours.Application.Features.ReportTourProblems;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Core.Domain.Tours;
 using ToursApp.Tours.Core.Domain.Tours.Enums;
+using ToursApp.Tours.Application.Features.Tours.ResolveTourProblems;
 
 namespace ToursApp.Tours.Tests.Features.ReportTourProblems;
 
@@ -15,10 +16,10 @@ public class CreateTourProblemHandlerTests
         var purchaseChecker = new Mock<IPurchaseChecker>();
 
         var command = new CreateTourProblemCommand(
-            TourId: 1,
-            TouristId: 10,
-            Title: "Problem sa turom",
-            Description: "Opis problema"
+            tourId: 1,
+            touristId: 10,
+            title: "Problem sa turom",
+            description: "Opis problema"
         );
 
         purchaseChecker
@@ -47,10 +48,10 @@ public class CreateTourProblemHandlerTests
         var purchaseChecker = new Mock<IPurchaseChecker>();
 
         var command = new CreateTourProblemCommand(
-            TourId: 1,
-            TouristId: 10,
-            Title: "Problem sa turom",
-            Description: "Opis problema"
+            tourId: 1,
+            touristId: 10,
+            title: "Problem sa turom",
+            description: "Opis problema"
         );
 
         purchaseChecker

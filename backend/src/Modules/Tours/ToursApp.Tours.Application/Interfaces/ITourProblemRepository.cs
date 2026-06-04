@@ -5,4 +5,6 @@ namespace ToursApp.Tours.Application.Interfaces;
 public interface ITourProblemRepository
 {
     Task AddAsync(TourProblem problem);
+    Task<TourProblem?> GetByIdAsync(long id);
+    Task SaveChangesAsync();
 }

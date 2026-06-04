@@ -87,6 +87,26 @@ public class TourProblemTests
         Assert.Equal(3, problem.StatusEvents.Count);
     }
 
+    [Fact]
+    public void SendToReview_ShouldThrow_WhenProblemIsResolved()
+    {
+        var problem = CreateProblem();
+
+        problem.Resolve();
+
+        Assert.Throws<InvalidOperationException>(() => problem.SendToReview());
+    }
+
+    [Fact]
+    public void Resolve_ShouldThrow_WhenProblemIsInReview()
+    {
+        var problem = CreateProblem();
+
+        problem.SendToReview();
+
+        Assert.Throws<InvalidOperationException>(() => problem.Resolve());
+    }
+
     private static TourProblem CreateProblem()
     {
         return new TourProblem(

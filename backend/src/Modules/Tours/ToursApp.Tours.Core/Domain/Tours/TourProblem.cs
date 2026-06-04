@@ -41,11 +41,19 @@ public class TourProblem
 
     public void Resolve()
     {
+        if (Status != TourProblemStatus.Pending)
+            throw new InvalidOperationException(
+                "Only pending problems can be resolved.");
+
         ChangeStatus(TourProblemStatus.Resolved);
     }
 
     public void SendToReview()
     {
+        if (Status != TourProblemStatus.Pending)
+            throw new InvalidOperationException(
+                "Only pending problems can be sent to review.");
+
         ChangeStatus(TourProblemStatus.InReview);
     }
 

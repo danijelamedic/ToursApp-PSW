@@ -4,6 +4,7 @@ using System.Security.Claims;
 using ToursApp.API.DTOs;
 using ToursApp.Tours.Application.Features.ReportTourProblems;
 using ToursApp.Tours.Application.Features.Tours.ResolveTourProblems;
+using ToursApp.Tours.Application.Features.Tours.SendTourProblemToReview;
 
 namespace ToursApp.API.Controllers.Tours
 {
@@ -11,13 +12,17 @@ namespace ToursApp.API.Controllers.Tours
     [Route("api/tour-problems")]
     public class TourProblemsController : ControllerBase
     {
-        private readonly CreateTourProblemHandler _handler;
+        private readonly CreateTourProblemHandler _createHandler;
         private readonly ResolveTourProblemHandler _resolveHandler;
+        private readonly SendTourProblemToReviewHandler _reviewHandler;
 
-        public TourProblemsController(CreateTourProblemHandler handler, ResolveTourProblemHandler resolveHandler)
+        public TourProblemsController(CreateTourProblemHandler createHandler, 
+            ResolveTourProblemHandler resolveHandler,
+            SendTourProblemToReviewHandler reviewHandler)
         {
-            _handler = handler;
+            _createHandler = createHandler;
             _resolveHandler = resolveHandler;
+            _reviewHandler = reviewHandler;
         }
 
         [Authorize(Roles = "Tourist")]
@@ -38,7 +43,7 @@ namespace ToursApp.API.Controllers.Tours
 
             try
             {
-                await _handler.Handle(new CreateTourProblemCommand(
+                await _createHandler.Handle(new CreateTourProblemCommand(
                     tourId,
                     touristId,
                     request.Title,
@@ -76,6 +81,38 @@ namespace ToursApp.API.Controllers.Tours
             {
                 await _resolveHandler.Handle(
                     new ResolveTourProblemCommand(problemId, guideId));
+
+                return Ok();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid(ex.Message);
+            }
+        }
+
+        [Authorize(Roles = "Guide")]
+        [HttpPost("{problemId:long}/send-to-review")]
+        public async Task<IActionResult> SendToReview(long problemId)
+        {
+            var guideIdClaim =
+                User.FindFirst("id")?.Value ??
+                User.FindFirst("sub")?.Value ??
+                User.FindFirst("nameid")?.Value ??
+                User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrWhiteSpace(guideIdClaim))
+                return Unauthorized("User id was not found in token.");
+
+            var guideId = long.Parse(guideIdClaim);
+
+            try
+            {
+                await _reviewHandler.Handle(
+                    new SendTourProblemToReviewCommand(problemId, guideId));
 
                 return Ok();
             }

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 using ToursApp.API.DTOs;
 using ToursApp.Tours.Application.Features.ReportTourProblems;
+using ToursApp.Tours.Application.Features.Tours.GetGuideTourProblems;
 using ToursApp.Tours.Application.Features.Tours.ResolveTourProblems;
 using ToursApp.Tours.Application.Features.Tours.SendTourProblemToReview;
 
@@ -15,14 +16,17 @@ namespace ToursApp.API.Controllers.Tours
         private readonly CreateTourProblemHandler _createHandler;
         private readonly ResolveTourProblemHandler _resolveHandler;
         private readonly SendTourProblemToReviewHandler _reviewHandler;
+        private readonly GetGuideTourProblemsHandler _getGuideTourProblemsHandler;
 
         public TourProblemsController(CreateTourProblemHandler createHandler, 
             ResolveTourProblemHandler resolveHandler,
-            SendTourProblemToReviewHandler reviewHandler)
+            SendTourProblemToReviewHandler reviewHandler,
+            GetGuideTourProblemsHandler getGuideTourProblemsHandler)
         {
             _createHandler = createHandler;
             _resolveHandler = resolveHandler;
             _reviewHandler = reviewHandler;
+            _getGuideTourProblemsHandler = getGuideTourProblemsHandler;
         }
 
         [Authorize(Roles = "Tourist")]
@@ -124,6 +128,28 @@ namespace ToursApp.API.Controllers.Tours
             {
                 return Forbid(ex.Message);
             }
+        }
+
+
+        [Authorize(Roles = "Guide")]
+        [HttpGet("guide")]
+        public async Task<IActionResult> GetGuideProblems()
+        {
+            var guideIdClaim =
+                User.FindFirst("id")?.Value ??
+                User.FindFirst("sub")?.Value ??
+                User.FindFirst("nameid")?.Value ??
+                User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrWhiteSpace(guideIdClaim))
+                return Unauthorized("User id was not found in token.");
+
+            var guideId = long.Parse(guideIdClaim);
+
+            var result = await _getGuideTourProblemsHandler.Handle(
+                new GetGuideTourProblemsCommand(guideId));
+
+            return Ok(result);
         }
     }
 }

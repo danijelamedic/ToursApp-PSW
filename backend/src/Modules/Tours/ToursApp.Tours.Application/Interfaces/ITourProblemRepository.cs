@@ -7,4 +7,5 @@ public interface ITourProblemRepository
     Task AddAsync(TourProblem problem);
     Task<TourProblem?> GetByIdAsync(long id);
     Task SaveChangesAsync();
+    Task<List<TourProblem>> GetByGuideIdAsync(long guideId);
 }

@@ -31,4 +31,14 @@ public class TourProblemRepository : ITourProblemRepository
     {
         await _context.SaveChangesAsync();
     }
+
+    public async Task<List<TourProblem>> GetByGuideIdAsync(long guideId)
+    {
+        return await _context.TourProblems
+            .Include(p => p.StatusEvents)
+            .Where(p => _context.Tours
+                .Any(t => t.Id == p.TourId && t.GuideId == guideId))
+            .OrderByDescending(p => p.CreatedAt)
+            .ToListAsync();
+    }
 }

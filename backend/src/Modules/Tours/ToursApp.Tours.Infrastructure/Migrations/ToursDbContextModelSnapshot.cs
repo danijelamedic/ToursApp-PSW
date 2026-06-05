@@ -146,7 +146,10 @@ namespace ToursApp.Tours.Infrastructure.Migrations
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<int>("Status")
+                    b.Property<int>("NewStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("OldStatus")
                         .HasColumnType("integer");
 
                     b.Property<long>("TourProblemId")

@@ -6,14 +6,16 @@ public class TourProblemStatusEvent
 {
     public long Id { get; private set; }
     public long TourProblemId { get; private set; }
-    public TourProblemStatus Status { get; private set; }
+    public TourProblemStatus OldStatus { get; private set; }
+    public TourProblemStatus NewStatus { get; private set; }
     public DateTime CreatedAt { get; private set; }
 
     private TourProblemStatusEvent() { }
 
-    public TourProblemStatusEvent(TourProblemStatus status)
+    public TourProblemStatusEvent(TourProblemStatus oldStatus, TourProblemStatus newStatus)
     {
-        Status = status;
+        OldStatus = oldStatus;
+        NewStatus = newStatus;
         CreatedAt = DateTime.UtcNow;
     }
 }

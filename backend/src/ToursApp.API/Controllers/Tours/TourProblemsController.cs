@@ -4,6 +4,7 @@ using System.Security.Claims;
 using ToursApp.API.DTOs;
 using ToursApp.Tours.Application.Features.ReportTourProblems;
 using ToursApp.Tours.Application.Features.Tours.GetGuideTourProblems;
+using ToursApp.Tours.Application.Features.Tours.GetTourProblemStatusHistory;
 using ToursApp.Tours.Application.Features.Tours.ResolveTourProblems;
 using ToursApp.Tours.Application.Features.Tours.SendTourProblemToReview;
 
@@ -17,16 +18,19 @@ namespace ToursApp.API.Controllers.Tours
         private readonly ResolveTourProblemHandler _resolveHandler;
         private readonly SendTourProblemToReviewHandler _reviewHandler;
         private readonly GetGuideTourProblemsHandler _getGuideTourProblemsHandler;
+        private readonly GetTourProblemStatusHistoryHandler _getTourProblemStatusHistoryHandler;
 
         public TourProblemsController(CreateTourProblemHandler createHandler, 
             ResolveTourProblemHandler resolveHandler,
             SendTourProblemToReviewHandler reviewHandler,
-            GetGuideTourProblemsHandler getGuideTourProblemsHandler)
+            GetGuideTourProblemsHandler getGuideTourProblemsHandler,
+            GetTourProblemStatusHistoryHandler getTourProblemStatusHistoryHandler)
         {
             _createHandler = createHandler;
             _resolveHandler = resolveHandler;
             _reviewHandler = reviewHandler;
             _getGuideTourProblemsHandler = getGuideTourProblemsHandler;
+            _getTourProblemStatusHistoryHandler = getTourProblemStatusHistoryHandler;
         }
 
         [Authorize(Roles = "Tourist")]
@@ -150,6 +154,23 @@ namespace ToursApp.API.Controllers.Tours
                 new GetGuideTourProblemsCommand(guideId));
 
             return Ok(result);
+        }
+
+        [Authorize]
+        [HttpGet("problems/{problemId:long}/status-history")]
+        public async Task<IActionResult> GetProblemStatusHistory(long problemId)
+        {
+            try
+            {
+                var result = await _getTourProblemStatusHistoryHandler.Handle(
+                    new GetTourProblemStatusHistoryCommand(problemId));
+
+                return Ok(result);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
         }
     }
 }

@@ -36,7 +36,7 @@ public class TourProblem
         CreatedAt = DateTime.UtcNow;
         StatusEvents = new List<TourProblemStatusEvent>();
 
-        AddStatusEvent(Status);
+        AddStatusEvent(Status, Status);
     }
 
     public void Resolve()
@@ -69,12 +69,14 @@ public class TourProblem
 
     private void ChangeStatus(TourProblemStatus newStatus)
     {
+        var oldStatus = Status;
+
         Status = newStatus;
-        AddStatusEvent(newStatus);
+        AddStatusEvent(oldStatus, newStatus);
     }
 
-    private void AddStatusEvent(TourProblemStatus status)
+    private void AddStatusEvent(TourProblemStatus oldStatus, TourProblemStatus newStatus)
     {
-        StatusEvents.Add(new TourProblemStatusEvent(status));
+        StatusEvents.Add(new TourProblemStatusEvent(oldStatus, newStatus));
     }
 }

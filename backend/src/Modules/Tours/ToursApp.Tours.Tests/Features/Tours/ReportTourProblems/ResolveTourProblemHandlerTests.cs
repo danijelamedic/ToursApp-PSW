@@ -39,6 +39,12 @@ public class ResolveTourProblemHandlerTests
         Assert.Equal(TourProblemStatus.Resolved, problem.Status);
         Assert.Equal(2, problem.StatusEvents.Count);
 
+        var statusEvent = problem.StatusEvents.Last();
+
+        Assert.Equal(TourProblemStatus.Pending, statusEvent.OldStatus);
+        Assert.Equal(TourProblemStatus.Resolved, statusEvent.NewStatus);
+        Assert.True(statusEvent.CreatedAt <= DateTime.UtcNow);
+
         repository.Verify(x => x.SaveChangesAsync(), Times.Once);
     }
 

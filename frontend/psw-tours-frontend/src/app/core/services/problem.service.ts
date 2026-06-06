@@ -51,6 +51,22 @@ export interface GetGuideProblemsResponse {
   problems: GuideProblem[];
 }
 
+export interface AdminProblem {
+  id: number;
+  tourId: number;
+  touristId: number;
+  tourName: string;
+  title: string;
+  description: string;
+  status: string;
+  createdAt: string;
+}
+
+export interface GetAdminProblemsResponse {
+  success: boolean;
+  problems: AdminProblem[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -85,4 +101,23 @@ export class ProblemService {
     return this.http.post<void>(`${this.apiUrl}/${problemId}/send-to-review`, {});
   }
 
+  getProblemsInReview(): Observable<GetAdminProblemsResponse> {
+    return this.http.get<GetAdminProblemsResponse>(
+      `${this.apiUrl}/admin/in-review`
+    );
+  }
+
+  returnProblemToGuide(problemId: number): Observable<any> {
+    return this.http.put<any>(
+      `${this.apiUrl}/admin/problems/${problemId}/return-to-guide`,
+      {}
+    );
+  }
+
+  rejectProblem(problemId: number): Observable<any> {
+    return this.http.put<any>(
+      `${this.apiUrl}/admin/problems/${problemId}/reject`,
+      {}
+    );
+  }
 }

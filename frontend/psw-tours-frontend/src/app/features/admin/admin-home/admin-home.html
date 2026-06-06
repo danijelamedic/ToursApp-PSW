@@ -1,1 +1,21 @@
-<p>admin-home works!</p>
+<section class="admin-home-page">
+    <div class="page-header">
+        <p class="eyebrow">Admin panel</p>
+        <h1>System administration</h1>
+        <p class="subtitle">Manage blocked users and review reported tour problems.</p>
+    </div>
+
+    <div class="admin-grid">
+        <article class="admin-card" routerLink="/admin/blocked-users">
+            <h2>Blocked users</h2>
+            <p>Review temporarily blocked users and unblock eligible accounts.</p>
+            <span>Open users →</span>
+        </article>
+
+        <article class="admin-card" routerLink="/admin/problem-review">
+            <h2>Problem review</h2>
+            <p>Review problems sent by guides and decide whether to return or reject them.</p>
+            <span>Open reviews →</span>
+        </article>
+    </div>
+</section>

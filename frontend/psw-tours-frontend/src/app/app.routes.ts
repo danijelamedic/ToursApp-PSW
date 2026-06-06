@@ -7,6 +7,7 @@ import { TouristTours } from './features/tourist/tourist-tours/tourist-tours';
 import { TourDetails as TouristTourDetails } from './features/tourist/tour-details/tour-details';
 import { TourDetails as GuideTourDetails } from './features/guide/tour-details/tour-details';
 import { AdminHome } from './features/admin/admin-home/admin-home';
+import { ProblemReview } from './features/admin/problem-review/problem-review';
 import { authGuard } from './core/guards/auth-guard';
 import { CreateTour } from './features/guide/create-tour/create-tour';
 import { MyTours } from './features/guide/my-tours/my-tours';
@@ -99,7 +100,13 @@ export const routes: Routes = [
     path: 'admin',
     component: AdminHome,
     canActivate: [authGuard],
-    data: { roles: ['Administrator'] }
+    data: { roles: ['Admin'] }
+  },
+  {
+    path: 'admin/problem-review',
+    component: ProblemReview,
+    canActivate: [authGuard],
+    data: { roles: ['Admin'] }
   },
   {
     path: '**',

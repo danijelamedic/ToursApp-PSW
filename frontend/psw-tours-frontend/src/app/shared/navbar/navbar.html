@@ -38,8 +38,9 @@
                     <a routerLink="/tourist/reported-problems" class="nav-link">Problems</a>
                 </ng-container>
             
-                <ng-container *ngIf="getRole() === 'Administrator'">
+                <ng-container *ngIf="getRole() === 'Admin'">
                     <a routerLink="/admin" class="nav-link">Admin home</a>
+                    <a routerLink="/admin/problem-review" class="nav-link">Problem review</a>
                 </ng-container>
             
                 <button class="primary-button" (click)="logout()">Logout</button>

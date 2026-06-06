@@ -64,7 +64,17 @@ public class TourProblem
 
     public void Reject()
     {
-        ChangeStatus(TourProblemStatus.Rejected);
+        if (Status != TourProblemStatus.InReview)
+        {
+            throw new InvalidOperationException(
+                "Only problems in review can be rejected.");
+        }
+
+        var oldStatus = Status;
+
+        Status = TourProblemStatus.Rejected;
+
+        AddStatusEvent(oldStatus, Status);
     }
 
     private void ChangeStatus(TourProblemStatus newStatus)
@@ -78,5 +88,20 @@ public class TourProblem
     private void AddStatusEvent(TourProblemStatus oldStatus, TourProblemStatus newStatus)
     {
         StatusEvents.Add(new TourProblemStatusEvent(oldStatus, newStatus));
+    }
+
+    public void ReturnToGuide()
+    {
+        if (Status != TourProblemStatus.InReview)
+        {
+            throw new InvalidOperationException(
+                "Only problems in review can be returned to guide.");
+        }
+
+        var oldStatus = Status;
+
+        Status = TourProblemStatus.Pending;
+
+        AddStatusEvent(oldStatus, Status);
     }
 }

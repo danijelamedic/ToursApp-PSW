@@ -1,6 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ToursApp.Tours.Application.Interfaces;
 using ToursApp.Tours.Core.Domain.Tours;
+using ToursApp.Tours.Core.Domain.Tours.Enums;
 using ToursApp.Tours.Infrastructure.Data;
 
 namespace ToursApp.Tours.Infrastructure.Repositories;
@@ -38,6 +39,15 @@ public class TourProblemRepository : ITourProblemRepository
             .Include(p => p.StatusEvents)
             .Where(p => _context.Tours
                 .Any(t => t.Id == p.TourId && t.GuideId == guideId))
+            .OrderByDescending(p => p.CreatedAt)
+            .ToListAsync();
+    }
+
+    public async Task<List<TourProblem>> GetInReviewAsync()
+    {
+        return await _context.TourProblems
+            .Include(p => p.StatusEvents)
+            .Where(p => p.Status == TourProblemStatus.InReview)
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
     }

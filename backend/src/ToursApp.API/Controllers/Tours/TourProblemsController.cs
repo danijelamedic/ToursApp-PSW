@@ -4,8 +4,11 @@ using System.Security.Claims;
 using ToursApp.API.DTOs;
 using ToursApp.Tours.Application.Features.ReportTourProblems;
 using ToursApp.Tours.Application.Features.Tours.GetGuideTourProblems;
+using ToursApp.Tours.Application.Features.Tours.GetProblemsInReview;
 using ToursApp.Tours.Application.Features.Tours.GetTourProblemStatusHistory;
+using ToursApp.Tours.Application.Features.Tours.RejectProblem;
 using ToursApp.Tours.Application.Features.Tours.ResolveTourProblems;
+using ToursApp.Tours.Application.Features.Tours.ReturnProblemToGuide;
 using ToursApp.Tours.Application.Features.Tours.SendTourProblemToReview;
 
 namespace ToursApp.API.Controllers.Tours
@@ -19,18 +22,27 @@ namespace ToursApp.API.Controllers.Tours
         private readonly SendTourProblemToReviewHandler _reviewHandler;
         private readonly GetGuideTourProblemsHandler _getGuideTourProblemsHandler;
         private readonly GetTourProblemStatusHistoryHandler _getTourProblemStatusHistoryHandler;
+        private readonly GetProblemsInReviewHandler _getProblemsInReviewHandler;
+        private readonly ReturnProblemToGuideHandler _returnProblemToGuideHandler;
+        private readonly RejectProblemHandler _rejectProblemHandler;
 
         public TourProblemsController(CreateTourProblemHandler createHandler, 
             ResolveTourProblemHandler resolveHandler,
             SendTourProblemToReviewHandler reviewHandler,
             GetGuideTourProblemsHandler getGuideTourProblemsHandler,
-            GetTourProblemStatusHistoryHandler getTourProblemStatusHistoryHandler)
+            GetTourProblemStatusHistoryHandler getTourProblemStatusHistoryHandler,
+            GetProblemsInReviewHandler getProblemsInReviewHandler,
+            ReturnProblemToGuideHandler returnProblemToGuideHandler,
+            RejectProblemHandler rejectProblemHandler)
         {
             _createHandler = createHandler;
             _resolveHandler = resolveHandler;
             _reviewHandler = reviewHandler;
             _getGuideTourProblemsHandler = getGuideTourProblemsHandler;
             _getTourProblemStatusHistoryHandler = getTourProblemStatusHistoryHandler;
+            _getProblemsInReviewHandler = getProblemsInReviewHandler;
+            _returnProblemToGuideHandler = returnProblemToGuideHandler;
+            _rejectProblemHandler = rejectProblemHandler;
         }
 
         [Authorize(Roles = "Tourist")]
@@ -166,6 +178,49 @@ namespace ToursApp.API.Controllers.Tours
                     new GetTourProblemStatusHistoryCommand(problemId));
 
                 return Ok(result);
+            }
+            catch (InvalidOperationException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpGet("admin/in-review")]
+        public async Task<IActionResult> GetProblemsInReview()
+        {
+            var result = await _getProblemsInReviewHandler.Handle();
+
+            return Ok(result);
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("admin/problems/{problemId:long}/return-to-guide")]
+        public async Task<IActionResult> ReturnProblemToGuide(long problemId)
+        {
+            try
+            {
+                await _returnProblemToGuideHandler.Handle(
+                    new ReturnProblemToGuideCommand(problemId));
+
+                return Ok(new { message = "Problem returned to guide." });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+        }
+
+        [Authorize(Roles = "Admin")]
+        [HttpPut("admin/problems/{problemId:long}/reject")]
+        public async Task<IActionResult> RejectProblem(long problemId)
+        {
+            try
+            {
+                await _rejectProblemHandler.Handle(
+                    new RejectProblemCommand(problemId));
+
+                return Ok(new { message = "Problem rejected." });
             }
             catch (InvalidOperationException ex)
             {

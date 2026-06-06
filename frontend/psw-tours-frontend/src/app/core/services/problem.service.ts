@@ -35,6 +35,22 @@ export interface ProblemStatusHistoryResponse {
   events: ProblemStatusHistoryItem[];
 }
 
+export interface GuideProblem {
+  id: number;
+  tourId: number;
+  touristId: number;
+  tourName: string;
+  title: string;
+  description: string;
+  status: string;
+  createdAt: string;
+}
+
+export interface GetGuideProblemsResponse {
+  success: boolean;
+  problems: GuideProblem[];
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -57,6 +73,16 @@ export class ProblemService {
     );
   }
   
+  getGuideProblems(): Observable<GetGuideProblemsResponse> {
+    return this.http.get<GetGuideProblemsResponse>(`${this.apiUrl}/guide`);
+  }
     
-  
+  resolveProblem(problemId: number): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/${problemId}/resolve`, {});
+  }
+
+  sendToReview(problemId: number): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/${problemId}/send-to-review`, {});
+  }
+
 }

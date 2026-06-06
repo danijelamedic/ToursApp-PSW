@@ -17,8 +17,21 @@
         <p>Problems you report will appear here.</p>
     </div>
 
+    <div class="filter-row">
+        <label>
+            Status
+            <select [(ngModel)]="statusFilter">
+                <option value="All">All</option>
+                <option value="Pending">Pending</option>
+                <option value="InReview">In review</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </label>
+    </div>
+    
     <div class="problems-grid" *ngIf="!isLoading && problems.length > 0">
-        <article class="problem-card" *ngFor="let problem of problems">
+        <article class="problem-card" *ngFor="let problem of filteredProblems">
             <div class="card-top">
                 <span class="problem-status" [ngClass]="problem.status.toLowerCase()">
                     {{ problem.status }}

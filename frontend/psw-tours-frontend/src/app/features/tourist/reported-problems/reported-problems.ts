@@ -1,12 +1,13 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 import { ProblemService, TouristProblem, ProblemStatusHistoryItem } from '../../../core/services/problem.service';
 
 @Component({
   selector: 'app-reported-problems',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './reported-problems.html',
   styleUrl: './reported-problems.scss',
 })
@@ -19,6 +20,8 @@ export class ReportedProblems implements OnInit {
   selectedHistory: ProblemStatusHistoryItem[] = [];
   isHistoryModalOpen = false;
   historyErrorMessage = '';
+
+  statusFilter = 'All';
 
   constructor(
     private problemService: ProblemService,
@@ -39,6 +42,17 @@ export class ReportedProblems implements OnInit {
         this.problems = response.problems;
         this.isLoading = false;
         this.cdr.detectChanges();
+
+        this.problems = response.problems.sort((a, b) => {
+        const statusDifference =
+          this.getStatusOrder(a.status) - this.getStatusOrder(b.status);
+
+        if (statusDifference !== 0) {
+          return statusDifference;
+        }
+
+        return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+      });
       },
       error: () => {
         this.errorMessage = 'Failed to load reported problems.';
@@ -108,4 +122,22 @@ export class ReportedProblems implements OnInit {
     return `${event.oldStatus} → ${event.newStatus}`;
   }
 
+  private getStatusOrder(status: string): number {
+    const order: Record<string, number> = {
+      Pending: 1,
+      InReview: 2,
+      Resolved: 3,
+      Rejected: 4
+    };
+
+    return order[status] ?? 99;
+  }
+
+  get filteredProblems() {
+    if (this.statusFilter === 'All') {
+      return this.problems;
+    }
+
+    return this.problems.filter(p => p.status === this.statusFilter);
+  }
 }

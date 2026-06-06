@@ -6,6 +6,7 @@ using ToursApp.Tours.Application.Features.ReportTourProblems;
 using ToursApp.Tours.Application.Features.Tours.GetGuideTourProblems;
 using ToursApp.Tours.Application.Features.Tours.GetProblemsInReview;
 using ToursApp.Tours.Application.Features.Tours.GetTourProblemStatusHistory;
+using ToursApp.Tours.Application.Features.Tours.GetTouristProblems;
 using ToursApp.Tours.Application.Features.Tours.RejectProblem;
 using ToursApp.Tours.Application.Features.Tours.ResolveTourProblems;
 using ToursApp.Tours.Application.Features.Tours.ReturnProblemToGuide;
@@ -25,6 +26,7 @@ namespace ToursApp.API.Controllers.Tours
         private readonly GetProblemsInReviewHandler _getProblemsInReviewHandler;
         private readonly ReturnProblemToGuideHandler _returnProblemToGuideHandler;
         private readonly RejectProblemHandler _rejectProblemHandler;
+        private readonly GetTouristProblemsHandler _getTouristProblemsHandler;
 
         public TourProblemsController(CreateTourProblemHandler createHandler, 
             ResolveTourProblemHandler resolveHandler,
@@ -33,7 +35,8 @@ namespace ToursApp.API.Controllers.Tours
             GetTourProblemStatusHistoryHandler getTourProblemStatusHistoryHandler,
             GetProblemsInReviewHandler getProblemsInReviewHandler,
             ReturnProblemToGuideHandler returnProblemToGuideHandler,
-            RejectProblemHandler rejectProblemHandler)
+            RejectProblemHandler rejectProblemHandler,
+            GetTouristProblemsHandler getTouristProblemsHandler)
         {
             _createHandler = createHandler;
             _resolveHandler = resolveHandler;
@@ -43,6 +46,7 @@ namespace ToursApp.API.Controllers.Tours
             _getProblemsInReviewHandler = getProblemsInReviewHandler;
             _returnProblemToGuideHandler = returnProblemToGuideHandler;
             _rejectProblemHandler = rejectProblemHandler;
+            _getTouristProblemsHandler = getTouristProblemsHandler;
         }
 
         [Authorize(Roles = "Tourist")]
@@ -79,6 +83,26 @@ namespace ToursApp.API.Controllers.Tours
             {
                 return BadRequest(ex.Message);
             }
+        }
+
+        [Authorize(Roles = "Tourist")]
+        [HttpGet("my")]
+        public async Task<IActionResult> GetMyProblems()
+        {
+            var touristIdClaim =
+                User.FindFirst("id")?.Value ??
+                User.FindFirst("sub")?.Value ??
+                User.FindFirst("nameid")?.Value ??
+                User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrWhiteSpace(touristIdClaim))
+                return Unauthorized("User id was not found in token.");
+
+            var touristId = long.Parse(touristIdClaim);
+
+            var result = await _getTouristProblemsHandler.Handle(new GetTouristProblemsCommand(touristId));
+
+            return Ok(result);
         }
 
 

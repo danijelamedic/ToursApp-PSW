@@ -28,6 +28,7 @@ using ToursApp.Tours.Application.Features.Tours.GetPublishedTourDetails;
 using ToursApp.Tours.Application.Features.Tours.GetPublishedTours;
 using ToursApp.Tours.Application.Features.Tours.GetReplacementRequests;
 using ToursApp.Tours.Application.Features.Tours.GetTourProblemStatusHistory;
+using ToursApp.Tours.Application.Features.Tours.GetTouristProblems;
 using ToursApp.Tours.Application.Features.Tours.PublishTour;
 using ToursApp.Tours.Application.Features.Tours.RejectProblem;
 using ToursApp.Tours.Application.Features.Tours.RequestReplacement;
@@ -132,6 +133,7 @@ builder.Services.AddScoped<GetTourProblemStatusHistoryHandler>();
 builder.Services.AddScoped<GetProblemsInReviewHandler>();
 builder.Services.AddScoped<ReturnProblemToGuideHandler>();
 builder.Services.AddScoped<RejectProblemHandler>();
+builder.Services.AddScoped<GetTouristProblemsHandler>();
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ITourRepository, TourRepository>();

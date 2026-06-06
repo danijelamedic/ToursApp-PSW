@@ -82,4 +82,11 @@ public class TourRepository : ITourRepository
         return await _dbContext.Tours
             .AnyAsync(t => t.Id == tourId && t.GuideId == guideId);
     }
+
+    public async Task<List<Tour>> GetByIdsAsync(List<long> ids)
+    {
+        return await _dbContext.Tours
+            .Where(t => ids.Contains(t.Id))
+            .ToListAsync();
+    }
 }

@@ -1,0 +1,70 @@
+<section class="problems-page">
+    <div class="page-header">
+        <p class="eyebrow">Tourist panel</p>
+        <h1>Reported problems</h1>
+        <p class="subtitle">Track the status of problems you reported on purchased tours.</p>
+    </div>
+
+    <button type="button" class="back-button" (click)="goBack()">
+        ← Back to my tours
+    </button>
+
+    <p class="loading-message" *ngIf="isLoading">Loading reported problems...</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="empty-state" *ngIf="!isLoading && problems.length === 0">
+        <h2>No reported problems yet</h2>
+        <p>Problems you report will appear here.</p>
+    </div>
+
+    <div class="problems-grid" *ngIf="!isLoading && problems.length > 0">
+        <article class="problem-card" *ngFor="let problem of problems">
+            <div class="card-top">
+                <span class="problem-status" [ngClass]="problem.status.toLowerCase()">
+                    {{ problem.status }}
+                </span>
+                <span class="problem-date">
+                    {{ problem.createdAt | date: 'mediumDate' }}
+                </span>
+            </div>
+
+            <h2>{{ problem.title }}</h2>
+            <p>{{ problem.description }}</p>
+
+            <div class="info-row">
+                <span>Tour</span>
+                <strong>{{ problem.tourName }}</strong>
+            </div>
+
+            <button type="button" class="details-button" (click)="openHistory(problem)">
+                View status history
+            </button>
+        </article>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="isHistoryModalOpen">
+        <div class="history-modal">
+            <h2>Status history</h2>
+            <p class="modal-subtitle">{{ selectedProblemTitle }}</p>
+    
+            <p class="error-message" *ngIf="historyErrorMessage">
+                {{ historyErrorMessage }}
+            </p>
+    
+            <div class="history-list" *ngIf="selectedHistory.length > 0">
+                <div class="history-item" *ngFor="let event of selectedHistory">
+                    <strong>{{ getEventDescription(event) }}</strong>
+                    <span>{{ event.changedAt | date: 'medium' }}</span>
+                </div>
+            </div>
+    
+            <p class="empty-history" *ngIf="!historyErrorMessage && selectedHistory.length === 0">
+                No status changes yet.
+            </p>
+    
+            <button type="button" class="details-button" (click)="closeHistory()">
+                Close
+            </button>
+        </div>
+    </div>
+</section>

@@ -9,4 +9,5 @@ public interface ITourProblemRepository
     Task SaveChangesAsync();
     Task<List<TourProblem>> GetByGuideIdAsync(long guideId);
     Task<List<TourProblem>> GetInReviewAsync();
+    Task<List<TourProblem>> GetByTouristIdAsync(long touristId);
 }

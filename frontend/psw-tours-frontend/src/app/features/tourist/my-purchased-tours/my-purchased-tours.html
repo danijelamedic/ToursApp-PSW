@@ -47,6 +47,10 @@
                 (click)="openRatingForm(tour.tourId, i)">
                 Rate tour
             </button>
+
+            <button type="button" class="details-button" (click)="openProblemForm(tour.tourId, i)">
+                Report problem
+            </button>
             
         </article>
     </div>
@@ -77,6 +81,32 @@
                 </button>
     
                 <button type="button" (click)="cancelRating()">
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" *ngIf="selectedProblemPurchaseIndex !== null">
+        <div class="rating-modal">
+            <h2>Report problem</h2>
+    
+            <label>
+                Title
+                <input type="text" [(ngModel)]="problemTitle" placeholder="Enter problem title" />
+            </label>
+    
+            <label>
+                Description
+                <textarea [(ngModel)]="problemDescription" placeholder="Describe the problem"></textarea>
+            </label>
+    
+            <div class="rating-actions">
+                <button type="button" (click)="submitProblem()">
+                    Submit problem
+                </button>
+    
+                <button type="button" (click)="cancelProblem()">
                     Cancel
                 </button>
             </div>

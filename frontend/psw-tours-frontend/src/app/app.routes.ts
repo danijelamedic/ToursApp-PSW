@@ -13,6 +13,7 @@ import { MyTours } from './features/guide/my-tours/my-tours';
 import { Cart } from './features/tourist/cart/cart';
 import { MyPurchasedTours } from './features/tourist/my-purchased-tours/my-purchased-tours';
 import { Replacements } from './features/guide/replacements/replacements';
+import { ReportedProblems } from './features/tourist/reported-problems/reported-problems';
 
 export const routes: Routes = [
   {
@@ -54,6 +55,12 @@ export const routes: Routes = [
   {
     path: 'tourist/my-purchased-tours',
     component: MyPurchasedTours,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
+    path: 'tourist/reported-problems',
+    component: ReportedProblems,
     canActivate: [authGuard],
     data: { roles: ['Tourist'] }
   },

@@ -7,12 +7,15 @@ import { TouristTours } from './features/tourist/tourist-tours/tourist-tours';
 import { TourDetails as TouristTourDetails } from './features/tourist/tour-details/tour-details';
 import { TourDetails as GuideTourDetails } from './features/guide/tour-details/tour-details';
 import { AdminHome } from './features/admin/admin-home/admin-home';
+import { ProblemReview } from './features/admin/problem-review/problem-review';
 import { authGuard } from './core/guards/auth-guard';
 import { CreateTour } from './features/guide/create-tour/create-tour';
 import { MyTours } from './features/guide/my-tours/my-tours';
 import { Cart } from './features/tourist/cart/cart';
 import { MyPurchasedTours } from './features/tourist/my-purchased-tours/my-purchased-tours';
 import { Replacements } from './features/guide/replacements/replacements';
+import { ReportedProblems } from './features/tourist/reported-problems/reported-problems';
+import { GuideProblems } from './features/guide/problems/guide-problems';
 
 export const routes: Routes = [
   {
@@ -58,6 +61,12 @@ export const routes: Routes = [
     data: { roles: ['Tourist'] }
   },
   {
+    path: 'tourist/reported-problems',
+    component: ReportedProblems,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
     path: 'guide',
     component: MyTours, //GuideHome
     canActivate: [authGuard],
@@ -82,10 +91,22 @@ export const routes: Routes = [
     data: { roles: ['Guide'] }
   },
   {
+    path: 'guide/problems',
+    component: GuideProblems,
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
+  },
+  {
     path: 'admin',
     component: AdminHome,
     canActivate: [authGuard],
-    data: { roles: ['Administrator'] }
+    data: { roles: ['Admin'] }
+  },
+  {
+    path: 'admin/problem-review',
+    component: ProblemReview,
+    canActivate: [authGuard],
+    data: { roles: ['Admin'] }
   },
   {
     path: '**',

@@ -33,27 +33,20 @@ export class Login {
 
     this.authService.login(this.form.value).subscribe({
       next: (res) => {
-        console.log('LOGIN SUCCESS', res);
+      console.log('LOGIN SUCCESS', res);
 
-        this.authService.saveToken(res.token);
-        this.authService.saveRole(res.role);
+      this.authService.saveToken(res.token);
+      this.authService.saveRole(res.role);
 
-        window.location.href =
-          res.role === 'Tourist' ? '/tourist' :
-          res.role === 'Guide' ? '/guide' :
-          res.role === 'Administrator' ? '/admin' :
-          '/';
+      const roleRoutes: Record<string, string> = {
+        Tourist: '/tourist',
+        Guide: '/guide',
+        Admin: '/admin'
+      };
 
-        if (res.role === 'Tourist') {
-          this.router.navigate(['/tourist']);
-        } else if (res.role === 'Guide') {
-          this.router.navigate(['/guide']);
-        } else if (res.role === 'Administrator') {
-          this.router.navigate(['/admin']);
-        } else {
-          this.router.navigate(['/']);
-        }
-      },
+      const targetRoute = roleRoutes[res.role] || '/';
+      this.router.navigateByUrl(targetRoute);
+    },
       error: (err) => {
         console.error('LOGIN ERROR', err);
 

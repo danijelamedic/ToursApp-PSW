@@ -20,6 +20,7 @@ public class ProblemInReviewModel
     public long Id { get; set; }
     public long TourId { get; set; }
     public long TouristId { get; set; }
+    public string TourName { get; set; } = string.Empty;
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public string Status { get; set; } = string.Empty;

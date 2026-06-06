@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth.service';
 
@@ -13,6 +13,7 @@ import { AuthService } from '../../core/services/auth.service';
 export class Navbar {
   constructor(
     private authService: AuthService,
+    private cdr: ChangeDetectorRef,
     private router: Router
   ) { }
 
@@ -20,6 +21,7 @@ export class Navbar {
 
   ngOnInit(): void {
     this.username = this.authService.getUsername();
+    this.cdr.detectChanges();
   }
   
   isLoggedIn(): boolean {

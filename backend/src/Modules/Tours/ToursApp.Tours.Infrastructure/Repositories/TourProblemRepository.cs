@@ -51,4 +51,11 @@ public class TourProblemRepository : ITourProblemRepository
             .OrderByDescending(p => p.CreatedAt)
             .ToListAsync();
     }
+
+    public async Task<List<TourProblem>> GetByTouristIdAsync(long touristId)
+    {
+        return await _context.TourProblems
+            .Where(p => p.TouristId == touristId)
+            .ToListAsync();
+    }
 }

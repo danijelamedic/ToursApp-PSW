@@ -27,6 +27,7 @@
                     <a routerLink="/guide" class="nav-link">My tours</a>
                     <a routerLink="/guide/create-tour" class="nav-link">Create tour</a>
                     <a routerLink="/guide/replacements" class="nav-link">Replacements</a>
+                    <a routerLink="/guide/problems" class="nav-link">Problems</a>
                 </ng-container>
             
                 <ng-container *ngIf="getRole() === 'Tourist'">
@@ -34,10 +35,12 @@
                     <a routerLink="/tourist/tours" class="nav-link">Tours</a>
                     <a routerLink="/tourist/my-purchased-tours" class="nav-link">My tours</a>
                     <a routerLink="/cart" class="nav-link">Cart</a>
+                    <a routerLink="/tourist/reported-problems" class="nav-link">Problems</a>
                 </ng-container>
             
-                <ng-container *ngIf="getRole() === 'Administrator'">
+                <ng-container *ngIf="getRole() === 'Admin'">
                     <a routerLink="/admin" class="nav-link">Admin home</a>
+                    <a routerLink="/admin/problem-review" class="nav-link">Problem review</a>
                 </ng-container>
             
                 <button class="primary-button" (click)="logout()">Logout</button>

@@ -1,93 +1,388 @@
-# psw-tours-app
+# Tours App
 
+Tours App is a web application that connects tourists and local guides through an interactive platform for creating, exploring, purchasing, and managing guided tours.
 
+The system supports three user roles:
 
-## Getting started
+- Tourist
+- Guide
+- Administrator
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Tourists can browse and purchase tours, guides can create and manage tours, while administrators maintain the system by reviewing reported issues and managing blocked users.
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+---
 
-## Add your files
+# Technologies
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## Backend
 
+- .NET 8
+- ASP.NET Core Web API
+- Entity Framework Core
+- PostgreSQL
+- JWT Authentication
+
+## Frontend
+
+- Angular
+- TypeScript
+- SCSS
+- Leaflet
+
+## Development Tools
+
+- Visual Studio
+- VS Code
+- GitLab
+- Trello
+- pgAdmin
+
+---
+
+# Features
+
+## User Registration
+
+Tourists can create an account by providing:
+
+- Username
+- Password
+- First name
+- Last name
+- Email address
+- Interests
+
+Available interests:
+
+- Nature
+- Art
+- Sports
+- Shopping
+- Food
+
+Users can also choose whether they want to receive personalized tour recommendations.
+
+---
+
+## Authentication & Authorization
+
+The system provides:
+
+- Secure login using JWT authentication
+- Role-based authorization
+- Protected routes and endpoints
+- Failed login attempt tracking
+- Automatic account blocking after multiple unsuccessful login attempts
+
+---
+
+## Tour Creation
+
+Guides can create tours by defining:
+
+- Tour name
+- Description
+- Difficulty level
+- Category
+- Price
+- Date of the tour
+
+Newly created tours are initially stored as drafts.
+
+---
+
+## Key Points
+
+Guides can add key points to tours using an interactive map.
+
+Each key point contains:
+
+- Name
+- Description
+- Image
+- Latitude
+- Longitude
+
+Leaflet is used for map visualization and location selection.
+
+---
+
+## Tour Publishing
+
+A tour can be published only when:
+
+- All required information is provided
+- At least two key points have been added
+
+Published tours become visible to tourists.
+
+---
+
+## Tour Management
+
+Guides can:
+
+- View all created tours
+- Inspect tour details
+- View routes and key points on a map
+- Sort tours by date
+- Manage published and draft tours
+
+---
+
+## Tour Exploration
+
+Tourists can:
+
+- Browse available tours
+- View detailed tour information
+- Explore routes on interactive maps
+- Inspect tour key points
+
+---
+
+## Shopping Cart
+
+Tourists can:
+
+- Add tours to a cart
+- Remove tours from a cart
+- View total purchase cost
+- Complete purchases
+
+---
+
+## Bonus Points
+
+The system supports bonus points that can be used during future purchases.
+
+Bonus points can:
+
+- Reduce purchase cost
+- Be partially spent
+- Be saved for future transactions
+
+The final purchase price can never become negative.
+
+---
+
+## Purchase Confirmation
+
+After a successful purchase:
+
+- The purchase is stored in the system
+- A confirmation email is sent to the tourist
+
+The email contains information about all purchased tours.
+
+---
+
+## Tour Reminders
+
+The system automatically sends reminder emails:
+
+- 48 hours before the tour date
+
+Each reminder contains complete information about the upcoming tour.
+
+---
+
+## Tour Replacement Requests
+
+Guides can request replacements when they are unable to conduct a tour.
+
+Other guides can accept replacement requests if they do not already have another tour scheduled on the same date.
+
+If no replacement is found before the deadline:
+
+- The tour is canceled
+- Tourists receive bonus points equal to the tour price
+
+---
+
+## Tour Ratings
+
+Tourists can rate completed tours.
+
+Features include:
+
+- Ratings from 1 to 5
+- Optional comments for ratings 3–5
+- Mandatory comments for ratings 1–2
+- Rating period limited to 7 days after the tour date
+
+---
+
+## Tour Recommendations
+
+The system automatically sends recommendation emails when:
+
+- A newly published tour matches a tourist's selected interests
+
+Users can:
+
+- Modify interests
+- Enable recommendations
+- Disable recommendations
+
+---
+
+## Problem Reporting
+
+Tourists can report problems related to purchased tours.
+
+A report contains:
+
+- Title
+- Description
+
+Problem statuses:
+
+- Pending
+- In Review
+- Resolved
+- Rejected
+
+Guides can:
+
+- Resolve problems
+- Forward problems for administrator review
+
+Administrators can:
+
+- Return problems to guides
+- Reject invalid reports
+
+Both tourists and guides can track the current status at any time.
+
+---
+
+## Event Tracking
+
+All problem status changes are recorded through domain events.
+
+Tracked transitions include:
+
+- Pending
+- In Review
+- Resolved
+- Rejected
+
+---
+
+## System Administration
+
+Administrators can:
+
+- View blocked users
+- Review the number of times a user has been blocked
+- Unblock eligible users
+
+Rules:
+
+- Users are automatically blocked after 5 unsuccessful login attempts
+- Users blocked for the third time cannot be unblocked
+
+---
+
+# Running the Application
+
+## Backend
+
+1. Open the solution in Visual Studio.
+2. Configure the PostgreSQL connection string in:
+
+```json
+appsettings.json
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/danijelamedic/psw-tours-app.git
-git branch -M main
-git push -uf origin main
+
+3. Apply database migrations:
+
+```bash
+Update-Database
 ```
 
-## Integrate with your tools
+4. Start:
 
-* [Set up project integrations](https://gitlab.com/danijelamedic/psw-tours-app/-/settings/integrations)
+```bash
+ToursApp.API
+```
 
-## Collaborate with your team
+Backend URL:
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+```text
+https://localhost:7041
+```
 
-## Test and Deploy
+Swagger:
 
-Use the built-in continuous integration in GitLab.
+```text
+https://localhost:7041/swagger
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+---
 
-***
+## Frontend
 
-# Editing this README
+Navigate to the frontend project:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```bash
+cd frontend/psw-tours-frontend
+```
 
-## Suggestions for a good README
+Install dependencies:
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+```bash
+npm install
+```
 
-## Name
-Choose a self-explaining name for your project.
+Start the Angular application:
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+```bash
+ng serve
+```
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Frontend URL:
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+```text
+http://localhost:4200
+```
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+# Project Structure
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+```text
+src
+│
+├── BuildingBlocks
+│
+├── Modules
+│   ├── Users
+│   ├── Tours
+│   └── Shopping
+│
+└── ToursApp.API
+```
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Frontend:
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+```text
+src
+│
+├── app
+│   ├── core
+│   ├── features
+│   └── shared
+│
+└── environments
+```
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+---
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+# Author
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Danijela Medić
 
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Developed as part of the PSW (Software Design) course project.
+Faculty of Technical Sciences, University of Novi Sad.

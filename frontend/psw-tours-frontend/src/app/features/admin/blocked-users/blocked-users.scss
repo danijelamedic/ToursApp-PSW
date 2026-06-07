@@ -1,0 +1,113 @@
+.blocked-users-page {
+    padding: 40px 64px;
+}
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    color: #0f766e;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 36px;
+    color: #172554;
+}
+
+.subtitle {
+    margin-top: 8px;
+    color: #64748b;
+}
+
+.loading-message,
+.error-message,
+.success-message {
+    margin-bottom: 18px;
+    padding: 12px 16px;
+    border-radius: 12px;
+}
+
+.loading-message {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.success-message {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.empty-state {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.empty-state h2 {
+    margin: 0 0 8px;
+    color: #172554;
+}
+
+.empty-state p {
+    margin: 0;
+    color: #64748b;
+}
+
+.users-table-wrapper {
+    background: #ffffff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.users-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.users-table th,
+.users-table td {
+    padding: 18px 22px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.users-table th {
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.users-table td {
+    color: #334155;
+}
+
+.unblock-button {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 18px;
+    background: #0f766e;
+    color: #ffffff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.unblock-button:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+    cursor: not-allowed;
+}

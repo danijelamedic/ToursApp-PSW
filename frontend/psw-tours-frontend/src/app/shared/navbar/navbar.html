@@ -43,6 +43,7 @@
                 <ng-container *ngIf="getRole() === 'Admin'">
                     <a routerLink="/admin" class="nav-link">Admin home</a>
                     <a routerLink="/admin/problem-review" class="nav-link">Problem review</a>
+                    <a routerLink="/admin/blocked-users" class="nav-link">Blocked users</a>
                 </ng-container>
             
                 <button class="primary-button" (click)="logout()">Logout</button>

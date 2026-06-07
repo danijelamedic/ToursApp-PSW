@@ -4,13 +4,8 @@
     padding: 56px 8%;
 }
 
-.form-card {
-    max-width: 680px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 24px;
-    padding: 36px;
-    box-shadow: var(--shadow);
+.page-header {
+    margin-bottom: 32px;
 }
 
 .eyebrow {
@@ -27,9 +22,45 @@ h1 {
     margin-bottom: 10px;
 }
 
-.subtitle {
+h2 {
+    color: var(--text);
+    margin-bottom: 10px;
+}
+
+.subtitle,
+.hint {
     color: var(--muted-text);
-    margin-bottom: 28px;
+}
+
+.step-card,
+.map-card,
+.keypoint-card,
+.keypoints-list-card,
+.draft-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.create-step {
+    max-width: 780px;
+}
+
+.step-header {
+    margin-bottom: 24px;
+}
+
+.step-badge {
+    display: inline-block;
+    background: #eaf7ef;
+    color: var(--secondary);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 12px;
 }
 
 form {
@@ -56,8 +87,18 @@ select {
 }
 
 textarea {
-    min-height: 120px;
+    min-height: 110px;
     resize: vertical;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.primary-button {
+    width: fit-content;
 }
 
 .error-message {
@@ -65,6 +106,7 @@ textarea {
     background: var(--error-bg);
     padding: 12px;
     border-radius: 12px;
+    margin-bottom: 14px;
 }
 
 .success-message {
@@ -72,85 +114,128 @@ textarea {
     background: var(--success-bg);
     padding: 12px;
     border-radius: 12px;
+    margin-bottom: 14px;
 }
 
-.primary-button {
-    width: fit-content;
+.field-error {
+    color: var(--error-text);
+    margin-top: -10px;
+    font-size: 14px;
+}
+
+.keypoint-workspace {
+    display: grid;
+    gap: 24px;
+}
+
+.draft-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.draft-summary h2 {
+    margin: 0 0 6px 0;
+}
+
+.draft-summary p {
+    margin: 0;
+    color: var(--muted-text);
+}
+
+.draft-summary strong {
+    color: var(--text);
+}
+
+.draft-summary strong.published {
+    color: var(--success-text);
+}
+
+.publish-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
 }
 
 .map-container {
-    height: 400px;
-    margin-top: 30px;
-    border-radius: 16px;
+    height: 600px;
+    margin-top: 18px;
+    border-radius: 18px;
     overflow: hidden;
+    border: 1px solid var(--border);
 }
 
-.keypoint-card {
-    margin-top: 30px;
-    display: grid;
-    gap: 18px;
-}
-
-.keypoint-card h2 {
+.selected-location {
+    margin-top: 14px;
     color: var(--text);
-    margin-bottom: 0;
+    font-weight: 600;
 }
 
-.create-tour-layout {
+.side-panel {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 2rem;
-}
-
-.right-panel {
-    position: sticky;
-    top: 100px;
-    height: fit-content;
-}
-
-.keypoints-list-card {
-    background: white;
-    padding: 1rem;
-    border-radius: 12px;
+    gap: 24px;
 }
 
 .keypoint-item {
-    border-bottom: 1px solid #ddd;
-    padding: 0.5rem 0;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.keypoint-item:last-child {
+    border-bottom: none;
 }
 
 .keypoint-item img {
-    width: 100%;
-    border-radius: 8px;
-    margin-top: 0.5rem;
+    width: 90px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
-.publish-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.keypoint-actions {
-    display: flex;
-    gap: 14px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.publish-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.tour-status {
+.keypoint-item p {
+    margin: 6px 0;
     color: var(--muted-text);
-    margin-bottom: 1rem;
 }
 
-.tour-status strong {
-    color: var(--text);
+.keypoint-item small {
+    color: var(--primary);
 }
 
-.tour-status strong.published {
-    color: var(--success-text);
+@media (max-width: 1100px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-container {
+        height: 450px;
+    }
+
+    .draft-summary {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 700px) {
+    .create-tour-page {
+        padding: 32px 5%;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 34px;
+    }
 }

@@ -24,6 +24,10 @@
                 {{ tour.description }}
             </p>
 
+            <button type="button" class="request-button" *ngIf="tour.status === 'Draft'" (click)="publishTour()">
+                Publish
+            </button>
+
             <button type="button" class="request-button" *ngIf="tour.status === 'Published'" (click)="requestReplacement()">
                 Request replacement
             </button>

@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { TourService } from '../../../core/services/tour.service';
@@ -21,7 +21,7 @@ L.Marker.prototype.options.icon = defaultIcon;
   templateUrl: './create-tour.html',
   styleUrl: './create-tour.scss',
 })
-export class CreateTour implements AfterViewInit {
+export class CreateTour {
   
   @ViewChild('imageInput') imageInput!: ElementRef<HTMLInputElement>;
 
@@ -104,42 +104,16 @@ export class CreateTour implements AfterViewInit {
 
     this.tourService.createTour(formattedTour).subscribe({
       next: (response: any) => {
-
         this.resetMapForNewTour();
 
-        this.keyPoints = [];
-        this.isPublished = false;
-
-        this.publishSuccessMessage = '';
-        this.publishErrorMessage = '';
-
-        if (this.routeLine) {
-          this.map.removeLayer(this.routeLine);
-          this.routeLine = null;
-        }
-
-        this.savedMarkers.forEach(marker => {
-          this.map.removeLayer(marker);
-        });
-
-        this.savedMarkers = [];
-
-        if (this.temporaryMarker) {
-          this.map.removeLayer(this.temporaryMarker);
-          this.temporaryMarker = null;
-        }
-        
         console.log('Tour created successfully:', response);
 
         this.createdTourId = response.id;
+        this.createdTourName = this.tour.name;
+        this.isPublished = false;
 
         this.successMessage = 'Tour created successfully! You can now add key points.';
         this.errorMessage = '';
-       
-        this.createdTourName = this.tour.name;
-        this.isPublished = false;
-        this.publishSuccessMessage = '';
-        this.publishErrorMessage = '';
 
         this.tour = {
           name: '',
@@ -160,6 +134,12 @@ export class CreateTour implements AfterViewInit {
         });
 
         this.submitted = false;
+        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          this.initMap();
+          this.cdr.detectChanges();
+        }, 100);
       },
       error: (error) => {
         console.error('Error creating tour:', error);
@@ -179,9 +159,6 @@ export class CreateTour implements AfterViewInit {
     });
   }
 
-  ngAfterViewInit(): void {
-    this.initMap();
-  }
 
   initMap(): void {
     this.map = L.map('map').setView([45.2671, 19.8335], 13);
@@ -444,7 +421,6 @@ export class CreateTour implements AfterViewInit {
 
   resetMapForNewTour(): void {
     this.keyPoints = [];
-
     this.routeLine = null;
     this.savedMarkers = [];
     this.markers = [];
@@ -465,10 +441,11 @@ export class CreateTour implements AfterViewInit {
     this.keyPointSuccessMessage = '';
     this.keyPointErrorMessage = '';
 
-    this.map.eachLayer((layer: any) => {
-      if (layer instanceof L.Marker || layer instanceof L.Polyline) {
-        this.map.removeLayer(layer);
-      }
-    });
+    if (!this.map) {
+      return;
+    }
+
+    this.map.remove();
+    this.map = null;
   }
 }

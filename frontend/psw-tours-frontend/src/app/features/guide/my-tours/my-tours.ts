@@ -107,4 +107,44 @@ export class MyTours implements OnInit {
       }
     });
   }
+
+  publishTour(tourId: number): void {
+    this.successMessage = '';
+    this.errorMessage = '';
+
+    this.tourService.publishTour(tourId).subscribe({
+      next: () => {
+        this.successMessage = 'Tour published successfully.';
+
+        this.tours = this.tours.map(tour =>
+          tour.id === tourId
+            ? { ...tour, status: 'Published' }
+            : tour
+        );
+
+        this.applyFilters();
+        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          this.successMessage = '';
+          this.cdr.detectChanges();
+        }, 3000);
+      },
+      error: (error) => {
+        console.error('Error publishing tour:', error);
+
+        this.errorMessage =
+          typeof error.error === 'string'
+            ? error.error
+            : error.error?.message || 'Failed to publish tour.';
+
+        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          this.errorMessage = '';
+          this.cdr.detectChanges();
+        }, 3000);
+      }
+    });
+  }
 }

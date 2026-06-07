@@ -65,7 +65,9 @@ export class MyPurchasedTours implements OnInit {
   }
 
   viewDetails(tourId: number): void {
-    this.router.navigate(['/tourist/tours', tourId]);
+    this.router.navigate(['/tourist/tours', tourId], {
+      queryParams: { purchased: true }
+    });
   }
 
   openRatingForm(tourId: number, index: number): void {

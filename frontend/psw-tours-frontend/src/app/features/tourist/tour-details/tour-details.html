@@ -25,7 +25,7 @@
                 <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
                 <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
             
-                <button type="button" class="primary-button" (click)="addToCart()" [disabled]="isTourInCart">
+                <button type="button" class="primary-button" *ngIf="!isPurchasedView" (click)="addToCart()" [disabled]="isTourInCart">
                     {{ isTourInCart ? 'In cart' : 'Add to cart' }}
                 </button>
             </div>

@@ -21,6 +21,7 @@ export class TourDetails {
   successMessage = '';
   isTourInCart = false;
   private map: L.Map | null = null;
+  isPurchasedView = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -39,6 +40,8 @@ export class TourDetails {
         this.isLoading = false;
 
         console.log('Tour details loaded:', response);
+        this.isPurchasedView =
+        this.route.snapshot.queryParamMap.get('purchased') === 'true';
 
         this.cdr.detectChanges();
         this.loadCart();

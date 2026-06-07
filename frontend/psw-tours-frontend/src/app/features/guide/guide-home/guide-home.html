@@ -1,1 +1,39 @@
-<p>guide-home works!</p>
+<section class="guide-home-page">
+    <div class="page-header">
+        <p class="eyebrow">Guide panel</p>
+        <h1>Guide dashboard</h1>
+        <p class="subtitle">Manage your tours, replacements and reported problems.</p>
+    </div>
+
+    <div class="guide-alert" *ngIf="pendingCount > 0">
+        <strong>{{ pendingCount }}</strong>
+        problem{{ pendingCount === 1 ? '' : 's' }} waiting for your response.
+        <a routerLink="/guide/problems">Open problems →</a>
+    </div>
+
+    <div class="guide-grid">
+        <article class="guide-card" routerLink="/guide/my-tours">
+            <h2>My tours</h2>
+            <p>Review and manage tours you created.</p>
+            <span>Open tours →</span>
+        </article>
+
+        <article class="guide-card" routerLink="/guide/create-tour">
+            <h2>Create tour</h2>
+            <p>Create a new tour with key points and route information.</p>
+            <span>Create tour →</span>
+        </article>
+
+        <article class="guide-card" routerLink="/guide/replacements">
+            <h2>Replacements</h2>
+            <p>Review replacement requests for tours.</p>
+            <span>Open replacements →</span>
+        </article>
+
+        <article class="guide-card" routerLink="/guide/problems">
+            <h2>Problems</h2>
+            <p>Resolve reported problems or send them to admin review.</p>
+            <span>Open problems →</span>
+        </article>
+    </div>
+</section>

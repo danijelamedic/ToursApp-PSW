@@ -15,7 +15,9 @@ import { Cart } from './features/tourist/cart/cart';
 import { MyPurchasedTours } from './features/tourist/my-purchased-tours/my-purchased-tours';
 import { Replacements } from './features/guide/replacements/replacements';
 import { ReportedProblems } from './features/tourist/reported-problems/reported-problems';
+import { TouristDashboard } from './features/tourist/tourist-dashboard/tourist-dashboard';
 import { GuideProblems } from './features/guide/problems/guide-problems';
+import { GuideHome } from './features/guide/guide-home/guide-home';
 
 export const routes: Routes = [
   {
@@ -32,6 +34,12 @@ export const routes: Routes = [
   },
   {
     path: 'tourist',
+    component: TouristDashboard,
+    canActivate: [authGuard],
+    data: { roles: ['Tourist'] }
+  },
+  {
+    path: 'tourist/profile',
     component: TouristHome,
     canActivate: [authGuard],
     data: { roles: ['Tourist'] }
@@ -68,7 +76,13 @@ export const routes: Routes = [
   },
   {
     path: 'guide',
-    component: MyTours, //GuideHome
+    component: GuideHome,
+    canActivate: [authGuard],
+    data: { roles: ['Guide'] }
+  },
+  {
+    path: 'guide/my-tours',
+    component: MyTours,
     canActivate: [authGuard],
     data: { roles: ['Guide'] }
   },

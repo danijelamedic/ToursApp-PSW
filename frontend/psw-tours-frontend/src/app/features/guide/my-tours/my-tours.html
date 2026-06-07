@@ -58,10 +58,15 @@
                     Details
                 </button>
             
-                <button type="button" class="request-button" *ngIf="tour.status === 'Published'" (click)="requestReplacement(tour.id)">
+                <button type="button" class="request-button" *ngIf="tour.status === 'Draft'" (click)="publishTour(tour.id)">
+                    Publish
+                </button>
+            
+                <button type="button" class="request-button" *ngIf="tour.status === 'Published'"
+                    (click)="requestReplacement(tour.id)">
                     Request replacement
                 </button>
-                
+            
                 <span class="request-sent-badge" *ngIf="tour.status === 'ReplacementRequested'">
                     Request sent
                 </span>

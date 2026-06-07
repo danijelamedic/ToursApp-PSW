@@ -1,170 +1,164 @@
 <section class="create-tour-page">
-    <div class="create-tour-layout">
+    <div class="page-header">
+        <p class="eyebrow">Guide panel</p>
+        <h1>Create new tour</h1>
+        <p class="subtitle">
+            First create a draft tour, then add key points and publish it.
+        </p>
+    </div>
 
-        <!-- LEFT PANEL -->
-        <div class="left-panel">
-            <div class="form-card">
-                <p class="eyebrow">Guide panel</p>
-                <h1>Create new tour</h1>
-                <p class="subtitle">
-                    Enter basic tour information. Key points will be added in the next step.
-                </p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
 
-                <!-- CREATE TOUR -->
-                <form (ngSubmit)="createTour(tourForm)" #tourForm="ngForm">
-                    <label>
-                        Tour name
-                        <input type="text" name="name" [(ngModel)]="tour.name" required #name="ngModel" />
-                    </label>
-                    <p class="error-message" *ngIf="name.invalid && name.touched">
-                        Name is required.
-                    </p>
-
-                    <label>
-                        Description
-                        <textarea name="description" [(ngModel)]="tour.description" required
-                            #description="ngModel"></textarea>
-                    </label>
-                    <p class="error-message" *ngIf="submitted && description.invalid">
-                        Description is required.
-                    </p>
-
-                    <label>
-                        Difficulty
-                        <select name="difficulty" [(ngModel)]="tour.difficulty" required>
-                            <option value="">Select difficulty</option>
-                            <option *ngFor="let difficulty of difficulties" [value]="difficulty">
-                                {{ difficulty }}
-                            </option>
-                        </select>
-                    </label>
-
-                    <label>
-                        Category
-                        <select name="category" [(ngModel)]="tour.category" required>
-                            <option value="">Select category</option>
-                            <option *ngFor="let category of categories" [value]="category">
-                                {{ category }}
-                            </option>
-                        </select>
-                    </label>
-
-                    <label>
-                        Price
-                        <input type="number" name="price" [(ngModel)]="tour.price" min="0" required />
-                    </label>
-
-                    <label>
-                        Tour date
-                        <input type="date" name="date" [(ngModel)]="tour.date" [min]="today" required />
-                    </label>
-                    <p class="error-message"
-                        *ngIf="tourForm.controls['date']?.invalid && tourForm.controls['date']?.touched">
-                        Please select a valid date.
-                    </p>
-
-                    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
-                    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
-
-                    <button type="submit" class="primary-button" (click)="tourForm.control.markAllAsTouched()">
-                        Save draft
-                    </button>
-                </form>
-
-                <!-- MAP -->
-                <div id="map" class="map-container"></div>
-
-                <p *ngIf="keyPoint.latitude !== 0 && keyPoint.longitude !== 0">
-                    Selected location: {{ keyPoint.latitude }}, {{ keyPoint.longitude }}
-                </p>
-
-                <p class="subtitle" *ngIf="keyPoint.latitude === 0 && keyPoint.longitude === 0">
-                    No location selected. Click on the map to choose a point.
-                </p>
-
-                <!-- ADD KEYPOINT -->
-                <form class="keypoint-card" *ngIf="createdTourId && !isPublished" #keyPointForm="ngForm"
-                    (ngSubmit)="addKeyPoint(keyPointForm)">
-                    <h2>Add key point</h2>
-                    <p class="subtitle">Click on the map to select latitude and longitude.</p>
-
-                    <label>
-                        Key point name
-                        <input type="text" [(ngModel)]="keyPoint.name" name="keyPointName" required />
-                    </label>
-
-                    <label>
-                        Description
-                        <textarea [(ngModel)]="keyPoint.description" name="keyPointDescription" required></textarea>
-                    </label>
-
-                    <label>
-                        Image
-                        <input type="file" accept="image/*" (change)="onImageSelected($event)" #imageInput />
-                    </label>
-
-                    <p *ngIf="keyPoint.latitude !== 0 && keyPoint.longitude !== 0">
-                        Selected location: {{ keyPoint.latitude }}, {{ keyPoint.longitude }}
-                    </p>
-
-                    <p class="subtitle" *ngIf="keyPoint.latitude === 0 && keyPoint.longitude === 0">
-                        No location selected. Click on the map to choose a point.
-                    </p>
-
-                    <p class="error-message" *ngIf="keyPointErrorMessage">{{ keyPointErrorMessage }}</p>
-                    <p class="success-message" *ngIf="keyPointSuccessMessage">{{ keyPointSuccessMessage }}</p>
-
-                    <div class="keypoint-actions">
-                        <button type="submit" class="primary-button">
-                            Add key point
-                        </button>
-                    
-                        <button type="button" class="primary-button publish-button" [disabled]="!canPublish()" (click)="publishTour()">
-                            Publish tour
-                        </button>
-                    </div>
-
-                    <p class="success-message" *ngIf="publishSuccessMessage">
-                        {{ publishSuccessMessage }}
-                    </p>
-                    
-                    <p class="error-message" *ngIf="publishErrorMessage">
-                        {{ publishErrorMessage }}
-                    </p>
-                </form>
-            </div>
+    <!-- STEP 1: CREATE TOUR -->
+    <div class="step-card create-step" *ngIf="!createdTourId">
+        <div class="step-header">
+            <span class="step-badge">Step 1</span>
+            <h2>Basic tour information</h2>
+            <p>Enter the main tour data. After saving, you will be able to add key points.</p>
         </div>
 
-        <!-- RIGHT PANEL -->
-        <div class="right-panel" *ngIf="keyPoints.length > 0">
-            <div class="keypoints-list-card">
-                <h2>
-                    Key points
-                    <span *ngIf="createdTourName">- {{ createdTourName }}</span>
-                </h2>
-                
-                <p class="tour-status" *ngIf="createdTourId">
+        <form (ngSubmit)="createTour(tourForm)" #tourForm="ngForm">
+            <label>
+                Tour name
+                <input type="text" name="name" [(ngModel)]="tour.name" required #name="ngModel" />
+            </label>
+            <p class="field-error" *ngIf="name.invalid && name.touched">Name is required.</p>
+
+            <label>
+                Description
+                <textarea name="description" [(ngModel)]="tour.description" required #description="ngModel"></textarea>
+            </label>
+            <p class="field-error" *ngIf="submitted && description.invalid">Description is required.</p>
+
+            <div class="two-columns">
+                <label>
+                    Difficulty
+                    <select name="difficulty" [(ngModel)]="tour.difficulty" required>
+                        <option value="">Select difficulty</option>
+                        <option *ngFor="let difficulty of difficulties" [value]="difficulty">
+                            {{ difficulty }}
+                        </option>
+                    </select>
+                </label>
+
+                <label>
+                    Category
+                    <select name="category" [(ngModel)]="tour.category" required>
+                        <option value="">Select category</option>
+                        <option *ngFor="let category of categories" [value]="category">
+                            {{ category }}
+                        </option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="two-columns">
+                <label>
+                    Price
+                    <input type="number" name="price" [(ngModel)]="tour.price" min="0" required />
+                </label>
+
+                <label>
+                    Tour date
+                    <input type="date" name="date" [(ngModel)]="tour.date" [min]="today" required />
+                </label>
+            </div>
+
+            <button type="submit" class="primary-button" (click)="tourForm.control.markAllAsTouched()">
+                Save draft
+            </button>
+        </form>
+    </div>
+
+    <!-- STEP 2: ADD KEY POINTS -->
+    <div class="keypoint-workspace" *ngIf="createdTourId">
+        <div class="draft-summary">
+            <div>
+                <span class="step-badge">Step 2</span>
+                <h2>{{ createdTourName }}</h2>
+                <p>
                     Status:
                     <strong [class.published]="isPublished">
                         {{ isPublished ? 'Published' : 'Draft' }}
                     </strong>
+                    · Key points: {{ keyPoints.length }}
+                </p>
+            </div>
+
+            <button type="button" class="primary-button publish-button" [disabled]="!canPublish()"
+                (click)="publishTour()">
+                Publish tour
+            </button>
+        </div>
+
+        <p class="success-message" *ngIf="publishSuccessMessage">{{ publishSuccessMessage }}</p>
+        <p class="error-message" *ngIf="publishErrorMessage">{{ publishErrorMessage }}</p>
+
+        <div class="workspace-grid">
+            <div class="map-card">
+                <h2>Map</h2>
+                <p class="hint">Click on the map to select a location for the next key point.</p>
+
+                <div id="map" class="map-container"></div>
+
+                <p class="selected-location" *ngIf="keyPoint.latitude !== 0 && keyPoint.longitude !== 0">
+                    Selected: {{ keyPoint.latitude }}, {{ keyPoint.longitude }}
                 </p>
 
-                <div class="keypoint-item" *ngFor="let kp of keyPoints; let i = index">
-                    <div class="kp-header">
-                        <strong>{{ i + 1 }}. {{ kp.name }}</strong>
+                <p class="hint" *ngIf="keyPoint.latitude === 0 && keyPoint.longitude === 0">
+                    No location selected yet.
+                </p>
+            </div>
+
+            <div class="side-panel">
+                <div class="keypoint-card" *ngIf="!isPublished">
+                    <h2>Add key point</h2>
+                    <p class="hint">Select a location on the map, then enter key point details.</p>
+
+                    <form #keyPointForm="ngForm" (ngSubmit)="addKeyPoint(keyPointForm)">
+                        <label>
+                            Key point name
+                            <input type="text" [(ngModel)]="keyPoint.name" name="keyPointName" required />
+                        </label>
+
+                        <label>
+                            Description
+                            <textarea [(ngModel)]="keyPoint.description" name="keyPointDescription" required></textarea>
+                        </label>
+
+                        <label>
+                            Image
+                            <input type="file" accept="image/*" (change)="onImageSelected($event)" #imageInput />
+                        </label>
+
+                        <p class="error-message" *ngIf="keyPointErrorMessage">{{ keyPointErrorMessage }}</p>
+                        <p class="success-message" *ngIf="keyPointSuccessMessage">{{ keyPointSuccessMessage }}</p>
+
+                        <button type="submit" class="primary-button">
+                            Add key point
+                        </button>
+                    </form>
+                </div>
+
+                <div class="keypoints-list-card">
+                    <h2>Added key points</h2>
+
+                    <p class="hint" *ngIf="keyPoints.length === 0">
+                        No key points added yet.
+                    </p>
+
+                    <div class="keypoint-item" *ngFor="let kp of keyPoints; let i = index">
+                        <img *ngIf="kp.imageUrl" [src]="'https://localhost:7041' + kp.imageUrl" />
+
+                        <div>
+                            <strong>{{ i + 1 }}. {{ kp.name }}</strong>
+                            <p>{{ kp.description }}</p>
+                            <small>{{ kp.latitude }}, {{ kp.longitude }}</small>
+                        </div>
                     </div>
-
-                    <p class="kp-description">{{ kp.description }}</p>
-
-                    <img *ngIf="kp.imageUrl" [src]="'https://localhost:7041' + kp.imageUrl"/>
-
-                    <small>
-                        {{ kp.latitude }}, {{ kp.longitude }}
-                    </small>
                 </div>
             </div>
         </div>
-
     </div>
 </section>

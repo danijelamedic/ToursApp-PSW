@@ -1,0 +1,60 @@
+<section class="problems-page">
+    <div class="page-header">
+        <p class="eyebrow">Guide panel</p>
+        <h1>Tour problems</h1>
+        <p class="subtitle">Review problems reported on your tours.</p>
+    </div>
+
+    <p class="loading-message" *ngIf="isLoading">Loading problems...</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <div class="empty-state" *ngIf="!isLoading && problems.length === 0">
+        <h2>No reported problems</h2>
+        <p>Problems reported on your tours will appear here.</p>
+    </div>
+
+    <div class="filter-row">
+        <label>
+            Status
+            <select [(ngModel)]="statusFilter">
+                <option value="All">All</option>
+                <option value="Pending">Pending</option>
+                <option value="InReview">In review</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+        </label>
+    </div>
+    
+    <div class="problems-grid" *ngIf="!isLoading && problems.length > 0">
+        <article class="problem-card" *ngFor="let problem of filteredProblems">
+            <div class="card-top">
+                <span class="problem-status" [ngClass]="problem.status.toLowerCase()">
+                    {{ problem.status }}
+                </span>
+                <span class="problem-date">
+                    {{ problem.createdAt | date: 'mediumDate' }}
+                </span>
+            </div>
+
+            <h2>{{ problem.title }}</h2>
+            <p>{{ problem.description }}</p>
+
+            <div class="info-row">
+                <span>Tour</span>
+                <strong>{{ problem.tourName }}</strong>
+            </div>
+
+            <div class="problem-actions" *ngIf="problem.status === 'Pending'">
+                <button type="button" class="details-button" (click)="resolveProblem(problem.id)">
+                    Mark as resolved
+                </button>
+            
+                <button type="button" class="details-button" (click)="sendToReview(problem.id)">
+                    Send to admin review
+                </button>
+            </div>
+        </article>
+    </div>
+</section>

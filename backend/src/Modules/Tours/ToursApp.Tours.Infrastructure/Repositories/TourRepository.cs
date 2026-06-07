@@ -76,4 +76,17 @@ public class TourRepository : ITourRepository
             .OrderBy(tour => tour.Date)
             .ToListAsync();
     }
+
+    public async Task<bool> IsGuideOwnerOfTourAsync(long guideId, long tourId)
+    {
+        return await _dbContext.Tours
+            .AnyAsync(t => t.Id == tourId && t.GuideId == guideId);
+    }
+
+    public async Task<List<Tour>> GetByIdsAsync(List<long> ids)
+    {
+        return await _dbContext.Tours
+            .Where(t => ids.Contains(t.Id))
+            .ToListAsync();
+    }
 }

@@ -1,0 +1,43 @@
+<section class="blocked-users-page">
+    <div class="page-header">
+        <p class="eyebrow">Admin panel</p>
+        <h1>Blocked users</h1>
+        <p class="subtitle">Review temporarily blocked users and unblock eligible accounts.</p>
+    </div>
+
+    <p class="loading-message" *ngIf="isLoading">Loading blocked users...</p>
+    <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    <p class="success-message" *ngIf="successMessage">{{ successMessage }}</p>
+
+    <div class="empty-state" *ngIf="!isLoading && users.length === 0">
+        <h2>No blocked users</h2>
+        <p>Temporarily blocked users will appear here.</p>
+    </div>
+
+    <div class="users-table-wrapper" *ngIf="!isLoading && users.length > 0">
+        <table class="users-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Role</th>
+                    <th>Block count</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let user of users">
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.role }}</td>
+                    <td>{{ user.blockCount }}</td>
+                    <td>
+                        <button type="button" class="unblock-button" [disabled]="user.blockCount >= 3"
+                            (click)="unblockUser(user)">
+                            {{ user.blockCount >= 3 ? 'Cannot unblock' : 'Unblock' }}
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

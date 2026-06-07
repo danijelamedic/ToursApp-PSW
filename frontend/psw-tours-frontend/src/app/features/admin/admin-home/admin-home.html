@@ -5,6 +5,12 @@
         <p class="subtitle">Manage blocked users and review reported tour problems.</p>
     </div>
 
+    <div class="admin-alert" *ngIf="reviewCount > 0">
+        <strong>{{ reviewCount }}</strong>
+        problem{{ reviewCount === 1 ? '' : 's' }} waiting for admin review.
+        <a routerLink="/admin/problem-review">Open reviews →</a>
+    </div>
+
     <div class="admin-grid">
         <article class="admin-card" routerLink="/admin/blocked-users">
             <h2>Blocked users</h2>

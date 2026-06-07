@@ -54,3 +54,24 @@ h1 {
     color: var(--primary);
     font-weight: 800;
 }
+
+.admin-alert {
+    margin-bottom: 28px;
+    padding: 18px 22px;
+    border: 1px solid #bfdbfe;
+    border-radius: 18px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-weight: 700;
+}
+
+.admin-alert strong {
+    font-size: 20px;
+}
+
+.admin-alert a {
+    margin-left: 12px;
+    color: var(--primary);
+    font-weight: 800;
+    text-decoration: none;
+}

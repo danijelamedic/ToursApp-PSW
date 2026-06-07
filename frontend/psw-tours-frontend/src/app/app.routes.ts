@@ -18,6 +18,7 @@ import { ReportedProblems } from './features/tourist/reported-problems/reported-
 import { TouristDashboard } from './features/tourist/tourist-dashboard/tourist-dashboard';
 import { GuideProblems } from './features/guide/problems/guide-problems';
 import { GuideHome } from './features/guide/guide-home/guide-home';
+import { BlockedUsers } from './features/admin/blocked-users/blocked-users';
 
 export const routes: Routes = [
   {
@@ -119,6 +120,12 @@ export const routes: Routes = [
   {
     path: 'admin/problem-review',
     component: ProblemReview,
+    canActivate: [authGuard],
+    data: { roles: ['Admin'] }
+  },
+  {
+    path: 'admin/blocked-users',
+    component: BlockedUsers,
     canActivate: [authGuard],
     data: { roles: ['Admin'] }
   },
